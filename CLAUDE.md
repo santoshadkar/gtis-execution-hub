@@ -56,7 +56,8 @@ src/
     coach/*.md            Playbook pages under /coach/<file-name>
     ways-of-working/*.md  Practice pages under /ways-of-working/<file-name>
     ai/*.md               (phase 8) pages under /ai/<file-name>
-    templates/*.md        (phase 7) templates under /templates/<file-name>
+    templates/*.md        23 templates under /templates/<file-name>
+    template-categories.json  Labels and descriptions for the 8 template categories
   config/routes.ts        Route registry (plain data). Validator uses it to check links.
   config/nav.ts           Sidebar order + icons, derived from routes.ts
   lib/content/schema.ts   zod schemas = the content contract. Types for the app come from here.
@@ -146,14 +147,11 @@ Metrics (phase 8 must define these in metrics.json): lead-time, cycle-time, thro
 deployment-frequency, change-failure-rate, time-to-restore, incident-volume-trend, error-budget-burn,
 backlog-age, predictability, team-health, engagement.
 
-Templates (phase 7 must create these files): stream-charter, team-working-agreement, definition-of-ready-done,
-backlog-item, epic, kanban-board-canvas, wip-policy, value-stream-map, dependency-map, sprint-goal,
-review-format, retro-formats, okr, quarterly-planning-pack, risk-impediment-log, coaching-contract,
-coaching-session-notes, stream-assessment-report, plan-30-60-90, leadership-update,
-transformation-status-report, incident-postmortem, error-budget-policy.
+Templates: all 23 now exist in `src/content/templates/`, and the validator checks every stream's
+`templates` ids against them.
 
-Until those files exist the validator cannot check these ids (it says so as an info line); once they do,
-any mismatch fails the build.
+Until metrics.json exists the validator cannot check metric ids (it says so as an info line); once it
+does, any mismatch fails the build.
 
 ## How to add a Markdown page (playbook, ways of working, transformation, AI)
 
@@ -227,12 +225,24 @@ category: stream-setup
 audience: [coach, lead]
 streamTypes: [run, change, mixed]
 ---
-## Stream name
+# Stream charter: [Stream name]
+
+## Why we exist
 ...
 ```
 
-`category` is one of: `stream-setup`, `backlog`, `flow`, `planning`, `events`, `coaching`, `reporting`,
-`reliability`. `audience` is role ids; `streamTypes` is service models. `owner` / `lastReviewed` optional.
+- `category` is one of: `stream-setup`, `backlog`, `flow`, `planning`, `events`, `coaching`, `reporting`,
+  `reliability`. Their labels live in `src/content/template-categories.json`.
+- `audience` is role ids; `streamTypes` is service models. `owner` / `lastReviewed` optional.
+- **The body must start with a `# Title` heading** (the validator enforces it), because Download saves only
+  the body, without the front matter.
+- **Do not put hub links (`/coach/...`) in a template body.** They break once the file is downloaded.
+  Refer to hub pages by name in plain text instead.
+- Write `[placeholders]` in square brackets, never followed directly by `(`, which Markdown would read
+  as a link. Lines starting "Example:" show a filled-in answer.
+- To show a template on a stream's "Templates used" tab, add its id to that stream's `templates` list.
+- The library (`/templates`) filters by search, category, role and stream type, all kept in the URL.
+  Each template page (`/templates/<id>`) has Preview/Markdown views, Copy, Download .md and Print.
 
 ## Adding a new kind of content
 
@@ -250,7 +260,7 @@ streamTypes: [run, change, mixed]
 4. Transformation: journey page, phase tracker (Home), checklists, pilot scoring, guide pages. **(done)**
 5. Coach Playbook: 8 Markdown pages, section landing, 90-day plan builder (download .md). **(done)**
 6. Ways of Working: 11 practice pages, decision helper, cadence calendars, links from streams. **(done)**
-7. Templates.
+7. Templates: 23 templates, filterable library, detail pages with copy/download/print. **(done)**
 8. Metrics + AI. 9. Search, command palette, role lens, print. 10. Accessibility, README, update guide.
 
 Pages not yet built show a `BuildNote`. Remove it when the phase lands.

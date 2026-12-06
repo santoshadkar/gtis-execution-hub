@@ -15,6 +15,7 @@ import { ResourcesPage } from './pages/ResourcesPage'
 import { StreamDetailPage } from './pages/StreamDetailPage'
 import { StreamMapPage } from './pages/StreamMapPage'
 import { StreamsPage } from './pages/StreamsPage'
+import { TemplateDetailPage } from './pages/TemplateDetailPage'
 import { TemplatesPage } from './pages/TemplatesPage'
 import { TransformationPage } from './pages/TransformationPage'
 import { WaysOfWorkingPage } from './pages/WaysOfWorkingPage'
@@ -42,6 +43,7 @@ export default function App() {
               <Route path="ways-of-working/cadences" element={<CadencesPage />} />
               <Route path="ways-of-working/:slug" element={<DocPage collection="waysOfWorking" />} />
               <Route path="templates" element={<TemplatesPage />} />
+              <Route path="templates/:id" element={<TemplateDetailPage />} />
               <Route path="metrics" element={<MetricsPage />} />
               <Route path="ai" element={<AiPage />} />
               <Route path="resources" element={<ResourcesPage />} />

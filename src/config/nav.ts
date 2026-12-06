@@ -1,7 +1,7 @@
 import type { LucideIcon } from 'lucide-react'
 import { Bot, ChartBar, Compass, FileText, House, Layers, Library, Route, Workflow } from 'lucide-react'
-import { getDocs, PAGES, STREAMS } from '../lib/content/load'
-import { docPath, EXTRA_PAGE_KEYS, STATIC_PAGES, streamPath, type DocCollectionKey } from './routes'
+import { getDocs, getTemplate, PAGES, STREAMS } from '../lib/content/load'
+import { docPath, EXTRA_PAGE_KEYS, STATIC_PAGES, streamPath, TEMPLATES_BASE, type DocCollectionKey } from './routes'
 
 export type PageKey = (typeof STATIC_PAGES)[number]['pageKey'] | (typeof EXTRA_PAGE_KEYS)[number]
 
@@ -59,6 +59,11 @@ export function crumbLabel(path: string): string {
     if (item.to === path) return item.label
     const child = item.children?.find((c) => c.to === path)
     if (child) return child.label
+  }
+  // Templates are too many for the sidebar, so look their titles up directly.
+  if (path.startsWith(TEMPLATES_BASE + '/')) {
+    const t = getTemplate(path.slice(TEMPLATES_BASE.length + 1))
+    if (t) return t.title
   }
   const last = path.slice(path.lastIndexOf('/') + 1)
   return decodeURIComponent(last).replace(/-/g, ' ').replace(/^\w/, (c) => c.toUpperCase())

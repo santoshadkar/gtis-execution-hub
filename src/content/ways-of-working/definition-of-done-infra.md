@@ -45,6 +45,8 @@ The flip side: what a request needs before the team starts. For example a named 
 
 ## Getting started
 
+The [Definition of Ready and Done template](/templates/definition-of-ready-done) has a starting list to adapt.
+
 1. With the team, list what usually goes wrong after a change is "done".
 2. Turn those into DoD items. Keep it to one screen.
 3. Show it to the change manager and a security contact; add what they need.

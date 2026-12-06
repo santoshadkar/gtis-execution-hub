@@ -27,7 +27,7 @@ The error budget is the gap between 100% and the SLO. With a 99.5% SLO, 0.5% of 
 - **Budget remaining:** the team can make changes at its normal pace.
 - **Budget spent:** the team prioritises reliability work until the service is back within its objective.
 
-Write this down as an error-budget policy agreed with the service owner, so the decision is made before the pressure arrives, not during an outage.
+Write this down as an [error-budget policy](/templates/error-budget-policy) agreed with the service owner, so the decision is made before the pressure arrives, not during an outage.
 
 ## Toil
 
@@ -35,7 +35,7 @@ Toil is manual, repetitive operational work that brings no lasting improvement: 
 
 ## Blameless post-incident reviews
 
-After a significant incident, review what happened without assigning blame. Focus on how the system and process allowed it, and what would make the next one easier to prevent or fix. Track the actions on the team's board to completion. See the [after an incident questions](/coach/coaching-conversations#after-an-incident).
+After a significant incident, review what happened without assigning blame. Focus on how the system and process allowed it, and what would make the next one easier to prevent or fix. Track the actions on the team's board to completion. Use the [incident review template](/templates/incident-postmortem). See the [after an incident questions](/coach/coaching-conversations#after-an-incident).
 
 ## Getting started
 

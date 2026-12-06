@@ -69,6 +69,7 @@ export const REQUIRED_SNIPPETS = [
   'wow-intro',
   'wow-helper-help',
   'cadences-help',
+  'templates-intro',
 ] as const
 export const SNIPPETS_DIR = 'snippets'
 

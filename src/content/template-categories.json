@@ -1,0 +1,12 @@
+{
+  "categories": [
+    { "id": "stream-setup", "label": "Stream set-up", "description": "Agree why a stream exists and how it works together." },
+    { "id": "backlog", "label": "Backlog", "description": "Write work items and epics that are clear enough to start." },
+    { "id": "flow", "label": "Flow", "description": "Design boards, set WIP policies and see where work waits." },
+    { "id": "events", "label": "Team events", "description": "Run sprint goals, reviews and retrospectives." },
+    { "id": "planning", "label": "Planning", "description": "OKRs, quarterly planning, risks and impediments." },
+    { "id": "coaching", "label": "Coaching", "description": "Contract, record and plan coaching engagements." },
+    { "id": "reporting", "label": "Reporting", "description": "Keep leadership informed without heavy reporting." },
+    { "id": "reliability", "label": "Reliability", "description": "Learn from incidents and agree error budgets." }
+  ]
+}

@@ -338,11 +338,20 @@ export const snippetFrontMatterSchema = z.strictObject({
 export type SnippetFrontMatter = z.infer<typeof snippetFrontMatterSchema>
 
 /** Front matter for templates/*.md. */
+export const templateCategory = z.enum(['stream-setup', 'backlog', 'flow', 'planning', 'events', 'coaching', 'reporting', 'reliability'])
+export type TemplateCategory = z.infer<typeof templateCategory>
+
+/** Labels and descriptions for template categories. Exactly one entry per category. */
+export const templateCategoriesFileSchema = z.strictObject({
+  categories: z.array(z.strictObject({ id: templateCategory, label: text, description: text })).min(1),
+})
+export type TemplateCategoryInfo = z.infer<typeof templateCategoriesFileSchema>['categories'][number]
+
 export const templateFrontMatterSchema = z.strictObject({
   title: text,
   purpose: text,
   whenToUse: text,
-  category: z.enum(['stream-setup', 'backlog', 'flow', 'planning', 'events', 'coaching', 'reporting', 'reliability']),
+  category: templateCategory,
   audience: z.array(slug).min(1),
   streamTypes: z.array(serviceModel).min(1),
   ...meta,

@@ -32,7 +32,7 @@ If the honest answer to "whose idea was it?" is "my boss sent you", say so openl
 
 ## Contracting
 
-A coaching contract is a short written agreement between the coach and the stream lead. It is not a legal document, and it should fit on one page. Cover:
+A coaching contract is a short written agreement between the coach and the stream lead. It is not a legal document, and it should fit on one page. Start from the [coaching contract template](/templates/coaching-contract). Cover:
 
 - **Goals**: two or three outcomes, in the lead's words.
 - **Scope**: which teams, which meetings, what is out of scope.
@@ -75,7 +75,7 @@ Plan the exit from the start. Good signs it is time to step back:
 - Someone in the stream now coaches the others.
 - Improvements continue to happen without you prompting them.
 
-Step down gradually: from weekly to fortnightly, then monthly check-ins. Write a short handover note covering what changed, what is still fragile and what to watch. Agree a check-in a month or two later.
+Step down gradually: from weekly to fortnightly, then monthly check-ins. Use the [session notes template](/templates/coaching-session-notes) during the engagement, and write a short handover note covering what changed, what is still fragile and what to watch. Agree a check-in a month or two later.
 
 ## When an engagement is not working
 

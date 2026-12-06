@@ -25,6 +25,7 @@ Infrastructure streams depend on each other heavily. A cloud migration needs net
 
 ## Preparation
 
+- Each stream fills in the [quarterly planning pack](/templates/quarterly-planning-pack).
 - Each stream drafts two or three objectives (see [OKRs](/ways-of-working/okrs)) and estimates capacity after run work.
 - Each stream lists dependencies it expects to need from others.
 - Leadership agrees priorities and constraints in advance and keeps them short.

@@ -30,7 +30,7 @@ Timings below are for 6 to 10 people. Add time for larger groups.
 | 30 min | Mark the biggest waits, handovers and rework loops. |
 | 25 min | Choose one or two improvements to try. Assign owners. |
 
-**Outputs:** A current-state map, lead time and flow efficiency for the work type, one or two experiments with owners.
+**Outputs:** A current-state map, lead time and flow efficiency for the work type, one or two experiments with owners. Template: [value-stream map canvas](/templates/value-stream-map).
 **Tip:** Teams are almost always surprised how much of the elapsed time is waiting. Let them discover it; do not tell them.
 
 ## Team working agreement
@@ -48,7 +48,7 @@ Timings below are for 6 to 10 people. Add time for larger groups.
 | 10 min | Check everyone can live with each agreement (fist of five or similar). |
 | 5 min | Agree when to review it (for example every quarter or after the first month). |
 
-**Outputs:** Five to ten written agreements, visible where the team works.
+**Outputs:** Five to ten written agreements, visible where the team works. Template: [team working agreement](/templates/team-working-agreement).
 
 ## Kanban board design
 
@@ -66,7 +66,7 @@ Timings below are for 6 to 10 people. Add time for larger groups.
 | 20 min | Put current work on the new board. |
 | 15 min | Agree when the team will review the board design (after two to four weeks). |
 
-**Outputs:** A working board, written class-of-service policies, a replenishment rule.
+**Outputs:** A working board, written class-of-service policies, a replenishment rule. Template: [Kanban board design canvas](/templates/kanban-board-canvas).
 **Tip:** Start on a physical or simple digital board. Configure a tool only once the design has settled.
 
 ## Retrospective formats
@@ -83,7 +83,7 @@ Timings below are for 6 to 10 people. Add time for larger groups.
 | Data-led | Teams with flow data | Look at cycle time, WIP and blockers for the period. Ask what explains the outliers. |
 | Toil review | Run and SRE teams | List repetitive manual work from the period. Pick one item to automate or remove. |
 
-**Every retrospective:** check last time's actions first, end with one to three actions with owners.
+**Every retrospective:** check last time's actions first, end with one to three actions with owners. Template: [retrospective formats](/templates/retro-formats).
 
 ## WIP-limit workshop
 
@@ -99,7 +99,7 @@ Timings below are for 6 to 10 people. Add time for larger groups.
 | 15 min | Agree the rule when a limit is hit: swarm to finish, help unblock, or raise it at stand-up. Never quietly exceed it. |
 | 10 min | Agree to review the limits in two weeks, using cycle-time data. |
 
-**Outputs:** Written WIP limits on the board and a rule for when they are reached.
+**Outputs:** Written WIP limits on the board and a rule for when they are reached. Template: [WIP policy](/templates/wip-policy).
 
 ## Dependency mapping
 
@@ -114,7 +114,7 @@ Timings below are for 6 to 10 people. Add time for larger groups.
 | 20 min | Draw the dependencies on a map. Mark risky ones (long lead time, unclear owner). |
 | 25 min | Agree actions: who talks to whom, what gets raised at quarterly planning. |
 
-**Outputs:** Dependency map, list of risky dependencies with owners. Compare with the [stream map](/streams/map).
+**Outputs:** Dependency map, list of risky dependencies with owners. Template: [dependency map](/templates/dependency-map). Compare with the [stream map](/streams/map).
 
 ## Team or stream charter
 
@@ -131,7 +131,7 @@ Timings below are for 6 to 10 people. Add time for larger groups.
 | 20 min | Ways of working: cadence, board, how to request work from us. |
 | 20 min | Review with the customers present; adjust. |
 
-**Outputs:** One-page charter.
+**Outputs:** One-page charter. Template: [stream charter](/templates/stream-charter).
 
 ## OKR drafting
 
@@ -147,5 +147,5 @@ Timings below are for 6 to 10 people. Add time for larger groups.
 | 20 min | Test: would hitting these key results really mean the objective was achieved? |
 | 20 min | Agree how and when progress will be checked. |
 
-**Outputs:** Draft OKRs ready for review with leadership and dependent streams.
+**Outputs:** Draft OKRs ready for review with leadership and dependent streams. Template: [OKRs for a quarter](/templates/okr).
 **Tip:** "Migrate 40 servers" is a task. "Cut hosting cost for legacy workloads by an agreed amount" is a result. Run teams can use OKRs too, for example "Reduce repeat incidents on the backup platform".

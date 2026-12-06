@@ -102,4 +102,27 @@
   .print-panel[hidden] {
     display: block !important;
   }
+  /* Always print in light colours, even when the screen is in dark mode. */
+  :root,
+  .dark {
+    --c-canvas: #fff;
+    --c-surface: #fff;
+    --c-surface-2: #f2f2f2;
+    --c-line: #bbb;
+    --c-ink: #000;
+    --c-muted: #333;
+    --c-accent: #0f5f58;
+    --c-accent-ink: #fff;
+    --c-accent-soft: #fff;
+    color-scheme: light;
+  }
+  .dark .prose {
+    --tw-prose-body: #000;
+    --tw-prose-headings: #000;
+  }
+  /* A template prints as a plain document. */
+  .print-document {
+    border: none !important;
+    padding: 0 !important;
+  }
 }

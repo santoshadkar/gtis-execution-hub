@@ -41,6 +41,8 @@ import {
   siteSchema,
   snippetFrontMatterSchema,
   streamsFileSchema,
+  templateCategoriesFileSchema,
+  templateCategory,
   templateFrontMatterSchema,
   transformationFileSchema,
   wowHelperFileSchema,
@@ -77,6 +79,7 @@ const JSON_SPECS: Record<string, JsonSpec> = {
   'coach-plan.json': { schema: coachPlanFileSchema, required: true },
   'wow-helper.json': { schema: wowHelperFileSchema, required: true },
   'cadences.json': { schema: cadencesFileSchema, required: true },
+  'template-categories.json': { schema: templateCategoriesFileSchema, required: true },
   'metrics.json': { schema: metricsFileSchema, required: false, phase: 8 },
   'resources/glossary.json': { schema: glossaryFileSchema, required: false, phase: 9 },
   'resources/faq.json': { schema: faqFileSchema, required: false, phase: 9 },
@@ -314,6 +317,16 @@ export function validateContent(files: Files, today = new Date()): Report {
         }
       }
     }
+  }
+
+  if (valid['template-categories.json']) {
+    const ids = ((data['template-categories.json'] as Rec).categories as Rec[]).map((c) => c.id as string)
+    for (const id of templateCategory.options) if (!ids.includes(id)) err('template-categories.json', `no entry for category "${id}"`)
+    for (const d of duplicates(ids)) err('template-categories.json', `category "${d}" is listed twice`)
+  }
+  // Templates must start with a "# Title" heading so a downloaded file stands on its own.
+  for (const d of mdDocs.filter((x) => x.kind === 'template')) {
+    if (!/^#\s+\S/.test(d.body.trimStart())) err(d.file, 'body must start with a "# Title" heading, so the downloaded file has a title')
   }
 
   if (valid['cadences.json']) {

@@ -139,8 +139,16 @@ streamTypes:
   - run
   - mixed
 ---
+# Stream charter
 ## Purpose
 Text. See the [entry guide](/coach/entering-a-stream#first-meeting).`,
+    'template-categories.json': {
+      categories: ['stream-setup', 'backlog', 'flow', 'planning', 'events', 'coaching', 'reporting', 'reliability'].map((id) => ({
+        id,
+        label: id,
+        description: 'd',
+      })),
+    },
     'coach/entering-a-stream.md': `---
 title: Entering a stream
 summary: s
@@ -207,6 +215,8 @@ const cases: Case[] = [
   ['cadence slot not a column', (c) => (c['cadences.json'].views[0].events[0].slot = 'Fri'), /slot "Fri" is not one of the columns/],
   ['cadence span too long', (c) => Object.assign(c['cadences.json'].views[0].events[0], { slot: 'Tue', span: 3 }), /span runs past/],
   ['cadence broken link', (c) => (c['cadences.json'].views[0].events[0].link = '/ways-of-working/xp'), /does not exist/],
+  ['template without title heading', (c) => (c['templates/stream-charter.md'] = (c['templates/stream-charter.md'] as string).replace('# Stream charter\n', '')), /must start with a "# Title"/],
+  ['missing category label', (c) => c['template-categories.json'].categories.pop(), /no entry for category "reliability"/],
   ['bad template category', (c) => (c['templates/stream-charter.md'] = (c['templates/stream-charter.md'] as string).replace('stream-setup', 'misc')), /category/],
 ]
 

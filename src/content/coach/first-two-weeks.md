@@ -83,7 +83,7 @@ Choose one or two at most, and only ones the team agrees would help.
 
 ## End of week two: playback
 
-Share what you saw with the team and the lead together, in their language. Keep it short:
+Share what you saw with the team and the lead together, in their language. The [stream assessment report](/templates/stream-assessment-report) template gives it a structure. Keep it short:
 
 1. What is working well (always start here).
 2. Three or four patterns you noticed, with examples, not names.

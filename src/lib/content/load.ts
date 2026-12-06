@@ -28,6 +28,7 @@ import type {
   ServiceModelInfo,
   Site,
   Stream,
+  TemplateCategoryInfo,
   TemplateFrontMatter,
   WowHelperContent,
 } from './schema'
@@ -160,6 +161,12 @@ export const TEMPLATES: Template[] = filesIn(TEMPLATES_DIR)
   })
   .sort((a, b) => a.title.localeCompare(b.title))
 export const getTemplate = (id: string) => TEMPLATES.find((t) => t.id === id)
+
+export const TEMPLATE_CATEGORIES: TemplateCategoryInfo[] =
+  json<{ categories: TemplateCategoryInfo[] }>('template-categories.json')?.categories ?? []
+export const getTemplateCategory = (id: string) => TEMPLATE_CATEGORIES.find((c) => c.id === id)
+/** Streams whose `templates` list includes this template. */
+export const getStreamsUsingTemplate = (id: string) => STREAMS.filter((s) => s.templates.includes(id))
 
 // ---------- snippets ----------
 

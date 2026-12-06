@@ -43,7 +43,7 @@ Run work is not excluded. Good run-team objectives focus on improving the servic
 
 ## Getting started
 
-Run the [OKR drafting workshop](/coach/facilitation-toolkit#okr-drafting) with the stream lead and team. Start with one objective in the first quarter and learn from it.
+Use the [OKR template](/templates/okr) and run the [OKR drafting workshop](/coach/facilitation-toolkit#okr-drafting) with the stream lead and team. Start with one objective in the first quarter and learn from it.
 
 ## Common pitfalls
 
