@@ -2,6 +2,7 @@ import { Wrench } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { PageHeader } from '../components/ui/PageHeader'
 import { Snippet } from '../components/ui/Snippet'
+import { RecommendedTag } from '../components/ui/RecommendedTag'
 import { UnverifiedBadge } from '../components/ui/UnverifiedBadge'
 import type { PageKey } from '../config/nav'
 import { docPath, type DocCollectionKey, type REQUIRED_SNIPPETS } from '../config/routes'
@@ -73,6 +74,7 @@ export function SectionPage({ pageKey, collection, intro, tools = [] }: Props) {
                   <span className="mt-1 block text-sm text-muted">{d.summary}</span>
                   {(d.audience?.length || d.verified === false) && (
                     <span className="mt-2 flex flex-wrap items-center gap-2">
+                      <RecommendedTag audience={d.audience} />
                       {d.audience?.length ? (
                         <span className="text-xs text-muted">For: {d.audience.map(roleShort).join(', ')}</span>
                       ) : null}

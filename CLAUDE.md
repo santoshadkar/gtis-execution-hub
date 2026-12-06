@@ -42,7 +42,7 @@ src/
   content/                All editable content. The owner edits here, and only here.
     site.json             Portal name, org name, footer notice, default owner, version
     pages.json            Title, summary, owner, lastReviewed for every top-level page
-    roles.json            The four role-lens audiences
+    roles.json            The four role-lens audiences, each with startHere links and focusSections
     streams.json          The streams (placeholders, verified: false)
     service-models.json   How agile fits run / change / mixed streams (exactly these three)
     snippets/*.md         Short Markdown blocks pages embed (intros, help panels). Ids in REQUIRED_SNIPPETS.
@@ -51,7 +51,7 @@ src/
     wow-helper.json       "Which approach fits my stream?" questions, points per approach, suggested add-ons
     cadences.json         Cadence calendar views (daily, weekly, two-week, quarterly) and their events
     metrics.json          14 metric definitions + category labels (no benchmarks, by design)
-    resources/*.json      (phase 9) glossary, faq, reading-list, changelog
+    resources/*.json      glossary, faq (Markdown answers), reading-list, changelog
     transformation/*.md   Guide pages under /transformation/<file-name>
     coach/*.md            Playbook pages under /coach/<file-name>
     ways-of-working/*.md  Practice pages under /ways-of-working/<file-name>
@@ -65,9 +65,11 @@ src/
                           (STREAMS, getStream, PHASES, METRICS, getDocs, getDoc, TEMPLATES, ...)
   lib/content/frontmatter.ts  Tiny front-matter parser (browser + Node, no deps)
   lib/content/links.ts    Link rules and heading-anchor ids, shared by renderer and validator
-  lib/                    storage.ts (safe localStorage), theme.tsx, role.tsx, useStoredState.ts
-  components/layout/      AppShell, Header, SidebarNav, MobileDrawer, Breadcrumbs, Footer
-  components/ui/          PageHeader, Card, Markdown, UnverifiedBadge, BuildNote
+  lib/                    storage.ts (safe localStorage), theme.tsx, role.tsx, useStoredState.ts,
+                          search.ts (fuse.js index over all content, built on first search)
+  components/layout/      AppShell (Ctrl/Cmd+K, print handler), Header, SidebarNav, MobileDrawer, Breadcrumbs, Footer
+  components/search/      CommandPalette (WAI-ARIA combobox)
+  components/ui/          PageHeader, Card, Markdown, UnverifiedBadge, RecommendedTag, BuildNote (now unused)
   pages/                  One component per route
   styles/index.css        Tailwind import, design tokens (light + dark), focus ring, reduced motion, print
 scripts/
@@ -237,6 +239,21 @@ Fixed routes in this section: `/transformation/pilot-scoring` (a doc may not use
   "Link to your internal policy here" with the real link (a full https:// URL), fill in the placeholder
   table in `guardrails.md`, and set `verified: true`.
 
+## Role lens, search and Resources: what to edit
+
+- **Role lens** (`src/content/roles.json`): each role has `startHere` (3+ internal links with a reason; shown on
+  Home and in an empty search box) and `focusSections` (top-level page keys starred in the sidebar and marked
+  "Most useful for you" on Home). "Recommended for you" tags come from the `audience` field on Markdown pages,
+  templates, FAQ items and reading-list items. The chosen role is saved in the browser.
+- **Search** indexes everything automatically: streams, every Markdown page, templates, metrics, phases, tools,
+  glossary terms, FAQ and reading list. Nothing to register. Ctrl+K / Cmd+K or the header button opens it.
+  Tuning (field weights, fuzziness) is in `src/lib/search.ts`.
+- **Resources:** `src/content/resources/glossary.json` (`seeAlso` must name other terms), `faq.json` (answers are
+  Markdown, links validated), `reading-list.json` (optional `url` must be https), `changelog.json` (newest first;
+  add an entry when you publish changes, and bump `version` in `site.json`).
+- **Print:** header, sidebar and controls are hidden; page title, owner, review date and the footer notice print.
+  Collapsed sections open automatically for printing, all tabs print, and external links show their address.
+
 ## How to add a template
 
 Create `src/content/templates/<file-name>.md`. The library page picks it up automatically.
@@ -287,6 +304,7 @@ streamTypes: [run, change, mixed]
 6. Ways of Working: 11 practice pages, decision helper, cadence calendars, links from streams. **(done)**
 7. Templates: 23 templates, filterable library, detail pages with copy/download/print. **(done)**
 8. Metrics (14 + detail pages + scorecard builder) and AI in GTIS (5 pages). **(done)**
-9. Search, command palette, role lens, print. 10. Accessibility, README, update guide.
+9. Search + Ctrl/Cmd+K palette, role lens, Resources (glossary, FAQ, reading list, changelog), print. **(done)**
+10. Accessibility, README, update guide.
 
-Pages not yet built show a `BuildNote`. Remove it when the phase lands.
+Every section is built; no page shows a `BuildNote` any more.

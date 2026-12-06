@@ -40,6 +40,12 @@ const CHILDREN: Partial<Record<PageKey, NavChild[]>> = {
   coach: [...docChildren('coach'), { to: '/coach/plan-builder', label: PAGES.planBuilder.title }],
   metrics: [{ to: '/metrics/scorecard', label: PAGES.scorecard.title }, ...METRICS.map((m) => ({ to: metricPath(m.id), label: m.name }))],
   ai: docChildren('ai'),
+  resources: [
+    { to: '/resources/glossary', label: PAGES.glossary.title },
+    { to: '/resources/faq', label: PAGES.faq.title },
+    { to: '/resources/reading-list', label: PAGES.readingList.title },
+    { to: '/resources/changelog', label: PAGES.changelog.title },
+  ],
   waysOfWorking: [
     { to: '/ways-of-working/which-approach', label: PAGES.wowHelper.title },
     { to: '/ways-of-working/cadences', label: PAGES.cadences.title },

@@ -1,7 +1,6 @@
 import type { ReactNode } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router-dom'
 import { ServiceModelBadge } from '../components/streams/ServiceModelBadge'
-import { BuildNote } from '../components/ui/BuildNote'
 import { BulletList } from '../components/ui/BulletList'
 import { Checklist } from '../components/ui/Checklist'
 import { Markdown } from '../components/ui/Markdown'
@@ -9,7 +8,7 @@ import { PageHeader } from '../components/ui/PageHeader'
 import { Tabs, type TabDef } from '../components/ui/Tabs'
 import { UnverifiedBadge } from '../components/ui/UnverifiedBadge'
 import { metricPath, STREAM_TABS, streamPath } from '../config/routes'
-import { getDependents, getMetric, getServiceModel, getStream, getTemplate, TEMPLATES, type StreamWithMeta } from '../lib/content/load'
+import { getDependents, getMetric, getServiceModel, getStream, getTemplate, type StreamWithMeta } from '../lib/content/load'
 import { humanizeId } from '../lib/labels'
 import { NotFoundPage } from './NotFoundPage'
 
@@ -224,11 +223,6 @@ function Templates({ s }: { s: StreamWithMeta }) {
           )
         })}
       </ul>
-      {!TEMPLATES.length && (
-        <div className="mt-6">
-          <BuildNote phase={7}>Each template will open with Copy and Download buttons.</BuildNote>
-        </div>
-      )}
     </>
   )
 }

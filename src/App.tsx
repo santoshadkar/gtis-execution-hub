@@ -14,6 +14,10 @@ import { NotFoundPage } from './pages/NotFoundPage'
 import { PilotScoringPage } from './pages/PilotScoringPage'
 import { PlanBuilderPage } from './pages/PlanBuilderPage'
 import { ResourcesPage } from './pages/ResourcesPage'
+import { ChangelogPage } from './pages/resources/ChangelogPage'
+import { FaqPage } from './pages/resources/FaqPage'
+import { GlossaryPage } from './pages/resources/GlossaryPage'
+import { ReadingListPage } from './pages/resources/ReadingListPage'
 import { StreamDetailPage } from './pages/StreamDetailPage'
 import { StreamMapPage } from './pages/StreamMapPage'
 import { StreamsPage } from './pages/StreamsPage'
@@ -62,6 +66,10 @@ export default function App() {
               <Route path="ai" element={<AiPage />} />
               <Route path="ai/:slug" element={<DocPage collection="ai" />} />
               <Route path="resources" element={<ResourcesPage />} />
+              <Route path="resources/glossary" element={<GlossaryPage />} />
+              <Route path="resources/faq" element={<FaqPage />} />
+              <Route path="resources/reading-list" element={<ReadingListPage />} />
+              <Route path="resources/changelog" element={<ChangelogPage />} />
               <Route path="*" element={<NotFoundPage />} />
             </Route>
           </Routes>

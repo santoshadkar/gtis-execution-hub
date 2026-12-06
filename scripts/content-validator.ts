@@ -83,10 +83,10 @@ const JSON_SPECS: Record<string, JsonSpec> = {
   'cadences.json': { schema: cadencesFileSchema, required: true },
   'template-categories.json': { schema: templateCategoriesFileSchema, required: true },
   'metrics.json': { schema: metricsFileSchema, required: true },
-  'resources/glossary.json': { schema: glossaryFileSchema, required: false, phase: 9 },
-  'resources/faq.json': { schema: faqFileSchema, required: false, phase: 9 },
-  'resources/reading-list.json': { schema: readingListFileSchema, required: false, phase: 9 },
-  'resources/changelog.json': { schema: changelogFileSchema, required: false, phase: 9 },
+  'resources/glossary.json': { schema: glossaryFileSchema, required: true },
+  'resources/faq.json': { schema: faqFileSchema, required: true },
+  'resources/reading-list.json': { schema: readingListFileSchema, required: true },
+  'resources/changelog.json': { schema: changelogFileSchema, required: true },
 }
 
 const STALE_DAYS = 365
@@ -231,6 +231,22 @@ export function validateContent(files: Files, today = new Date()): Report {
   const roles = valid['roles.json'] ? ((data['roles.json'] as Rec).roles as Rec[]) : []
   const roleIds = new Set(roles.map((r) => r.id as string))
   for (const d of duplicates(roles.map((r) => r.id as string))) err('roles.json', `role id "${d}" is used more than once`)
+  const topKeys = STATIC_PAGES.map((p) => p.pageKey as string)
+  for (const r of roles) {
+    for (const k of r.focusSections as string[]) {
+      if (!topKeys.includes(k)) err('roles.json', `focusSections "${k}" is not a top-level page. Use one of: ${topKeys.join(', ')}`, `roles "${r.id}"`)
+    }
+  }
+
+  if (valid['resources/glossary.json']) {
+    const terms = ((data['resources/glossary.json'] as Rec).terms as Rec[]).map((t) => (t.term as string).toLowerCase())
+    for (const d of duplicates(terms)) err('resources/glossary.json', `term "${d}" is defined twice`)
+    for (const t of (data['resources/glossary.json'] as Rec).terms as Rec[]) {
+      for (const s of (t.seeAlso as string[] | undefined) ?? []) {
+        if (!terms.includes(s.toLowerCase())) err('resources/glossary.json', `see-also "${s}" is not a term in the glossary`, `terms "${t.term}"`)
+      }
+    }
+  }
 
   if (valid['pages.json']) {
     const pages = data['pages.json'] as Rec
@@ -433,6 +449,13 @@ export function validateContent(files: Files, today = new Date()): Report {
     for (const href of extractLinks(d.body)) checkLink(d.file, 'body', href, own)
   }
   // Plain (non-Markdown) link fields.
+  for (const r of roles) {
+    for (const [i, s] of (r.startHere as Rec[]).entries()) {
+      const to = s.to as string
+      if (classifyLink(to) !== 'internal') err('roles.json', `"${to}" must be a page in the hub, starting with /`, `roles "${r.id}".startHere[${i}]`)
+      else checkLink('roles.json', `roles "${r.id}".startHere[${i}]`, to)
+    }
+  }
   if (valid['cadences.json']) {
     for (const v of (data['cadences.json'] as Rec).views as Rec[]) {
       for (const e of v.events as Rec[]) if (e.link) checkLink('cadences.json', `views "${v.id}".events "${e.id}".link`, e.link as string)

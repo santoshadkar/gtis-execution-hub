@@ -1,0 +1,57 @@
+{
+  "entries": [
+    {
+      "date": "2026-12-06",
+      "version": "0.9.0",
+      "changes": [
+        "Site-wide search with a Ctrl/Cmd+K command palette.",
+        "Role lens: 'Start here' on Home, highlighted sidebar sections and 'Recommended for you' tags for each role.",
+        "Resources: glossary, FAQ, reading list and this changelog.",
+        "Print styles for playbook, guide and template pages."
+      ]
+    },
+    {
+      "date": "2026-12-06",
+      "version": "0.8.0",
+      "changes": [
+        "Metrics: 14 metric pages and a scorecard builder with trend charts.",
+        "AI in GTIS: how the AI stream works, responsible-AI checkpoints, model and prompt lifecycle, using AI assistants, guardrails."
+      ]
+    },
+    {
+      "date": "2026-12-06",
+      "version": "0.7.0",
+      "changes": ["Templates library: 23 templates with copy, download and print."]
+    },
+    {
+      "date": "2026-12-06",
+      "version": "0.6.0",
+      "changes": ["Ways of Working: 11 practice pages, decision helper and cadence calendars."]
+    },
+    {
+      "date": "2026-12-06",
+      "version": "0.5.0",
+      "changes": ["Coach Playbook: eight pages and the 90-day coaching plan builder."]
+    },
+    {
+      "date": "2026-12-06",
+      "version": "0.4.0",
+      "changes": ["Transformation journey with phase checklists, phase tracker on Home, pilot scoring helper and four guides."]
+    },
+    {
+      "date": "2026-12-06",
+      "version": "0.3.0",
+      "changes": ["Streams: 11 placeholder streams, stream map and stream detail pages."]
+    },
+    {
+      "date": "2026-12-06",
+      "version": "0.2.0",
+      "changes": ["Content schema and the content validator."]
+    },
+    {
+      "date": "2026-12-06",
+      "version": "0.1.0",
+      "changes": ["First version of the hub: layout, navigation, theme and role switcher."]
+    }
+  ]
+}

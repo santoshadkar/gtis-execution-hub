@@ -19,7 +19,19 @@ export const STATIC_PAGES = [
 ] as const
 
 /** Page keys in pages.json that are not top-level nav entries. */
-export const EXTRA_PAGE_KEYS = ['notFound', 'streamMap', 'pilotScoring', 'planBuilder', 'wowHelper', 'cadences', 'scorecard'] as const
+export const EXTRA_PAGE_KEYS = [
+  'notFound',
+  'streamMap',
+  'pilotScoring',
+  'planBuilder',
+  'wowHelper',
+  'cadences',
+  'scorecard',
+  'glossary',
+  'faq',
+  'readingList',
+  'changelog',
+] as const
 
 /**
  * Folders of Markdown pages under src/content/. Every `<dir>/<slug>.md` is served at `<base>/<slug>`.
@@ -56,6 +68,10 @@ export const FIXED_SUBROUTES: string[] = [
   '/ways-of-working/which-approach',
   '/ways-of-working/cadences',
   '/metrics/scorecard',
+  '/resources/glossary',
+  '/resources/faq',
+  '/resources/reading-list',
+  '/resources/changelog',
 ]
 
 export const streamPath = (id: string) => `${STREAMS_BASE}/${id}`
@@ -78,6 +94,7 @@ export const REQUIRED_SNIPPETS = [
   'metrics-intro',
   'scorecard-help',
   'ai-intro',
+  'home-intro',
 ] as const
 export const SNIPPETS_DIR = 'snippets'
 

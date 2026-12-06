@@ -1,0 +1,78 @@
+{
+  "items": [
+    {
+      "title": "Kanban: Successful Evolutionary Change for Your Technology Business",
+      "author": "David J. Anderson",
+      "why": "The original book on Kanban for knowledge work. Useful background for run streams starting with flow.",
+      "audience": ["coach", "lead", "team"]
+    },
+    {
+      "title": "Making Work Visible",
+      "author": "Dominica DeGrandis",
+      "why": "Practical and short. On the hidden 'time thieves' that slow teams down, very recognisable in infrastructure teams.",
+      "audience": ["team", "lead", "coach"]
+    },
+    {
+      "title": "Actionable Agile Metrics for Predictability",
+      "author": "Daniel S. Vacanti",
+      "why": "How to use cycle time, throughput and WIP to forecast without estimating every item.",
+      "audience": ["coach", "lead"]
+    },
+    {
+      "title": "Site Reliability Engineering: How Google Runs Production Systems",
+      "author": "Betsy Beyer, Chris Jones, Jennifer Petoff and Niall Richard Murphy (eds.)",
+      "why": "The source of SLOs, error budgets and toil limits. Read the chapters on SLOs, toil and postmortem culture first.",
+      "url": "https://sre.google/books/",
+      "audience": ["team", "lead"]
+    },
+    {
+      "title": "Accelerate",
+      "author": "Nicole Forsgren, Jez Humble and Gene Kim",
+      "why": "Research behind the four key delivery measures and the practices linked to them.",
+      "audience": ["leadership", "lead", "coach"]
+    },
+    {
+      "title": "The DevOps Handbook",
+      "author": "Gene Kim, Jez Humble, Patrick Debois and John Willis",
+      "why": "Practical patterns for flow, feedback and learning across development and operations.",
+      "audience": ["team", "lead"]
+    },
+    {
+      "title": "The Phoenix Project",
+      "author": "Gene Kim, Kevin Behr and George Spafford",
+      "why": "A novel set in IT operations. An easy way into flow and constraint thinking for people new to it.",
+      "audience": ["team", "leadership", "lead"]
+    },
+    {
+      "title": "Team Topologies",
+      "author": "Matthew Skelton and Manuel Pais",
+      "why": "How to organise teams around flow, including platform teams that treat their platform as a product.",
+      "audience": ["leadership", "lead", "coach"]
+    },
+    {
+      "title": "Value Stream Mapping",
+      "author": "Karen Martin and Mike Osterling",
+      "why": "A thorough guide to value-stream mapping, useful before running the workshop.",
+      "audience": ["coach"]
+    },
+    {
+      "title": "Coaching Agile Teams",
+      "author": "Lyssa Adkins",
+      "why": "The coaching stances and how to move between them.",
+      "audience": ["coach"]
+    },
+    {
+      "title": "Measure What Matters",
+      "author": "John Doerr",
+      "why": "An accessible introduction to OKRs, with examples.",
+      "audience": ["leadership", "lead"]
+    },
+    {
+      "title": "The Scrum Guide",
+      "author": "Ken Schwaber and Jeff Sutherland",
+      "why": "The short official definition of Scrum. Read it before adapting Scrum for infrastructure.",
+      "url": "https://scrumguides.org/",
+      "audience": ["team", "coach"]
+    }
+  ]
+}

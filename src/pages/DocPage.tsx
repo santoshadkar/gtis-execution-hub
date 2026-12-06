@@ -2,6 +2,7 @@ import { ArrowLeft, ArrowRight } from 'lucide-react'
 import { Link, useParams } from 'react-router-dom'
 import { Markdown } from '../components/ui/Markdown'
 import { PageHeader } from '../components/ui/PageHeader'
+import { RecommendedTag } from '../components/ui/RecommendedTag'
 import { UnverifiedBadge } from '../components/ui/UnverifiedBadge'
 import { docPath, type DocCollectionKey } from '../config/routes'
 import { getDoc, getDocs, ROLE_LIST } from '../lib/content/load'
@@ -32,6 +33,7 @@ export function DocPage({ collection }: { collection: DocCollectionKey }) {
         badges={
           audience.length || doc.verified === false ? (
             <>
+              <RecommendedTag audience={doc.audience} />
               {audience.length > 0 && (
                 <span className="inline-flex items-center rounded-full bg-surface-2 px-2 py-0.5 text-xs text-muted">
                   For: {audience.join(', ')}

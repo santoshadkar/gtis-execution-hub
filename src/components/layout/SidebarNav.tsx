@@ -1,12 +1,17 @@
+import { Star } from 'lucide-react'
 import { NavLink, useLocation } from 'react-router-dom'
 import { NAV } from '../../config/nav'
+import { ROLE_LIST } from '../../lib/content/load'
+import { useRole } from '../../lib/role'
 
 export function SidebarNav({ onNavigate }: { onNavigate?: () => void }) {
   const { pathname } = useLocation()
+  const { role } = useRole()
+  const focus = new Set<string>(ROLE_LIST.find((r) => r.id === role)?.focusSections ?? [])
   return (
     <nav aria-label="Main">
       <ul className="space-y-0.5">
-        {NAV.map(({ to, label, icon: Icon, children }) => {
+        {NAV.map(({ to, label, icon: Icon, children, pageKey }) => {
           const inSection = to !== '/' && (pathname === to || pathname.startsWith(to + '/'))
           return (
             <li key={to}>
@@ -22,6 +27,12 @@ export function SidebarNav({ onNavigate }: { onNavigate?: () => void }) {
               >
                 <Icon aria-hidden="true" className={`size-4 shrink-0 ${inSection || pathname === to ? 'text-accent' : ''}`} />
                 {label}
+                {focus.has(pageKey) && (
+                  <>
+                    <Star aria-hidden="true" className="ml-auto size-3 fill-current text-accent" />
+                    <span className="sr-only"> (recommended for your role)</span>
+                  </>
+                )}
               </NavLink>
               {children && inSection && (
                 <ul className="mb-2 ml-5 mt-0.5 space-y-0.5 border-l border-line pl-2">

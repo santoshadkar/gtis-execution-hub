@@ -58,6 +58,10 @@ export const roleSchema = z.strictObject({
   label: text,
   short: text,
   description: text,
+  /** "Start here" list on Home for this role: internal paths, in reading order, each with a reason. */
+  startHere: z.array(z.strictObject({ to: text, why: text })).min(3, 'give at least three starting points'),
+  /** Top-level page keys to highlight in the sidebar for this role. */
+  focusSections: z.array(text).min(1),
 })
 export const rolesSchema = z.strictObject({ roles: z.array(roleSchema).min(1) })
 export type Role = z.infer<typeof roleSchema>

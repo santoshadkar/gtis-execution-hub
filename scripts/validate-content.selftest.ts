@@ -36,7 +36,31 @@ function baseline(): Record<string, unknown> {
     'pages.json': Object.fromEntries([...STATIC_PAGES.map((p) => p.pageKey), ...EXTRA_PAGE_KEYS].map((k) => [k, page])),
     // Every required snippet exists; the intro below overrides one with links to check.
     ...Object.fromEntries(REQUIRED_SNIPPETS.map((id) => [`snippets/${id}.md`, `---\ntitle: ${id}\n---\nText.`])),
-    'roles.json': { roles: [{ id: 'coach', label: 'C', short: 'C', description: 'd' }] },
+    'roles.json': {
+      roles: [
+        {
+          id: 'coach',
+          label: 'C',
+          short: 'C',
+          description: 'd',
+          startHere: [
+            { to: '/coach/entering-a-stream', why: 'w' },
+            { to: '/streams/network?tab=coaching-guide', why: 'w' },
+            { to: '/streams/map', why: 'w' },
+          ],
+          focusSections: ['coach', 'streams'],
+        },
+      ],
+    },
+    'resources/glossary.json': {
+      terms: [
+        { term: 'WIP', definition: 'd', seeAlso: ['Cycle time'] },
+        { term: 'Cycle time', definition: 'd' },
+      ],
+    },
+    'resources/faq.json': { items: [{ question: 'q', answer: 'See [Kanban](/ways-of-working/kanban).', audience: ['coach'] }] },
+    'resources/reading-list.json': { items: [{ title: 't', author: 'a', why: 'w' }] },
+    'resources/changelog.json': { entries: [{ date: '2026-12-06', version: '0.9.0', changes: ['c'] }] },
     'streams.json': { streams: [stream('network'), stream('cloud', { dependenciesOn: ['network'], purpose: 'See [network](/streams/network).' })] },
     'service-models.json': {
       models: ['run', 'change', 'mixed'].map((id) => ({ id, label: id, summary: 's', howAgileFits: 'h', cadences: ['c'], watchOutFor: ['w'] })),
@@ -222,6 +246,11 @@ const cases: Case[] = [
   ['cadence broken link', (c) => (c['cadences.json'].views[0].events[0].link = '/ways-of-working/xp'), /does not exist/],
   ['template without title heading', (c) => (c['templates/stream-charter.md'] = (c['templates/stream-charter.md'] as string).replace('# Stream charter\n', '')), /must start with a "# Title"/],
   ['missing category label', (c) => c['template-categories.json'].categories.pop(), /no entry for category "reliability"/],
+  ['start-here link to missing page', (c) => (c['roles.json'].roles[0].startHere[0].to = '/coach/nope'), /does not exist/],
+  ['start-here external link', (c) => (c['roles.json'].roles[0].startHere[0].to = 'https://example.com'), /must be a page in the hub/],
+  ['unknown focus section', (c) => (c['roles.json'].roles[0].focusSections = ['playbook']), /focusSections "playbook"/],
+  ['glossary see-also unknown term', (c) => (c['resources/glossary.json'].terms[0].seeAlso = ['Lead time']), /see-also "Lead time"/],
+  ['broken link in FAQ answer', (c) => (c['resources/faq.json'].items[0].answer = 'See [x](/ways-of-working/xp).'), /does not exist/],
   ['bad template category', (c) => (c['templates/stream-charter.md'] = (c['templates/stream-charter.md'] as string).replace('stream-setup', 'misc')), /category/],
 ]
 

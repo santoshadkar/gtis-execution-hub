@@ -1,0 +1,59 @@
+{
+  "items": [
+    {
+      "question": "We are an operations team. Does agile really apply to us?",
+      "answer": "Yes, but probably not as Scrum. Most infrastructure run work suits [Kanban](/ways-of-working/kanban): make all work visible, limit work in progress, and improve flow. See [how agile fits run, change and mixed streams](/streams/network?tab=agile-approach) and the [common situations](/coach/common-situations) page.",
+      "audience": ["team", "lead"]
+    },
+    {
+      "question": "Do we have to use Scrum, with sprints and story points?",
+      "answer": "No. Pick what fits the stream's work. The [decision helper](/ways-of-working/which-approach) suggests Kanban, Scrumban or Scrum based on eight questions. Story points are optional in any of them.",
+      "audience": ["team", "lead"]
+    },
+    {
+      "question": "Does this mean we skip the change advisory board?",
+      "answer": "No. Controls stay. The aim is to make low-risk changes faster by building controls into the work and proposing [standard changes](/ways-of-working/change-enablement) with evidence, so the board can focus on genuinely risky changes.",
+      "audience": ["team", "lead", "leadership"]
+    },
+    {
+      "question": "Are the streams in this hub the real GTIS structure?",
+      "answer": "Not yet. They are placeholders based on common infrastructure domains and carry an *Unverified* badge until GTIS leadership confirms them. The hub owner can rename, add or remove streams in one file.",
+      "audience": ["coach", "lead", "leadership", "team"]
+    },
+    {
+      "question": "Where are the targets for the metrics?",
+      "answer": "There are none on purpose. Baselines and targets must come from each stream's own data. Published benchmarks from other organisations rarely fit GTIS's work. See [Metrics](/metrics).",
+      "audience": ["leadership", "lead"]
+    },
+    {
+      "question": "Will metrics be used to compare teams or judge people?",
+      "answer": "They should not be. The hub recommends using metrics for learning and trends within a stream, never for ranking teams or rating individuals. Each metric page lists the common ways it gets misused.",
+      "audience": ["team", "lead", "leadership"]
+    },
+    {
+      "question": "Leadership still asks for dates. What do we tell them?",
+      "answer": "Give forecasts based on your own throughput or cycle-time data, as a range with a confidence level, and update them as work completes. See the pattern in [handling common situations](/coach/common-situations#leadership-wants-dates).",
+      "audience": ["lead", "team", "coach"]
+    },
+    {
+      "question": "How does a coach decide where to start with a stream?",
+      "answer": "Observe for two weeks, then use the [reading a stream](/coach/reading-a-stream) diagnostic. The [plan builder](/coach/plan-builder) turns the answers into a dated 90-day plan.",
+      "audience": ["coach"]
+    },
+    {
+      "question": "Can I use AI tools to help with this work?",
+      "answer": "Yes, within the [guardrails](/ai/guardrails): approved tools only, never paste confidential or customer data into unapproved tools, follow GTIS's AI policy, and review everything before you use it.",
+      "audience": ["team", "lead", "coach", "leadership"]
+    },
+    {
+      "question": "Where is my checklist progress and scoring saved?",
+      "answer": "Only in your own browser. Nothing is sent anywhere. If you clear your browser data or switch device, it starts empty. Use the copy and download buttons to keep anything you need.",
+      "audience": ["coach", "lead", "team", "leadership"]
+    },
+    {
+      "question": "How do I suggest a correction to this hub?",
+      "answer": "Tell the hub owner (shown on every page). Content lives in editable files, so corrections are quick to make.",
+      "audience": ["coach", "lead", "team", "leadership"]
+    }
+  ]
+}

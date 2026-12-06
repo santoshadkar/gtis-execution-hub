@@ -1,4 +1,4 @@
-import { Menu, Monitor, Moon, Sun } from 'lucide-react'
+import { Menu, Monitor, Moon, Search, Sun } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import site from '../../content/site.json'
 import { ROLES, useRole, type RoleId } from '../../lib/role'
@@ -7,10 +7,13 @@ import { useTheme, type ThemeChoice } from '../../lib/theme'
 const NEXT_THEME: Record<ThemeChoice, ThemeChoice> = { system: 'light', light: 'dark', dark: 'system' }
 const THEME_ICON = { system: Monitor, light: Sun, dark: Moon }
 
-export function Header({ onOpenMenu }: { onOpenMenu: () => void }) {
+const IS_MAC = typeof navigator !== 'undefined' && /Mac|iPhone|iPad/.test(navigator.userAgent)
+
+export function Header({ onOpenMenu, onOpenSearch }: { onOpenMenu: () => void; onOpenSearch: () => void }) {
   const { choice, setChoice } = useTheme()
   const { role, setRole } = useRole()
   const ThemeIcon = THEME_ICON[choice]
+  const shortcut = IS_MAC ? '⌘K' : 'Ctrl K'
 
   return (
     <header className="no-print sticky top-0 z-40 border-b border-line bg-surface/95 backdrop-blur supports-[backdrop-filter]:bg-surface/80">
@@ -30,7 +33,20 @@ export function Header({ onOpenMenu }: { onOpenMenu: () => void }) {
           <span className="sm:hidden">{site.orgName} Hub</span>
         </Link>
 
-        <div className="ml-auto flex items-center gap-2">
+        <div className="ml-auto flex items-center gap-1.5 sm:gap-2">
+          <button
+            type="button"
+            onClick={onOpenSearch}
+            aria-label={`Search the hub (${shortcut})`}
+            aria-keyshortcuts={IS_MAC ? 'Meta+K' : 'Control+K'}
+            className="flex items-center gap-2 rounded-md border-line p-2 text-sm text-muted hover:bg-surface-2 hover:text-ink md:w-56 md:border md:bg-canvas md:px-3 md:py-1.5"
+          >
+            <Search aria-hidden="true" className="size-5 md:size-4" />
+            <span className="hidden md:inline">Search…</span>
+            <kbd aria-hidden="true" className="ml-auto hidden rounded border border-line px-1.5 text-xs md:inline">
+              {shortcut}
+            </kbd>
+          </button>
           <label className="flex items-center gap-2 text-sm">
             <span className="hidden text-muted md:inline">Viewing as</span>
             <span className="sr-only md:hidden">Viewing as</span>

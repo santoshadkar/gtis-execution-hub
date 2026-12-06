@@ -89,7 +89,14 @@
   }
 }
 
-/* Print: drop chrome, keep content. Playbook and template pages get finer rules in phase 9. */
+/*
+ * Print: drop the header, sidebar and controls; keep the content, the page title, owner and review
+ * date, and the footer notice. Tuned for playbook, guide and template pages.
+ * Collapsed <details> (FAQ, help panels) are opened for printing by AppShell's beforeprint handler.
+ */
+@page {
+  margin: 16mm 14mm;
+}
 @media print {
   .no-print {
     display: none !important;
@@ -97,6 +104,36 @@
   body {
     background: #fff;
     color: #000;
+    font-size: 11pt;
+  }
+  /* Keep headings with the text that follows, and avoid splitting small blocks across pages. */
+  h1,
+  h2,
+  h3,
+  h4 {
+    break-after: avoid;
+  }
+  table,
+  pre,
+  blockquote,
+  figure,
+  li,
+  dl > div {
+    break-inside: avoid;
+  }
+  /* Paper cannot follow links: show where external links go. */
+  .prose a[href^='http']::after {
+    content: ' (' attr(href) ')';
+    font-size: 0.85em;
+    word-break: break-all;
+  }
+  /* No shadows or sticky positioning on paper. */
+  * {
+    box-shadow: none !important;
+  }
+  .lg\:sticky,
+  .xl\:sticky {
+    position: static !important;
   }
   main {
     padding: 0 !important;

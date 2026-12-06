@@ -5,12 +5,15 @@ import { SERVICE_MODEL_LABEL } from '../components/streams/ServiceModelBadge'
 import { TemplateActions } from '../components/templates/TemplateActions'
 import { Markdown } from '../components/ui/Markdown'
 import { PageHeader } from '../components/ui/PageHeader'
+import { RecommendedTag } from '../components/ui/RecommendedTag'
+import { useRole } from '../lib/role'
 import { streamPath } from '../config/routes'
 import { getStreamsUsingTemplate, getTemplate, getTemplateCategory, ROLE_LIST } from '../lib/content/load'
 import { NotFoundPage } from './NotFoundPage'
 
 export function TemplateDetailPage() {
   const { id = '' } = useParams()
+  const { role } = useRole()
   const [view, setView] = useState<'preview' | 'source'>('preview')
   const t = getTemplate(id)
   if (!t) return <NotFoundPage />
@@ -20,7 +23,14 @@ export function TemplateDetailPage() {
 
   return (
     <>
-      <PageHeader pageKey="templates" title={t.title} summary={t.purpose} owner={t.owner} lastReviewed={t.lastReviewed} />
+      <PageHeader
+        pageKey="templates"
+        title={t.title}
+        summary={t.purpose}
+        owner={t.owner}
+        lastReviewed={t.lastReviewed}
+        badges={t.audience.includes(role) ? <RecommendedTag audience={t.audience} /> : undefined}
+      />
 
       <dl className="no-print mb-6 grid gap-4 rounded-lg border border-line bg-surface p-4 text-sm sm:grid-cols-2">
         <div className="sm:col-span-2">

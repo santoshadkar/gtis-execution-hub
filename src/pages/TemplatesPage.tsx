@@ -4,6 +4,7 @@ import { Link, useSearchParams } from 'react-router-dom'
 import { SERVICE_MODEL_LABEL } from '../components/streams/ServiceModelBadge'
 import { TemplateActions } from '../components/templates/TemplateActions'
 import { PageHeader } from '../components/ui/PageHeader'
+import { RecommendedTag } from '../components/ui/RecommendedTag'
 import { Snippet } from '../components/ui/Snippet'
 import { templatePath } from '../config/routes'
 import { getTemplateCategory, ROLE_LIST, TEMPLATE_CATEGORIES, TEMPLATES } from '../lib/content/load'
@@ -116,7 +117,10 @@ export function TemplatesPage() {
           {filtered.map((t) => (
             <li key={t.id}>
               <article className="relative flex h-full flex-col rounded-lg border border-line bg-surface p-5 transition-colors hover:border-accent/60">
-                <p className="mb-2 text-xs font-medium uppercase tracking-wide text-muted">{getTemplateCategory(t.category)?.label}</p>
+                <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+                  <p className="text-xs font-medium uppercase tracking-wide text-muted">{getTemplateCategory(t.category)?.label}</p>
+                  <RecommendedTag audience={t.audience} />
+                </div>
                 <h3 className="font-semibold">
                   <Link to={templatePath(t.id)} className="after:absolute after:inset-0 after:content-[''] hover:underline">
                     {t.title}

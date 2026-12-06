@@ -1,11 +1,2 @@
-import { BuildNote } from '../components/ui/BuildNote'
-import { PageHeader } from '../components/ui/PageHeader'
-
-export function ResourcesPage() {
-  return (
-    <>
-      <PageHeader pageKey="resources" />
-      <BuildNote phase={9}>Glossary, FAQ, reading list and changelog.</BuildNote>
-    </>
-  )
-}
+// The Resources section lives in pages/resources/. Kept here so existing imports keep working.
+export { ResourcesPage } from './resources/ResourcesPage'

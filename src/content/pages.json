@@ -94,5 +94,29 @@
     "summary": "Enter sample values for a few metrics over time and see the trends charted. Nothing leaves your browser.",
     "owner": "Enterprise Agile Coach (placeholder)",
     "lastReviewed": "2026-12-06"
+  },
+  "glossary": {
+    "title": "Glossary",
+    "summary": "Plain-language definitions of the terms used in this hub.",
+    "owner": "Enterprise Agile Coach (placeholder)",
+    "lastReviewed": "2026-12-06"
+  },
+  "faq": {
+    "title": "Frequently asked questions",
+    "summary": "Short answers to the questions people ask most about the transformation and this hub.",
+    "owner": "Enterprise Agile Coach (placeholder)",
+    "lastReviewed": "2026-12-06"
+  },
+  "readingList": {
+    "title": "Reading list",
+    "summary": "Books and guides worth your time, and why each one is useful for GTIS.",
+    "owner": "Enterprise Agile Coach (placeholder)",
+    "lastReviewed": "2026-12-06"
+  },
+  "changelog": {
+    "title": "Changelog",
+    "summary": "What changed in this hub, and when.",
+    "owner": "Enterprise Agile Coach (placeholder)",
+    "lastReviewed": "2026-12-06"
   }
 }

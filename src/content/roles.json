@@ -4,25 +4,57 @@
       "id": "coach",
       "label": "Agile coach",
       "short": "Coach",
-      "description": "You support one or more streams through the transformation."
+      "description": "You support one or more streams through the transformation.",
+      "startHere": [
+        { "to": "/coach/engagement-model", "why": "How to enter a stream, contract with its lead and plan your exit." },
+        { "to": "/coach/first-two-weeks", "why": "What to observe and ask before you change anything." },
+        { "to": "/coach/reading-a-stream", "why": "Six factors that decide which way of working will fit." },
+        { "to": "/coach/plan-builder", "why": "Turn what you learned into a dated 90-day plan." },
+        { "to": "/streams/map", "why": "See which streams depend on each other before you start." }
+      ],
+      "focusSections": ["coach", "streams", "transformation"]
     },
     {
       "id": "lead",
       "label": "Stream / tribe lead",
       "short": "Stream lead",
-      "description": "You own a stream's outcomes and decide how it works."
+      "description": "You own a stream's outcomes and decide how it works.",
+      "startHere": [
+        { "to": "/streams", "why": "Find your stream: its agile approach, coaching guide and first 90 days." },
+        { "to": "/ways-of-working/which-approach", "why": "Eight questions that suggest a way of working for your stream." },
+        { "to": "/transformation/good-at-30-60-90", "why": "What progress should look like in the first three months." },
+        { "to": "/templates/stream-charter", "why": "Agree on one page why your stream exists and how it works." },
+        { "to": "/metrics", "why": "A few measures that show whether things are improving." }
+      ],
+      "focusSections": ["streams", "waysOfWorking", "metrics"]
     },
     {
       "id": "team",
       "label": "PO, Scrum Master or squad member",
       "short": "PO / SM / Squad",
-      "description": "You do the work day to day and shape how your team runs."
+      "description": "You do the work day to day and shape how your team runs.",
+      "startHere": [
+        { "to": "/ways-of-working", "why": "The practices, and which ones suit your kind of work." },
+        { "to": "/ways-of-working/kanban", "why": "Where most infrastructure teams start: visible work and WIP limits." },
+        { "to": "/templates/team-working-agreement", "why": "Write down how your team works together." },
+        { "to": "/ways-of-working/definition-of-done-infra", "why": "Build controls into your work instead of bolting them on." },
+        { "to": "/ai/guardrails", "why": "The rules for using AI tools in your work." }
+      ],
+      "focusSections": ["waysOfWorking", "templates"]
     },
     {
       "id": "leadership",
       "label": "Senior leadership",
       "short": "Leadership",
-      "description": "You set direction, fund the change and model the behaviours."
+      "description": "You set direction, fund the change and model the behaviours.",
+      "startHere": [
+        { "to": "/transformation", "why": "Where the transformation is, and what each phase needs from leaders." },
+        { "to": "/transformation/leadership-role-model", "why": "What teams watch leaders do, and what undermines the change fastest." },
+        { "to": "/streams/map", "why": "Which streams many others depend on, and where to look first." },
+        { "to": "/metrics", "why": "How to read flow metrics without turning them into targets." },
+        { "to": "/templates/transformation-status-report", "why": "What a useful monthly transformation update covers." }
+      ],
+      "focusSections": ["transformation", "metrics"]
     }
   ]
 }
