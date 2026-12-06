@@ -2,6 +2,16 @@
   "entries": [
     {
       "date": "2026-12-06",
+      "version": "1.0.0",
+      "changes": [
+        "Accessibility pass: no axe-core violations (WCAG 2.2 A/AA) across all page types in light and dark mode.",
+        "Each page now has its own browser tab title.",
+        "Faster first load: pages, search and charts download only when needed.",
+        "README and a step-by-step guide to updating content."
+      ]
+    },
+    {
+      "date": "2026-12-06",
       "version": "0.9.0",
       "changes": [
         "Site-wide search with a Ctrl/Cmd+K command palette.",
@@ -21,37 +31,51 @@
     {
       "date": "2026-12-06",
       "version": "0.7.0",
-      "changes": ["Templates library: 23 templates with copy, download and print."]
+      "changes": [
+        "Templates library: 23 templates with copy, download and print."
+      ]
     },
     {
       "date": "2026-12-06",
       "version": "0.6.0",
-      "changes": ["Ways of Working: 11 practice pages, decision helper and cadence calendars."]
+      "changes": [
+        "Ways of Working: 11 practice pages, decision helper and cadence calendars."
+      ]
     },
     {
       "date": "2026-12-06",
       "version": "0.5.0",
-      "changes": ["Coach Playbook: eight pages and the 90-day coaching plan builder."]
+      "changes": [
+        "Coach Playbook: eight pages and the 90-day coaching plan builder."
+      ]
     },
     {
       "date": "2026-12-06",
       "version": "0.4.0",
-      "changes": ["Transformation journey with phase checklists, phase tracker on Home, pilot scoring helper and four guides."]
+      "changes": [
+        "Transformation journey with phase checklists, phase tracker on Home, pilot scoring helper and four guides."
+      ]
     },
     {
       "date": "2026-12-06",
       "version": "0.3.0",
-      "changes": ["Streams: 11 placeholder streams, stream map and stream detail pages."]
+      "changes": [
+        "Streams: 11 placeholder streams, stream map and stream detail pages."
+      ]
     },
     {
       "date": "2026-12-06",
       "version": "0.2.0",
-      "changes": ["Content schema and the content validator."]
+      "changes": [
+        "Content schema and the content validator."
+      ]
     },
     {
       "date": "2026-12-06",
       "version": "0.1.0",
-      "changes": ["First version of the hub: layout, navigation, theme and role switcher."]
+      "changes": [
+        "First version of the hub: layout, navigation, theme and role switcher."
+      ]
     }
   ]
 }

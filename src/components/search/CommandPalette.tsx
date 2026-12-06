@@ -92,11 +92,15 @@ export function CommandPalette({ open, onClose }: { open: boolean; onClose: (res
       e.preventDefault()
       onClose(true)
     } else if (e.key === 'Tab') {
-      // Keep focus inside the dialog: the input and the close button are the only stops.
+      // Keep focus inside the dialog, cycling input -> results (scrollable) -> close button.
       e.preventDefault()
-      const close = (e.currentTarget as HTMLElement).querySelector<HTMLButtonElement>('[data-close]')
-      if (document.activeElement === inputRef.current) close?.focus()
-      else inputRef.current?.focus()
+      const root = e.currentTarget as HTMLElement
+      const stops = [inputRef.current, root.querySelector<HTMLElement>('[data-results]'), root.querySelector<HTMLElement>('[data-close]')].filter(
+        (x): x is HTMLElement => !!x,
+      )
+      const i = stops.indexOf(document.activeElement as HTMLElement)
+      const next = e.shiftKey ? (i <= 0 ? stops.length - 1 : i - 1) : (i + 1) % stops.length
+      stops[next].focus()
     }
   }
 
@@ -135,7 +139,8 @@ export function CommandPalette({ open, onClose }: { open: boolean; onClose: (res
           </button>
         </div>
 
-        <div className="overflow-y-auto">
+        <div className="overflow-y-auto" tabIndex={0} data-results>
+          {/* Focusable so keyboard users can scroll a long list (arrow keys in the box also move through it). */}
           <p className="px-4 pb-1 pt-3 text-xs font-medium uppercase tracking-wide text-muted" aria-live="polite">
             {showingStartHere
               ? `Start here as ${roleInfo?.short ?? 'reader'}`

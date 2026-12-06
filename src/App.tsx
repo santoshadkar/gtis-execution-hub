@@ -1,34 +1,42 @@
-import { lazy, Suspense } from 'react'
+import { lazy, type ComponentType } from 'react'
 import { HashRouter, Route, Routes } from 'react-router-dom'
 import { AppShell } from './components/layout/AppShell'
 import { RoleProvider } from './lib/role'
 import { ThemeProvider } from './lib/theme'
-import { AiPage } from './pages/AiPage'
-import { CadencesPage } from './pages/CadencesPage'
-import { CoachPage } from './pages/CoachPage'
-import { DocPage } from './pages/DocPage'
 import { HomePage } from './pages/HomePage'
-import { MetricDetailPage } from './pages/MetricDetailPage'
-import { MetricsPage } from './pages/MetricsPage'
 import { NotFoundPage } from './pages/NotFoundPage'
-import { PilotScoringPage } from './pages/PilotScoringPage'
-import { PlanBuilderPage } from './pages/PlanBuilderPage'
-import { ResourcesPage } from './pages/ResourcesPage'
-import { ChangelogPage } from './pages/resources/ChangelogPage'
-import { FaqPage } from './pages/resources/FaqPage'
-import { GlossaryPage } from './pages/resources/GlossaryPage'
-import { ReadingListPage } from './pages/resources/ReadingListPage'
-import { StreamDetailPage } from './pages/StreamDetailPage'
-import { StreamMapPage } from './pages/StreamMapPage'
-import { StreamsPage } from './pages/StreamsPage'
-import { TemplateDetailPage } from './pages/TemplateDetailPage'
-import { TemplatesPage } from './pages/TemplatesPage'
-import { TransformationPage } from './pages/TransformationPage'
-import { WaysOfWorkingPage } from './pages/WaysOfWorkingPage'
-import { WowHelperPage } from './pages/WowHelperPage'
 
-// The scorecard is the only page using the charting library; load it on demand so other pages stay light.
-const ScorecardPage = lazy(() => import('./pages/ScorecardPage').then((m) => ({ default: m.ScorecardPage })))
+/**
+ * Every page except Home and Not found is loaded on demand, so the first visit only downloads what it
+ * shows. AppShell wraps the routes in a single <Suspense> with a short loading message.
+ */
+// The type parameter keeps each page's own props (e.g. DocPage's `collection`).
+function page<P extends object>(load: () => Promise<Record<string, unknown>>, name: string) {
+  return lazy(async () => ({ default: (await load())[name] as ComponentType<P> }))
+}
+
+const StreamsPage = page(() => import('./pages/StreamsPage'), 'StreamsPage')
+const StreamMapPage = page(() => import('./pages/StreamMapPage'), 'StreamMapPage')
+const StreamDetailPage = page(() => import('./pages/StreamDetailPage'), 'StreamDetailPage')
+const TransformationPage = page(() => import('./pages/TransformationPage'), 'TransformationPage')
+const PilotScoringPage = page(() => import('./pages/PilotScoringPage'), 'PilotScoringPage')
+const DocPage = page<{ collection: 'transformation' | 'coach' | 'waysOfWorking' | 'ai' }>(() => import('./pages/DocPage'), 'DocPage')
+const CoachPage = page(() => import('./pages/CoachPage'), 'CoachPage')
+const PlanBuilderPage = page(() => import('./pages/PlanBuilderPage'), 'PlanBuilderPage')
+const WaysOfWorkingPage = page(() => import('./pages/WaysOfWorkingPage'), 'WaysOfWorkingPage')
+const WowHelperPage = page(() => import('./pages/WowHelperPage'), 'WowHelperPage')
+const CadencesPage = page(() => import('./pages/CadencesPage'), 'CadencesPage')
+const TemplatesPage = page(() => import('./pages/TemplatesPage'), 'TemplatesPage')
+const TemplateDetailPage = page(() => import('./pages/TemplateDetailPage'), 'TemplateDetailPage')
+const MetricsPage = page(() => import('./pages/MetricsPage'), 'MetricsPage')
+const MetricDetailPage = page(() => import('./pages/MetricDetailPage'), 'MetricDetailPage')
+const ScorecardPage = page(() => import('./pages/ScorecardPage'), 'ScorecardPage') // also the only page using the chart library
+const AiPage = page(() => import('./pages/AiPage'), 'AiPage')
+const ResourcesPage = page(() => import('./pages/resources/ResourcesPage'), 'ResourcesPage')
+const GlossaryPage = page(() => import('./pages/resources/GlossaryPage'), 'GlossaryPage')
+const FaqPage = page(() => import('./pages/resources/FaqPage'), 'FaqPage')
+const ReadingListPage = page(() => import('./pages/resources/ReadingListPage'), 'ReadingListPage')
+const ChangelogPage = page(() => import('./pages/resources/ChangelogPage'), 'ChangelogPage')
 
 export default function App() {
   return (
@@ -54,14 +62,7 @@ export default function App() {
               <Route path="templates" element={<TemplatesPage />} />
               <Route path="templates/:id" element={<TemplateDetailPage />} />
               <Route path="metrics" element={<MetricsPage />} />
-              <Route
-                path="metrics/scorecard"
-                element={
-                  <Suspense fallback={<p className="text-muted">Loading the scorecard…</p>}>
-                    <ScorecardPage />
-                  </Suspense>
-                }
-              />
+              <Route path="metrics/scorecard" element={<ScorecardPage />} />
               <Route path="metrics/:id" element={<MetricDetailPage />} />
               <Route path="ai" element={<AiPage />} />
               <Route path="ai/:slug" element={<DocPage collection="ai" />} />

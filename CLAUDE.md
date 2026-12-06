@@ -23,6 +23,9 @@ Dev-only: `zod` 4 (content schemas), `tsx` (runs the validator scripts).
 Note: lucide-react 1.x renamed some icons (`Home` is `House`, `BarChart3` is `ChartBar`). Check
 `node_modules/lucide-react/dist/lucide-react.d.ts` before importing a new icon.
 
+For the human-facing overview see `README.md`; for content owners see `docs/HOW-TO-UPDATE-CONTENT.md`.
+Keep both in step when you change how content is edited or published.
+
 ## Commands
 
 | Command | What it does |
@@ -305,6 +308,37 @@ streamTypes: [run, change, mixed]
 7. Templates: 23 templates, filterable library, detail pages with copy/download/print. **(done)**
 8. Metrics (14 + detail pages + scorecard builder) and AI in GTIS (5 pages). **(done)**
 9. Search + Ctrl/Cmd+K palette, role lens, Resources (glossary, FAQ, reading list, changelog), print. **(done)**
-10. Accessibility, README, update guide.
+10. Accessibility pass, per-page titles, route code-splitting, README, docs/HOW-TO-UPDATE-CONTENT.md. **(done)**
 
 Every section is built; no page shows a `BuildNote` any more.
+
+## Accessibility: how it was checked, and how to re-check
+
+Results at v1.0.0 (2026-12-06):
+- **axe-core** (dev dependency), rules wcag2a/aa, wcag21a/aa, wcag22aa and best-practice: 0 violations on 28
+  pages covering every page type, in light and in dark mode, plus the open search dialog and the mobile menu.
+- **Lighthouse 13.7.0** on the built site (`npm run preview`): Home accessibility 100, best practices 100,
+  performance 97; stream detail accessibility 100, best practices 100, performance 89.
+- **Link crawl** of the built site from Home: 117 pages, none "Page not found", every page has an h1, and every
+  network request stayed on the hub's own origin.
+
+To re-run axe on a page in the dev server, in the browser console:
+```js
+await import('/node_modules/axe-core/axe.min.js'); (await axe.run()).violations
+```
+Rules to keep:
+- Every `overflow-x-auto` scroll box: `relative` and `tabIndex={0}`. Give it `role="region"` + `aria-label` only if
+  the label is unique on the page (Markdown tables are not named, because a page can have several).
+- Tab panels carry a visually hidden h2, so headings go h1 > h2 > h3.
+- Every `<aside>` has an `aria-label`; landmark names must be unique on a page.
+- An icon button's accessible name must contain its visible text (WCAG 2.5.3).
+- `PageHeader` sets `document.title`; every page must render a `PageHeader`.
+
+## Performance notes
+
+- Every page except Home and Not found is lazy-loaded (`page()` helper in `App.tsx`), behind one `<Suspense>` in
+  `AppShell`. Add new pages the same way.
+- The search palette (fuse.js + index) loads on first open; the scorecard page carries the chart library.
+- `vite.config.ts` splits React/router and the Markdown pipeline into their own long-cached chunks.
+- All content is in the initial `load` chunk on purpose: nav, breadcrumbs and links need it on every page.
+  First load is about 208 KB gzipped (JS + CSS).

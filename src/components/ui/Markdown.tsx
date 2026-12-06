@@ -41,7 +41,8 @@ const components: Components = {
   // Wide tables scroll inside their own box instead of widening the page on phones. The box is
   // focusable so keyboard users can scroll it (WCAG 2.1.1).
   table: ({ children }) => (
-    <div className="relative overflow-x-auto" tabIndex={0} role="region" aria-label="Table, scrolls sideways on small screens">
+    // Not a named region: a page can hold many tables and landmark names must be unique.
+    <div className="relative overflow-x-auto" tabIndex={0}>
       <table>{children}</table>
     </div>
   ),

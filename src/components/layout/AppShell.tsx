@@ -1,7 +1,9 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react'
 import { Outlet, useLocation } from 'react-router-dom'
 import { SITE } from '../../lib/content/load'
-import { CommandPalette } from '../search/CommandPalette'
+
+// Search (fuse.js and its index) downloads the first time someone opens it.
+const CommandPalette = lazy(() => import('../search/CommandPalette').then((m) => ({ default: m.CommandPalette })))
 import { Breadcrumbs } from './Breadcrumbs'
 import { Footer } from './Footer'
 import { Header } from './Header'
@@ -79,7 +81,11 @@ export function AppShell() {
       <Header onOpenMenu={() => setMenuOpen(true)} onOpenSearch={openSearch} />
       <MobileDrawer open={menuOpen} onClose={closeMenu} />
       {/* Mounted only while open, so every search starts with an empty box and fresh state. */}
-      {searchOpen && <CommandPalette open onClose={closeSearch} />}
+      {searchOpen && (
+        <Suspense fallback={null}>
+          <CommandPalette open onClose={closeSearch} />
+        </Suspense>
+      )}
 
       <div className="flex">
         <aside aria-label="Site sections" className="no-print sticky top-14 hidden h-[calc(100vh-3.5rem)] w-60 shrink-0 overflow-y-auto border-r border-line bg-surface p-3 lg:block">
@@ -91,7 +97,10 @@ export function AppShell() {
             {/* Printed pages say where they came from; the screen header is not printed. */}
             <p className="mb-4 hidden border-b border-line pb-2 text-xs print:block">{SITE.name}</p>
             <Breadcrumbs />
-            <Outlet />
+            {/* Pages are lazy-loaded (App.tsx); this shows briefly while one downloads. */}
+            <Suspense fallback={<p className="text-muted" role="status">Loading…</p>}>
+              <Outlet />
+            </Suspense>
           </main>
           <Footer />
         </div>
