@@ -47,10 +47,11 @@ src/
     service-models.json   How agile fits run / change / mixed streams (exactly these three)
     snippets/*.md         Short Markdown blocks pages embed (intros, help panels). Ids in REQUIRED_SNIPPETS.
     transformation.json   Intro, currentPhase (where GTIS is now), 5 phases with checklists, pilot criteria
+    coach-plan.json       Plan builder: baseline steps, diagnostic questions + what each answer adds, goals, cadences
     metrics.json          (phase 8) metric definitions
     resources/*.json      (phase 9) glossary, faq, reading-list, changelog
     transformation/*.md   Guide pages under /transformation/<file-name>
-    coach/*.md            (phase 5) playbook pages under /coach/<file-name>
+    coach/*.md            Playbook pages under /coach/<file-name>
     ways-of-working/*.md  (phase 6) pages under /ways-of-working/<file-name>
     ai/*.md               (phase 8) pages under /ai/<file-name>
     templates/*.md        (phase 7) templates under /templates/<file-name>
@@ -185,6 +186,20 @@ Body in Markdown. Tables and task lists work.
 
 Fixed routes in this section: `/transformation/pilot-scoring` (a doc may not use that file name).
 
+## Coach Playbook: what to edit
+
+- **Playbook pages:** Markdown in `src/content/coach/`, ordered by `order`. Add a file to add a page.
+- **Plan builder** (`/coach/plan-builder`): all its wording is in `src/content/coach-plan.json`.
+  - `baseline`: steps in every plan.
+  - `diagnostics`: the six "reading a stream" questions. `effects` maps an option id to the steps that
+    answer adds (`weeks1to2`, `days1to30`, `days31to60`, `days61to90`, `risks`). Keys must match option ids.
+  - `goals`: coaching goals (up to three can be chosen) and the steps each adds.
+  - `cadences`, `exitCriteria`.
+  - The plan also pulls the chosen stream's `first90Days`, `coachingFocus`, `risksToAgility` and `metrics`
+    from `streams.json`. Layout and dates are built in `src/lib/coachPlan.ts`.
+- Reusable bits from this phase: `SectionPage` (section landing with tools and page list),
+  `lib/download.ts` (download / copy), and `<Markdown demote>` for documents shown inside a page.
+
 ## How to add a template
 
 Create `src/content/templates/<file-name>.md`. The library page picks it up automatically.
@@ -219,7 +234,8 @@ streamTypes: [run, change, mixed]
 2. Content schema, types, loaders, `validate:content`. **(done)**
 3. Streams: cards + filters, stream map (SVG dependency graph + table), detail tabs. **(done)**
 4. Transformation: journey page, phase tracker (Home), checklists, pilot scoring, guide pages. **(done)**
-5. Coach Playbook. 6. Ways of Working. 7. Templates.
+5. Coach Playbook: 8 Markdown pages, section landing, 90-day plan builder (download .md). **(done)**
+6. Ways of Working. 7. Templates.
 8. Metrics + AI. 9. Search, command palette, role lens, print. 10. Accessibility, README, update guide.
 
 Pages not yet built show a `BuildNote`. Remove it when the phase lands.

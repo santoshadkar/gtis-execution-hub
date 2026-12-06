@@ -46,11 +46,22 @@ const components: Components = {
   ),
 }
 
+/**
+ * For documents shown inside a page (plan previews, template previews): every heading moves down one
+ * level so the page keeps a single h1. Visual sizes follow the original level.
+ */
+const demoted: Components = {
+  ...components,
+  h1: ({ children }) => <h2 className="!mt-0 text-2xl">{children}</h2>,
+  h2: ({ children }) => <h3 id={headingId(textOf(children))} className="text-xl">{children}</h3>,
+  h3: ({ children }) => <h4 id={headingId(textOf(children))} className="text-lg">{children}</h4>,
+}
+
 /** Renders content Markdown with GitHub-flavoured extras (tables, task lists) and router-aware links. */
-export function Markdown({ children, className = '' }: { children: string; className?: string }) {
+export function Markdown({ children, className = '', demote = false }: { children: string; className?: string; demote?: boolean }) {
   return (
     <div className={`prose max-w-none dark:prose-invert prose-a:text-accent prose-headings:scroll-mt-20 ${className}`}>
-      <ReactMarkdown remarkPlugins={[remarkGfm]} components={components}>
+      <ReactMarkdown remarkPlugins={[remarkGfm]} components={demote ? demoted : components}>
         {children}
       </ReactMarkdown>
     </div>

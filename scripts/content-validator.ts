@@ -28,6 +28,7 @@ import { parseFrontMatter } from '../src/lib/content/frontmatter'
 import { classifyLink, extractLinks, headingIds, routeOf } from '../src/lib/content/links'
 import {
   changelogFileSchema,
+  coachPlanFileSchema,
   docFrontMatterSchema,
   faqFileSchema,
   glossaryFileSchema,
@@ -71,6 +72,7 @@ const JSON_SPECS: Record<string, JsonSpec> = {
   'service-models.json': { schema: serviceModelsFileSchema, required: true },
   'streams.json': { schema: streamsFileSchema, required: true },
   'transformation.json': { schema: transformationFileSchema, required: true },
+  'coach-plan.json': { schema: coachPlanFileSchema, required: true },
   'metrics.json': { schema: metricsFileSchema, required: false, phase: 8 },
   'resources/glossary.json': { schema: glossaryFileSchema, required: false, phase: 9 },
   'resources/faq.json': { schema: faqFileSchema, required: false, phase: 9 },
@@ -269,6 +271,21 @@ export function validateContent(files: Files, today = new Date()): Report {
   if (valid['service-models.json']) {
     const ids = ((data['service-models.json'] as Rec).models as Rec[]).map((m) => m.id as string)
     for (const id of ['run', 'change', 'mixed']) if (!ids.includes(id)) err('service-models.json', `no entry for "${id}"`)
+  }
+
+  if (valid['coach-plan.json']) {
+    const plan = data['coach-plan.json'] as Rec
+    const diags = plan.diagnostics as Rec[]
+    for (const d of duplicates(diags.map((x) => x.id as string))) err('coach-plan.json', `diagnostic id "${d}" is used more than once`)
+    for (const d of diags) {
+      const optionIds = (d.options as Rec[]).map((o) => o.id as string)
+      for (const dup of duplicates(optionIds)) err('coach-plan.json', `option id "${dup}" is used more than once`, `diagnostics "${d.id}"`)
+      for (const key of Object.keys(d.effects as Rec)) {
+        if (!optionIds.includes(key)) err('coach-plan.json', `effect "${key}" does not match an option id (${optionIds.join(', ')})`, `diagnostics "${d.id}".effects`)
+      }
+    }
+    for (const d of duplicates((plan.goals as Rec[]).map((g) => g.id as string))) err('coach-plan.json', `goal id "${d}" is used more than once`)
+    for (const d of duplicates((plan.cadences as Rec[]).map((c) => c.id as string))) err('coach-plan.json', `cadence id "${d}" is used more than once`)
   }
 
   if (valid['transformation.json']) {

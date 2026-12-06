@@ -14,6 +14,7 @@ import { z } from 'zod'
 
 const text = z.string().trim().min(1, 'must not be empty')
 const nonEmptyList = z.array(text).min(1, 'needs at least one item')
+const textList = z.array(text)
 const slug = z
   .string()
   .regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, 'must be lowercase letters, numbers and single dashes, e.g. "cloud-and-hosting"')
@@ -160,6 +161,41 @@ export const transformationFileSchema = z.strictObject({
 export type Phase = z.infer<typeof phaseSchema>
 export type CurrentPhase = z.infer<typeof transformationFileSchema>['currentPhase']
 export type PilotCriterion = z.infer<typeof pilotCriterionSchema>
+
+// ---------- coaching plan builder ----------
+
+/** Items a diagnostic answer or a goal adds to the generated 90-day plan. All lists optional. */
+export const planAdditionsSchema = z.strictObject({
+  weeks1to2: textList.optional(),
+  days1to30: textList.optional(),
+  days31to60: textList.optional(),
+  days61to90: textList.optional(),
+  risks: textList.optional(),
+})
+export type PlanAdditions = z.infer<typeof planAdditionsSchema>
+
+export const coachPlanFileSchema = z.strictObject({
+  _readme: z.string().optional(),
+  /** Always in every plan. */
+  baseline: planAdditionsSchema,
+  /** "Reading a stream" questions. Each answer can add items to the plan. */
+  diagnostics: z
+    .array(
+      z.strictObject({
+        id: slug,
+        question: text,
+        help: text,
+        options: z.array(z.strictObject({ id: slug, label: text })).min(2),
+        /** Keyed by option id. */
+        effects: z.record(slug, planAdditionsSchema),
+      }),
+    )
+    .min(1),
+  goals: z.array(z.strictObject({ id: slug, label: text, description: text, adds: planAdditionsSchema })).min(1),
+  cadences: z.array(z.strictObject({ id: slug, label: text, description: text })).min(1),
+  exitCriteria: nonEmptyList,
+})
+export type CoachPlanContent = z.infer<typeof coachPlanFileSchema>
 
 // ---------- metrics ----------
 

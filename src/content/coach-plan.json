@@ -1,0 +1,223 @@
+{
+  "_readme": "Content for the 90-day coaching plan builder (/coach/plan-builder). The generated plan combines: baseline (always included), the chosen stream's first90Days and coachingFocus from streams.json, items added by each diagnostic answer, and items added by each chosen goal. effects keys must match option ids. Run npm run validate:content after editing.",
+  "baseline": {
+    "weeks1to2": [
+      "Agree the coaching contract with the stream lead: goals, roles, cadence, confidentiality.",
+      "Observe the team's work and meetings for two weeks without changing anything.",
+      "Hold one-to-one conversations with the lead and three to five team members.",
+      "Play back observations to the team and lead at the end of week two."
+    ],
+    "days1to30": [
+      "Weekly coaching session with the stream lead in the calendar."
+    ],
+    "days31to60": [
+      "Mid-point check of contract goals with the stream lead and sponsor."
+    ],
+    "days61to90": [
+      "Agree with the lead what the stream keeps, changes or drops.",
+      "Write a short handover note and plan the step-down of coaching."
+    ],
+    "risks": [
+      "Coaching slips when the team is busy. Keep the lead session even in incident weeks, shortened if needed."
+    ]
+  },
+  "diagnostics": [
+    {
+      "id": "work-mix",
+      "question": "What is the mix of run and change work?",
+      "help": "Run: incidents, requests, patching. Change: projects, platform features, migrations.",
+      "options": [
+        { "id": "mostly-run", "label": "Mostly run (over 70%)" },
+        { "id": "even", "label": "Roughly even" },
+        { "id": "mostly-change", "label": "Mostly change (over 70%)" }
+      ],
+      "effects": {
+        "mostly-run": {
+          "days1to30": ["Design a Kanban board with classes of service for all work types."],
+          "days31to60": ["Introduce a weekly replenishment meeting and a fortnightly flow review."]
+        },
+        "even": {
+          "days1to30": ["Design a two-lane board (planned and unplanned) and agree a first capacity split."],
+          "days31to60": ["Review the capacity split with real data and adjust it."]
+        },
+        "mostly-change": {
+          "days1to30": ["Confirm a product owner and order the backlog by value to users."],
+          "days31to60": ["Run sprint reviews with real users of what the stream delivers."]
+        }
+      }
+    },
+    {
+      "id": "interrupts",
+      "question": "How often is planned work interrupted?",
+      "help": "Count expedited tickets and pulls onto urgent work over a typical week.",
+      "options": [
+        { "id": "low", "label": "Rarely" },
+        { "id": "medium", "label": "A few times a week" },
+        { "id": "high", "label": "Several times a day" }
+      ],
+      "effects": {
+        "high": {
+          "weeks1to2": ["Ask the team to log every interruption for two weeks: source, type, real urgency."],
+          "days1to30": ["Agree a written definition of urgent and an expedite policy."],
+          "days31to60": ["Trial an interrupt-shield rota for four weeks and review it."],
+          "days61to90": ["Remove or automate the biggest repeat source of interruptions."],
+          "risks": ["Planned improvements keep losing to urgent work. Protect a fixed share of capacity and make it visible."]
+        },
+        "medium": {
+          "days1to30": ["Give unplanned work its own lane on the board."]
+        }
+      }
+    },
+    {
+      "id": "change-windows",
+      "question": "How constrained is the work by change windows and approvals?",
+      "help": "Think about how long changes wait for a window or a change board decision.",
+      "options": [
+        { "id": "low", "label": "Little constraint" },
+        { "id": "medium", "label": "Some work waits for windows" },
+        { "id": "high", "label": "Most changes wait for windows or approval" }
+      ],
+      "effects": {
+        "high": {
+          "days1to30": ["Add a 'waiting for approval or window' column and start measuring time spent there."],
+          "days31to60": ["Align replenishment with the change calendar."],
+          "days61to90": ["Take wait-time data to service management and propose one standard pre-approved change."],
+          "risks": ["Work piles up before each change window. Watch WIP in the waiting column."]
+        }
+      }
+    },
+    {
+      "id": "vendors",
+      "question": "How much does the work depend on vendors or outsourced providers?",
+      "help": "Look at tickets waiting on third parties and how long they wait.",
+      "options": [
+        { "id": "low", "label": "Little" },
+        { "id": "medium", "label": "Some" },
+        { "id": "high", "label": "A lot" }
+      ],
+      "effects": {
+        "high": {
+          "days1to30": ["Map vendor handovers and track vendor wait time separately on the board."],
+          "days61to90": ["Share vendor wait-time data with vendor management for the next supplier review."],
+          "risks": ["The team is blamed for delays that sit with vendors. Keep vendor waits visible and separate."]
+        },
+        "medium": {
+          "days31to60": ["Invite a vendor delivery contact to one replenishment or review."]
+        }
+      }
+    },
+    {
+      "id": "controls",
+      "question": "How heavy are regulatory, audit or security controls?",
+      "help": "Separate controls that are mandatory from those that are habit.",
+      "options": [
+        { "id": "light", "label": "Light" },
+        { "id": "moderate", "label": "Moderate" },
+        { "id": "heavy", "label": "Heavy" }
+      ],
+      "effects": {
+        "heavy": {
+          "weeks1to2": ["List each control with its source (regulation, audit, contract, habit) with the lead and a risk contact."],
+          "days1to30": ["Build mandatory controls into the Definition of Done rather than a separate end step."],
+          "risks": ["Changes to the way of working are seen as weakening controls. Involve risk or compliance contacts early."]
+        }
+      }
+    },
+    {
+      "id": "on-call",
+      "question": "How heavy is on-call?",
+      "help": "Pages per rota and how much other work the on-call person can still do.",
+      "options": [
+        { "id": "light", "label": "Light" },
+        { "id": "moderate", "label": "Moderate" },
+        { "id": "heavy", "label": "Heavy" }
+      ],
+      "effects": {
+        "heavy": {
+          "days1to30": ["Treat on-call as a capacity cost in planning; do not plan the on-call person for project work."],
+          "days31to60": ["Review alert volume with the team and remove or tune the noisiest alerts."],
+          "days61to90": ["Start tracking toil and agree a toil limit with the lead."],
+          "risks": ["Burnout among the few people who carry on-call. Watch team health and spread knowledge."]
+        }
+      }
+    }
+  ],
+  "goals": [
+    {
+      "id": "visibility",
+      "label": "Make all work visible",
+      "description": "Everyone can see what the stream is working on, including interruptions.",
+      "adds": {
+        "days1to30": ["All work, planned and unplanned, is on one board the team uses daily."]
+      }
+    },
+    {
+      "id": "flow",
+      "label": "Improve flow and reduce waiting",
+      "description": "Work moves from request to done faster and more predictably.",
+      "adds": {
+        "days31to60": ["Set WIP limits and review them with cycle-time data."],
+        "days61to90": ["Compare lead time with the baseline and share the result with the team."]
+      }
+    },
+    {
+      "id": "predictability",
+      "label": "More predictable delivery",
+      "description": "Stakeholders get reliable forecasts instead of guessed dates.",
+      "adds": {
+        "days31to60": ["Start measuring throughput so forecasts can use the team's own data."],
+        "days61to90": ["Give stakeholders a data-based forecast for one piece of work and review its accuracy."]
+      }
+    },
+    {
+      "id": "reliability",
+      "label": "Fewer and shorter incidents",
+      "description": "Services are more stable and recover faster when they fail.",
+      "adds": {
+        "days1to30": ["Agree a blameless post-incident review format and use it for the next significant incident."],
+        "days61to90": ["Track incident actions to completion and check the repeat-incident trend."]
+      }
+    },
+    {
+      "id": "capability",
+      "label": "Build the team's own agile capability",
+      "description": "The team and its lead run their ways of working without the coach.",
+      "adds": {
+        "days31to60": ["Hand facilitation of stand-up and retrospective to team members."],
+        "days61to90": ["Coach the team's Scrum Master or flow lead to run refinement and reviews."]
+      }
+    },
+    {
+      "id": "stakeholders",
+      "label": "Better relationships with customers and stakeholders",
+      "description": "Internal customers understand how to work with the stream and see progress.",
+      "adds": {
+        "days31to60": ["Invite one or two internal customers to a review."],
+        "days61to90": ["Publish how to request work from the stream and what to expect."]
+      }
+    }
+  ],
+  "cadences": [
+    {
+      "id": "weekly",
+      "label": "Weekly (recommended)",
+      "description": "45 minutes with the stream lead every week, plus coaching in the team's own meetings. Monthly 30-minute check-in with the lead and sponsor."
+    },
+    {
+      "id": "fortnightly",
+      "label": "Every two weeks",
+      "description": "60 minutes with the stream lead every two weeks, plus attendance at the team's retrospective. Monthly check-in with the sponsor."
+    },
+    {
+      "id": "intensive",
+      "label": "Intensive start",
+      "description": "Two or three days a week embedded with the team for the first month, then weekly sessions with the lead."
+    }
+  ],
+  "exitCriteria": [
+    "The team runs its own stand-up, refinement and retrospective without the coach.",
+    "The stream lead can explain what changed, why, and what they will keep doing.",
+    "Improvements continue to happen without the coach prompting them.",
+    "The agreed contract goals are met, or there is an agreed reason why not."
+  ]
+}

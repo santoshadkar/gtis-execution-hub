@@ -13,6 +13,7 @@ import site from '../../content/site.json'
 import { parseFrontMatter } from './frontmatter'
 import type {
   ChangelogEntry,
+  CoachPlanContent,
   CurrentPhase,
   DocFrontMatter,
   FaqItem,
@@ -80,6 +81,10 @@ export const TRANSFORMATION_INTRO = transformation?.intro ?? ''
 export const CURRENT_PHASE: CurrentPhase | undefined = transformation?.currentPhase
 export const PHASES: Phase[] = transformation?.phases ?? []
 export const PILOT_CRITERIA: PilotCriterion[] = transformation?.pilotCriteria ?? []
+
+// ---------- coaching plan builder ----------
+
+export const COACH_PLAN: CoachPlanContent | undefined = json<CoachPlanContent>('coach-plan.json')
 
 // ---------- metrics ----------
 

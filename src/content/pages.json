@@ -70,5 +70,11 @@
     "summary": "Score candidate streams against the pilot criteria and see them ranked.",
     "owner": "Enterprise Agile Coach (placeholder)",
     "lastReviewed": "2026-12-06"
+  },
+  "planBuilder": {
+    "title": "90-day coaching plan builder",
+    "summary": "Answer a few questions about a stream and get a dated 90-day coaching plan you can download as Markdown.",
+    "owner": "Enterprise Agile Coach (placeholder)",
+    "lastReviewed": "2026-12-06"
   }
 }

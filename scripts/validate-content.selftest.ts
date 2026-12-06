@@ -42,6 +42,24 @@ function baseline(): Record<string, unknown> {
       models: ['run', 'change', 'mixed'].map((id) => ({ id, label: id, summary: 's', howAgileFits: 'h', cadences: ['c'], watchOutFor: ['w'] })),
     },
     'snippets/streams-intro.md': '---\ntitle: Intro\n---\nSee the [map](/streams/map) and [metrics tab](/streams/network?tab=metrics).',
+    'coach-plan.json': {
+      baseline: { weeks1to2: ['observe'] },
+      diagnostics: [
+        {
+          id: 'interrupts',
+          question: 'q',
+          help: 'h',
+          options: [
+            { id: 'low', label: 'Low' },
+            { id: 'high', label: 'High' },
+          ],
+          effects: { high: { days1to30: ['make interrupts visible'] } },
+        },
+      ],
+      goals: [{ id: 'flow', label: 'Flow', description: 'd', adds: {} }],
+      cadences: [{ id: 'weekly', label: 'Weekly', description: 'd' }],
+      exitCriteria: ['x'],
+    },
     'transformation.json': {
       intro: 'i',
       currentPhase: { id: 'discover', asOf: '2026-12-01', verified: false },
@@ -148,6 +166,8 @@ const cases: Case[] = [
   ['duplicate checklist id', (c) => c['transformation.json'].phases[0].checklist.push({ id: 'one', text: 'again' }), /checklist id "one"/],
   ['pilot weight out of range', (c) => (c['transformation.json'].pilotCriteria[0].weight = 5), /weight/],
   ['doc slug clashes with tool route', (c) => (c['transformation/pilot-scoring.md'] = '---\ntitle: x\nsummary: s\norder: 1\n---\nBody'), /already used by a built-in page/],
+  ['plan effect for unknown option', (c) => (c['coach-plan.json'].diagnostics[0].effects = { medium: {} }), /effect "medium" does not match/],
+  ['plan additions typo', (c) => (c['coach-plan.json'].baseline = { week1to2: ['x'] }), /unknown field\(s\) "week1to2"/],
   ['bad template category', (c) => (c['templates/stream-charter.md'] = (c['templates/stream-charter.md'] as string).replace('stream-setup', 'misc')), /category/],
 ]
 

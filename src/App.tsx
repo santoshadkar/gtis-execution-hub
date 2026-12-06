@@ -9,6 +9,7 @@ import { HomePage } from './pages/HomePage'
 import { MetricsPage } from './pages/MetricsPage'
 import { NotFoundPage } from './pages/NotFoundPage'
 import { PilotScoringPage } from './pages/PilotScoringPage'
+import { PlanBuilderPage } from './pages/PlanBuilderPage'
 import { ResourcesPage } from './pages/ResourcesPage'
 import { StreamDetailPage } from './pages/StreamDetailPage'
 import { StreamMapPage } from './pages/StreamMapPage'
@@ -32,6 +33,8 @@ export default function App() {
               <Route path="transformation/pilot-scoring" element={<PilotScoringPage />} />
               <Route path="transformation/:slug" element={<DocPage collection="transformation" />} />
               <Route path="coach" element={<CoachPage />} />
+              <Route path="coach/plan-builder" element={<PlanBuilderPage />} />
+              <Route path="coach/:slug" element={<DocPage collection="coach" />} />
               <Route path="ways-of-working" element={<WaysOfWorkingPage />} />
               <Route path="templates" element={<TemplatesPage />} />
               <Route path="metrics" element={<MetricsPage />} />
