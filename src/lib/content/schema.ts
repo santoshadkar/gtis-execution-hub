@@ -145,10 +145,20 @@ export const pilotCriterionSchema = z.strictObject({
 })
 export const transformationFileSchema = z.strictObject({
   _readme: z.string().optional(),
+  /** Markdown shown at the top of the journey page. */
+  intro: text,
+  /** Where GTIS is right now. Set by the owner; shown on Home and the journey page. */
+  currentPhase: z.strictObject({
+    id: slug,
+    asOf: isoDate,
+    verified: z.boolean(),
+    note: text.optional(),
+  }),
   phases: z.array(phaseSchema).min(1),
   pilotCriteria: z.array(pilotCriterionSchema).min(1),
 })
 export type Phase = z.infer<typeof phaseSchema>
+export type CurrentPhase = z.infer<typeof transformationFileSchema>['currentPhase']
 export type PilotCriterion = z.infer<typeof pilotCriterionSchema>
 
 // ---------- metrics ----------

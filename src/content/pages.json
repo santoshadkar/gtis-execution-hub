@@ -58,5 +58,17 @@
     "summary": "That link does not point to anything in the hub.",
     "owner": "Enterprise Agile Coach (placeholder)",
     "lastReviewed": "2026-12-06"
+  },
+  "streamMap": {
+    "title": "Stream map",
+    "summary": "How the streams depend on each other. Built from the dependenciesOn field in streams.json.",
+    "owner": "Enterprise Agile Coach (placeholder)",
+    "lastReviewed": "2026-12-06"
+  },
+  "pilotScoring": {
+    "title": "Pilot scoring helper",
+    "summary": "Score candidate streams against the pilot criteria and see them ranked.",
+    "owner": "Enterprise Agile Coach (placeholder)",
+    "lastReviewed": "2026-12-06"
   }
 }

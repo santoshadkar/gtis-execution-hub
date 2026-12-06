@@ -42,9 +42,7 @@ export function StreamMapPage() {
   return (
     <>
       <PageHeader
-        pageKey="streams"
-        title="Stream map"
-        summary="How the streams depend on each other. Built from the dependenciesOn field in streams.json."
+        pageKey="streamMap"
         badges={STREAMS.some((s) => !s.verified) ? <UnverifiedBadge /> : undefined}
       />
 

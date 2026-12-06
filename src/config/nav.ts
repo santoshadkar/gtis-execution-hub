@@ -1,9 +1,9 @@
 import type { LucideIcon } from 'lucide-react'
 import { Bot, ChartBar, Compass, FileText, House, Layers, Library, Route, Workflow } from 'lucide-react'
-import { STREAMS } from '../lib/content/load'
-import { STATIC_PAGES, streamPath } from './routes'
+import { getDocs, STREAMS } from '../lib/content/load'
+import { docPath, EXTRA_PAGE_KEYS, STATIC_PAGES, streamPath } from './routes'
 
-export type PageKey = (typeof STATIC_PAGES)[number]['pageKey'] | 'notFound'
+export type PageKey = (typeof STATIC_PAGES)[number]['pageKey'] | (typeof EXTRA_PAGE_KEYS)[number]
 
 export interface NavChild {
   to: string
@@ -34,6 +34,10 @@ const ICONS: Record<(typeof STATIC_PAGES)[number]['pageKey'], LucideIcon> = {
 /** Sidebar navigation, in order. Paths and labels come from config/routes.ts. */
 const CHILDREN: Partial<Record<PageKey, NavChild[]>> = {
   streams: [{ to: '/streams/map', label: 'Stream map' }, ...STREAMS.map((st) => ({ to: streamPath(st.id), label: st.name }))],
+  transformation: [
+    ...getDocs('transformation').map((d) => ({ to: docPath('transformation', d.slug), label: d.title })),
+    { to: '/transformation/pilot-scoring', label: 'Pilot scoring helper' },
+  ],
 }
 
 export const NAV: NavItem[] = STATIC_PAGES.map((p) => ({
@@ -52,5 +56,5 @@ export function crumbLabel(path: string): string {
     if (child) return child.label
   }
   const last = path.slice(path.lastIndexOf('/') + 1)
-  return decodeURIComponent(last).replace(/-/g, ' ').replace(/^w/, (c) => c.toUpperCase())
+  return decodeURIComponent(last).replace(/-/g, ' ').replace(/^\w/, (c) => c.toUpperCase())
 }

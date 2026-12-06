@@ -13,6 +13,7 @@ import site from '../../content/site.json'
 import { parseFrontMatter } from './frontmatter'
 import type {
   ChangelogEntry,
+  CurrentPhase,
   DocFrontMatter,
   FaqItem,
   GlossaryTerm,
@@ -72,7 +73,11 @@ export const getServiceModel = (id: ServiceModel) => SERVICE_MODELS.find((m) => 
 
 // ---------- transformation ----------
 
-const transformation = json<{ phases: Phase[]; pilotCriteria: PilotCriterion[] }>('transformation.json')
+const transformation = json<{ intro: string; currentPhase: CurrentPhase; phases: Phase[]; pilotCriteria: PilotCriterion[] }>(
+  'transformation.json',
+)
+export const TRANSFORMATION_INTRO = transformation?.intro ?? ''
+export const CURRENT_PHASE: CurrentPhase | undefined = transformation?.currentPhase
 export const PHASES: Phase[] = transformation?.phases ?? []
 export const PILOT_CRITERIA: PilotCriterion[] = transformation?.pilotCriteria ?? []
 

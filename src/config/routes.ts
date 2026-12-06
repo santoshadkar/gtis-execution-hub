@@ -19,7 +19,7 @@ export const STATIC_PAGES = [
 ] as const
 
 /** Page keys in pages.json that are not top-level nav entries. */
-export const EXTRA_PAGE_KEYS = ['notFound'] as const
+export const EXTRA_PAGE_KEYS = ['notFound', 'streamMap', 'pilotScoring'] as const
 
 /**
  * Folders of Markdown pages under src/content/. Every `<dir>/<slug>.md` is served at `<base>/<slug>`.
@@ -46,14 +46,14 @@ export const STREAMS_BASE = '/streams'
  * (e.g. "/transformation/pilot-scoring"). A doc, template or stream may not take one of these URLs.
  * Added as each build phase creates them.
  */
-export const FIXED_SUBROUTES: string[] = ['/streams/map']
+export const FIXED_SUBROUTES: string[] = ['/streams/map', '/transformation/pilot-scoring']
 
 export const streamPath = (id: string) => `${STREAMS_BASE}/${id}`
 export const templatePath = (id: string) => `${TEMPLATES_BASE}/${id}`
 export const docPath = (collection: DocCollectionKey, slug: string) => `${DOC_COLLECTIONS[collection].base}/${slug}`
 
 /** Snippets (content/snippets/<id>.md) that pages embed. The validator fails if one is missing. */
-export const REQUIRED_SNIPPETS = ['streams-intro', 'streams-edit-help', 'stream-map-help'] as const
+export const REQUIRED_SNIPPETS = ['streams-intro', 'streams-edit-help', 'stream-map-help', 'pilot-scoring-help'] as const
 export const SNIPPETS_DIR = 'snippets'
 
 /** Detail-page tabs for a stream, linkable as /streams/<id>?tab=<tab>. */

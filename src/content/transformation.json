@@ -1,0 +1,402 @@
+{
+  "_readme": "The GTIS transformation journey. currentPhase is where GTIS is now: update id and asOf as things move, and set verified to true once leadership confirms it. Checklist ids are saved in people's browsers: renaming one resets that tick for everyone. Run npm run validate:content after editing.",
+  "intro": "The transformation runs in five phases. They overlap in practice: a stream can be piloting while another is still being discovered. Use the phases to know what has to be true before moving on, not as a strict sequence.\n\nEach phase lists what the coach and leadership each need to do. Most transformations stall because leadership actions are skipped, not coach actions. The checklists save in your browser only, so each coach or lead can track their own view.",
+  "currentPhase": {
+    "id": "discover",
+    "asOf": "2026-12-06",
+    "verified": false,
+    "note": "Placeholder: the transformation is described as just starting. Confirm the real phase with GTIS leadership."
+  },
+  "phases": [
+    {
+      "id": "discover",
+      "name": "Discover",
+      "goal": "Understand how GTIS works today, where the pain is and what the streams really look like, before proposing any change.",
+      "entryCriteria": [
+        "A sponsor in GTIS leadership has asked for the transformation and agreed to support it.",
+        "Coaches have access to stream leads and can observe teams at work.",
+        "Leadership has agreed that discovery findings will be shared openly, including uncomfortable ones."
+      ],
+      "activities": [
+        "Interview stream leads, team members, service owners and a few internal customers.",
+        "Map the current streams: what each one does, its work types, and who it depends on.",
+        "Run one or two value-stream mapping sessions on common work, for example a firewall request or a server build.",
+        "Observe existing meetings: stand-ups, change boards, service reviews, planning.",
+        "Collect baseline data that already exists: ticket ageing, lead times, incident trends, change volumes.",
+        "Note the controls that cannot change (regulatory, contractual) versus those that are habit."
+      ],
+      "deliverables": [
+        "Current-state assessment: a short, honest write-up per stream.",
+        "Confirmed stream map with real names, scope and dependencies.",
+        "Two or more value-stream maps showing waiting time.",
+        "Baseline metrics with how they were collected.",
+        "List of fixed constraints and negotiable ones."
+      ],
+      "coachActions": [
+        "Listen more than you talk. Do not propose solutions yet.",
+        "Spend time with the people doing the work, not only the leads.",
+        "Write findings in the team's language, not agile jargon.",
+        "Check facts back with the people you interviewed before sharing them.",
+        "Update the stream content in this hub as real information replaces placeholders."
+      ],
+      "leadershipActions": [
+        "Explain to GTIS why the transformation is happening, in plain terms.",
+        "Make time for interviews and value-stream mapping in teams' schedules.",
+        "Share existing data and reports without polishing them first.",
+        "Hear the findings without defending the current state."
+      ],
+      "risks": [
+        {
+          "risk": "Discovery drags on for months and people lose interest.",
+          "mitigation": "Timebox discovery (for example four to six weeks) and share early findings as you go."
+        },
+        {
+          "risk": "People tell coaches what they think leadership wants to hear.",
+          "mitigation": "Interview without managers present, promise anonymity in the write-up, and observe real work rather than relying only on interviews."
+        },
+        {
+          "risk": "Baseline data is missing or unreliable.",
+          "mitigation": "Use what exists, note its limits, and start collecting simple data now (for example, start and finish dates on a board)."
+        },
+        {
+          "risk": "The exercise is seen as an audit of individuals.",
+          "mitigation": "Focus findings on systems and processes, never on named people."
+        }
+      ],
+      "exitCriteria": [
+        "Leadership has read and discussed the current-state assessment.",
+        "Stream map confirmed by stream leads.",
+        "Baseline metrics agreed as the starting point.",
+        "Candidate pilot streams identified."
+      ],
+      "checklist": [
+        { "id": "sponsor-confirmed", "text": "Sponsor confirmed and expectations agreed in writing." },
+        { "id": "interviews-done", "text": "Interviews held with every stream lead and a sample of team members." },
+        { "id": "stream-map-confirmed", "text": "Stream map confirmed: names, scope, dependencies." },
+        { "id": "vsm-done", "text": "At least two value-stream maps completed with waiting time measured." },
+        { "id": "baseline-collected", "text": "Baseline metrics collected and their source noted." },
+        { "id": "constraints-listed", "text": "Fixed and negotiable constraints listed." },
+        { "id": "assessment-shared", "text": "Current-state assessment shared with leadership and teams." }
+      ],
+      "verified": true
+    },
+    {
+      "id": "align",
+      "name": "Align",
+      "goal": "Agree with GTIS leadership what the transformation is for, how it will be run, and where to start.",
+      "entryCriteria": [
+        "Current-state assessment has been shared and discussed.",
+        "Leadership team can meet together for alignment sessions."
+      ],
+      "activities": [
+        "Facilitate a leadership session to agree the problem the transformation solves and what success looks like.",
+        "Draft a short set of working principles (for example 'make work visible', 'stop starting, start finishing').",
+        "Agree how the transformation itself will be governed: who decides, how often it is reviewed.",
+        "Score candidate pilot streams and choose two or three.",
+        "Agree what leaders will do differently, not only what teams will do.",
+        "Plan how the change will be communicated to GTIS."
+      ],
+      "deliverables": [
+        "One-page transformation vision and outcomes.",
+        "Working principles agreed by leadership.",
+        "Transformation backlog and review cadence.",
+        "Chosen pilot streams with reasons.",
+        "Leadership commitments list.",
+        "Communication plan."
+      ],
+      "coachActions": [
+        "Facilitate; do not write the vision for leadership.",
+        "Push for outcomes that can be measured, not activities.",
+        "Use the pilot scoring helper to make the selection visible and fair.",
+        "Name the leadership behaviours that will make or break the pilots.",
+        "Contract with each pilot stream lead before the pilot starts."
+      ],
+      "leadershipActions": [
+        "Own the vision and present it to GTIS yourselves.",
+        "Agree to protect pilot teams from extra demands during the pilot.",
+        "Commit to attending pilot reviews.",
+        "Decide how transformation progress will be reviewed, and attend those reviews.",
+        "Agree what you will stop asking for (for example, detailed date plans for run work)."
+      ],
+      "risks": [
+        {
+          "risk": "Leaders agree in the room but act differently afterwards.",
+          "mitigation": "Write down specific commitments and review them openly at the transformation review."
+        },
+        {
+          "risk": "The vision is generic ('be more agile') and gives no direction.",
+          "mitigation": "Tie it to problems found in discovery, for example waiting times or incident trends."
+        },
+        {
+          "risk": "Pilots are chosen for politics rather than learning.",
+          "mitigation": "Use the scoring criteria and publish the reasons."
+        },
+        {
+          "risk": "Governance becomes another heavy reporting layer.",
+          "mitigation": "One short review per month, using the same board and metrics the teams use."
+        }
+      ],
+      "exitCriteria": [
+        "Vision and principles published to GTIS.",
+        "Pilot streams chosen and their leads agree to take part.",
+        "Transformation review cadence in the calendar.",
+        "Leadership commitments written down."
+      ],
+      "checklist": [
+        { "id": "vision-agreed", "text": "Vision and outcomes agreed by the leadership team." },
+        { "id": "principles-agreed", "text": "Working principles agreed." },
+        { "id": "governance-set", "text": "Transformation review cadence and decision rights agreed." },
+        { "id": "pilots-scored", "text": "Candidate streams scored against the pilot criteria." },
+        { "id": "pilots-chosen", "text": "Two or three pilot streams chosen and their leads on board." },
+        { "id": "leader-commitments", "text": "Leadership commitments written down." },
+        { "id": "comms-sent", "text": "Change announced to GTIS by leadership." }
+      ],
+      "verified": true
+    },
+    {
+      "id": "pilot",
+      "name": "Pilot",
+      "goal": "Help two or three streams try new ways of working for real, learn what fits GTIS, and show visible results.",
+      "entryCriteria": [
+        "Pilot streams chosen and their leads have agreed a coaching contract.",
+        "Teams know why they were chosen and what is expected.",
+        "Baseline metrics exist for the pilot streams."
+      ],
+      "activities": [
+        "Run a team kick-off: purpose, working agreement, board design.",
+        "Make all work visible on one board, including interruptions.",
+        "Introduce a light cadence that fits the stream type: Kanban for run, Scrum or Scrumban for change or mixed.",
+        "Set first WIP limits and review them with data.",
+        "Hold regular retrospectives and act on what comes out.",
+        "Run pilot reviews with leadership every four to six weeks."
+      ],
+      "deliverables": [
+        "Working boards and cadences in each pilot stream.",
+        "Team working agreements and Definitions of Done.",
+        "Before-and-after data for the pilot streams.",
+        "Pilot learning log: what worked, what did not, what to change.",
+        "Draft GTIS playbook updates based on what was learned."
+      ],
+      "coachActions": [
+        "Coach the team in its real work; avoid long classroom training.",
+        "Start small: visibility and WIP limits before new roles or tools.",
+        "Meet the stream lead every week on a set coaching cadence.",
+        "Collect stories and data for the pilot reviews.",
+        "Raise impediments that need leadership help quickly and specifically."
+      ],
+      "leadershipActions": [
+        "Attend pilot reviews and ask questions about learning, not only results.",
+        "Remove impediments the teams raise, or explain why not.",
+        "Protect pilot teams from new demands and reorganisations.",
+        "Accept that things will be messier at first."
+      ],
+      "risks": [
+        {
+          "risk": "Pilot teams are swamped by business-as-usual and the pilot fades.",
+          "mitigation": "Agree a capacity allowance for the pilot and make interruptions visible on the board."
+        },
+        {
+          "risk": "The team adopts ceremonies without changing how work flows.",
+          "mitigation": "Measure flow (cycle time, WIP) from the start and discuss it in every retrospective."
+        },
+        {
+          "risk": "Tools are bought before practices are understood.",
+          "mitigation": "Use a physical or simple digital board for the first weeks."
+        },
+        {
+          "risk": "Success is declared too early, or failure too quickly.",
+          "mitigation": "Agree up front how long the pilot runs (for example 12 weeks) and what evidence will decide next steps."
+        }
+      ],
+      "exitCriteria": [
+        "Pilot streams have run their new ways of working for the agreed period.",
+        "Before-and-after data and the learning log have been reviewed with leadership.",
+        "A decision has been made on what to scale and what to change."
+      ],
+      "checklist": [
+        { "id": "contracts-signed", "text": "Coaching contract agreed with each pilot stream lead." },
+        { "id": "kickoffs-held", "text": "Kick-off held with each pilot team." },
+        { "id": "boards-live", "text": "Boards show all work, including interruptions." },
+        { "id": "cadence-running", "text": "Cadence running for at least six weeks." },
+        { "id": "wip-limits-set", "text": "WIP limits set and reviewed with data." },
+        { "id": "pilot-review-held", "text": "At least two pilot reviews held with leadership." },
+        { "id": "learning-log", "text": "Learning log kept and shared." },
+        { "id": "scale-decision", "text": "Decision on what to scale written down." }
+      ],
+      "verified": true
+    },
+    {
+      "id": "scale",
+      "name": "Scale",
+      "goal": "Extend what worked to more streams, build internal capability, and plan across streams.",
+      "entryCriteria": [
+        "Pilot results reviewed and a scaling decision made.",
+        "Playbook updated with pilot learning.",
+        "Funding or capacity agreed for further coaching."
+      ],
+      "activities": [
+        "Roll out to more streams in waves, using pilot teams as examples.",
+        "Start communities of practice for Scrum Masters, product owners, Kanban practitioners and coaches.",
+        "Run role enablement for product owners, Scrum Masters and stream leads.",
+        "Introduce quarterly planning across streams with shared dependency maps.",
+        "Align portfolio and funding conversations with quarterly planning.",
+        "Address organisational blockers found during the pilots, such as change control or procurement."
+      ],
+      "deliverables": [
+        "Rollout plan by wave.",
+        "Active communities of practice with regular sessions.",
+        "Role descriptions and enablement material for GTIS.",
+        "First quarterly planning event and its outputs.",
+        "Changes agreed to organisational processes (for example, standard changes)."
+      ],
+      "coachActions": [
+        "Coach internal Scrum Masters and leads to coach their own teams.",
+        "Support communities of practice without running all of them.",
+        "Facilitate the first quarterly planning events, then hand over.",
+        "Keep the playbook and this hub up to date with what works in GTIS."
+      ],
+      "leadershipActions": [
+        "Fix the organisational blockers that teams cannot fix themselves.",
+        "Plan and fund at the quarterly level, not only annually.",
+        "Give people time for communities of practice.",
+        "Model the new behaviours in leadership meetings."
+      ],
+      "risks": [
+        {
+          "risk": "Scaling copies the pilot template without adapting it to each stream.",
+          "mitigation": "Let each stream choose its approach using the service-model guidance."
+        },
+        {
+          "risk": "Coaching capacity is spread too thin.",
+          "mitigation": "Scale in waves and build internal coaches before adding more streams."
+        },
+        {
+          "risk": "Quarterly planning turns into a big status meeting.",
+          "mitigation": "Focus it on dependencies, capacity and trade-offs; keep status for the board."
+        },
+        {
+          "risk": "Organisational processes still assume the old way of working.",
+          "mitigation": "Keep a visible list of organisational impediments owned by named leaders."
+        }
+      ],
+      "exitCriteria": [
+        "Most streams are using a way of working that fits their type.",
+        "Communities of practice run without coaches leading them.",
+        "Quarterly planning has run at least twice.",
+        "Major organisational blockers have owners and progress."
+      ],
+      "checklist": [
+        { "id": "waves-planned", "text": "Rollout waves planned and communicated." },
+        { "id": "cops-running", "text": "Communities of practice meeting regularly." },
+        { "id": "roles-enabled", "text": "Role enablement delivered for product owners, Scrum Masters and leads." },
+        { "id": "qp-held", "text": "First quarterly planning event held." },
+        { "id": "org-blockers-owned", "text": "Organisational blockers listed with named owners." },
+        { "id": "internal-coaches", "text": "Internal coaches or Scrum Masters coaching teams." }
+      ],
+      "verified": true
+    },
+    {
+      "id": "sustain",
+      "name": "Sustain",
+      "goal": "Make the new ways of working the normal way GTIS runs, so improvement continues after external coaching ends.",
+      "entryCriteria": [
+        "Most streams have adopted new ways of working.",
+        "Internal capability exists to coach and facilitate."
+      ],
+      "activities": [
+        "Review metrics with leadership regularly and use them for decisions.",
+        "Build improvement time into every team's capacity.",
+        "Hand coaching over to internal coaches and Scrum Masters.",
+        "Revisit principles and the playbook every six to twelve months.",
+        "Include agile behaviours in leadership development and hiring."
+      ],
+      "deliverables": [
+        "Regular metrics-driven reviews in the leadership calendar.",
+        "Coaching handover plan completed.",
+        "Updated playbook owned by GTIS.",
+        "Leadership behaviours included in leadership development."
+      ],
+      "coachActions": [
+        "Step back. Coach the coaches and the leaders rather than teams.",
+        "Agree clear exit criteria for coaching engagements.",
+        "Leave behind materials and people, not dependency on you."
+      ],
+      "leadershipActions": [
+        "Keep asking about flow, learning and outcomes in reviews.",
+        "Keep protecting improvement time when pressure rises.",
+        "Own the playbook and this hub's content."
+      ],
+      "risks": [
+        {
+          "risk": "Old habits return under pressure, for example big date-driven plans.",
+          "mitigation": "Leadership reviews check for this explicitly; coaches stay on call for a period after exit."
+        },
+        {
+          "risk": "Metrics become targets and get gamed.",
+          "mitigation": "Use metrics for learning and trends, never for individual performance."
+        },
+        {
+          "risk": "The playbook goes stale.",
+          "mitigation": "Name an owner and a review date for each section of this hub."
+        }
+      ],
+      "exitCriteria": [
+        "Improvement continues without external coaches.",
+        "Metrics trends are stable or improving.",
+        "New leaders and staff are onboarded into the ways of working."
+      ],
+      "checklist": [
+        { "id": "metric-reviews", "text": "Leadership reviews use flow and outcome metrics." },
+        { "id": "improvement-time", "text": "Improvement time is part of every team's capacity." },
+        { "id": "handover-done", "text": "Coaching handed over to internal people." },
+        { "id": "playbook-owned", "text": "Playbook has a GTIS owner and review dates." },
+        { "id": "onboarding-updated", "text": "Onboarding covers the ways of working." }
+      ],
+      "verified": true
+    }
+  ],
+  "pilotCriteria": [
+    {
+      "id": "sponsorship",
+      "name": "Engaged stream lead",
+      "description": "The stream lead wants to try this and will give it time, not just permission.",
+      "weight": 3
+    },
+    {
+      "id": "team-willingness",
+      "name": "Team willingness",
+      "description": "The team is curious or frustrated enough with today to try something different.",
+      "weight": 3
+    },
+    {
+      "id": "visible-pain",
+      "name": "A clear problem to solve",
+      "description": "There is a pain point people already feel, such as long waits, missed dates or overload.",
+      "weight": 2
+    },
+    {
+      "id": "contained-dependencies",
+      "name": "Manageable dependencies",
+      "description": "The stream can make progress without waiting on many other streams or vendors.",
+      "weight": 2
+    },
+    {
+      "id": "measurable",
+      "name": "Measurable work",
+      "description": "Work can be tracked from start to finish so before-and-after data is possible.",
+      "weight": 2
+    },
+    {
+      "id": "representative",
+      "name": "Representative of others",
+      "description": "What is learned will apply to other streams, for example a typical run or mixed stream.",
+      "weight": 1
+    },
+    {
+      "id": "stability",
+      "name": "Room to change",
+      "description": "The stream is not in the middle of a crisis, major outage period or reorganisation.",
+      "weight": 2
+    }
+  ]
+}

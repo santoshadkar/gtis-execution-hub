@@ -46,10 +46,10 @@ src/
     streams.json          The streams (placeholders, verified: false)
     service-models.json   How agile fits run / change / mixed streams (exactly these three)
     snippets/*.md         Short Markdown blocks pages embed (intros, help panels). Ids in REQUIRED_SNIPPETS.
-    transformation.json   (phase 4) phases, checklists, pilot-selection criteria
+    transformation.json   Intro, currentPhase (where GTIS is now), 5 phases with checklists, pilot criteria
     metrics.json          (phase 8) metric definitions
     resources/*.json      (phase 9) glossary, faq, reading-list, changelog
-    transformation/*.md   (phase 4) guide pages under /transformation/<file-name>
+    transformation/*.md   Guide pages under /transformation/<file-name>
     coach/*.md            (phase 5) playbook pages under /coach/<file-name>
     ways-of-working/*.md  (phase 6) pages under /ways-of-working/<file-name>
     ai/*.md               (phase 8) pages under /ai/<file-name>
@@ -172,6 +172,19 @@ Body in Markdown. Tables and task lists work.
 
 `title`, `summary`, `order` are required. `audience` (role ids), `verified`, `owner`, `lastReviewed` are optional.
 
+## Transformation: what to edit
+
+- **Where GTIS is now:** `currentPhase` in `transformation.json`. Change `id` (one of the phase ids) and `asOf`;
+  set `verified: true` once leadership confirms it. Home and the journey page update.
+- **Phase content:** each phase's lists in `transformation.json`. Checklist item `id`s are stored in people's
+  browsers, so renaming one resets that tick. Changing only the `text` is safe.
+- **Pilot criteria:** `pilotCriteria` (weight 1 to 3). The scoring helper picks up changes automatically;
+  saved scores for removed criteria are ignored.
+- **Guides:** Markdown files in `src/content/transformation/`, ordered by `order`. They also appear in
+  the sidebar and the "Guides and tools" cards.
+
+Fixed routes in this section: `/transformation/pilot-scoring` (a doc may not use that file name).
+
 ## How to add a template
 
 Create `src/content/templates/<file-name>.md`. The library page picks it up automatically.
@@ -205,7 +218,8 @@ streamTypes: [run, change, mixed]
 1. Scaffold, Tailwind, routing, layout, theme, this file. **(done)**
 2. Content schema, types, loaders, `validate:content`. **(done)**
 3. Streams: cards + filters, stream map (SVG dependency graph + table), detail tabs. **(done)**
-4. Transformation. 5. Coach Playbook. 6. Ways of Working. 7. Templates.
+4. Transformation: journey page, phase tracker (Home), checklists, pilot scoring, guide pages. **(done)**
+5. Coach Playbook. 6. Ways of Working. 7. Templates.
 8. Metrics + AI. 9. Search, command palette, role lens, print. 10. Accessibility, README, update guide.
 
 Pages not yet built show a `BuildNote`. Remove it when the phase lands.

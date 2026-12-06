@@ -42,6 +42,27 @@ function baseline(): Record<string, unknown> {
     'snippets/streams-intro.md': '---\ntitle: Intro\n---\nSee the [map](/streams/map) and [metrics tab](/streams/network?tab=metrics).',
     'snippets/streams-edit-help.md': '---\ntitle: Help\n---\nEdit streams.json.',
     'snippets/stream-map-help.md': '---\ntitle: Map\n---\nArrows show dependencies.',
+    'transformation.json': {
+      intro: 'i',
+      currentPhase: { id: 'discover', asOf: '2026-12-01', verified: false },
+      phases: [
+        {
+          id: 'discover',
+          name: 'Discover',
+          goal: 'g',
+          entryCriteria: ['e'],
+          activities: ['a'],
+          deliverables: ['d'],
+          coachActions: ['c'],
+          leadershipActions: ['l'],
+          risks: [{ risk: 'r', mitigation: 'm' }],
+          exitCriteria: ['x'],
+          checklist: [{ id: 'one', text: 't' }],
+          verified: true,
+        },
+      ],
+      pilotCriteria: [{ id: 'sponsor', name: 'Sponsor', description: 'd', weight: 3 }],
+    },
     'metrics.json': {
       metrics: [
         {
@@ -123,6 +144,10 @@ const cases: Case[] = [
   ['service model missing', (c) => (c['service-models.json'].models[2].id = 'run'), /no entry for "mixed"/],
   ['missing required snippet', (c) => delete c['snippets/stream-map-help.md'], /stream-map-help.md: file is missing|file is missing/],
   ['unknown stream tab in link', (c) => (c['snippets/streams-intro.md'] = (c['snippets/streams-intro.md'] as string).replace('tab=metrics', 'tab=kpis')), /unknown tab "kpis"/],
+  ['unknown current phase', (c) => (c['transformation.json'].currentPhase.id = 'scale'), /"scale" is not a phase id/],
+  ['duplicate checklist id', (c) => c['transformation.json'].phases[0].checklist.push({ id: 'one', text: 'again' }), /checklist id "one"/],
+  ['pilot weight out of range', (c) => (c['transformation.json'].pilotCriteria[0].weight = 5), /weight/],
+  ['doc slug clashes with tool route', (c) => (c['transformation/pilot-scoring.md'] = '---\ntitle: x\nsummary: s\norder: 1\n---\nBody'), /already used by a built-in page/],
   ['bad template category', (c) => (c['templates/stream-charter.md'] = (c['templates/stream-charter.md'] as string).replace('stream-setup', 'misc')), /category/],
 ]
 

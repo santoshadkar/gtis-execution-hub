@@ -4,9 +4,11 @@ import { RoleProvider } from './lib/role'
 import { ThemeProvider } from './lib/theme'
 import { AiPage } from './pages/AiPage'
 import { CoachPage } from './pages/CoachPage'
+import { DocPage } from './pages/DocPage'
 import { HomePage } from './pages/HomePage'
 import { MetricsPage } from './pages/MetricsPage'
 import { NotFoundPage } from './pages/NotFoundPage'
+import { PilotScoringPage } from './pages/PilotScoringPage'
 import { ResourcesPage } from './pages/ResourcesPage'
 import { StreamDetailPage } from './pages/StreamDetailPage'
 import { StreamMapPage } from './pages/StreamMapPage'
@@ -27,6 +29,8 @@ export default function App() {
               <Route path="streams/map" element={<StreamMapPage />} />
               <Route path="streams/:id" element={<StreamDetailPage />} />
               <Route path="transformation" element={<TransformationPage />} />
+              <Route path="transformation/pilot-scoring" element={<PilotScoringPage />} />
+              <Route path="transformation/:slug" element={<DocPage collection="transformation" />} />
               <Route path="coach" element={<CoachPage />} />
               <Route path="ways-of-working" element={<WaysOfWorkingPage />} />
               <Route path="templates" element={<TemplatesPage />} />

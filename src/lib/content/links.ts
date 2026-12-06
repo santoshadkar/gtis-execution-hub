@@ -48,6 +48,15 @@ export function headingId(text: string): string {
     .replace(/\s+/g, '-')
 }
 
+/** The h2 headings of a Markdown body, for an "On this page" list. */
+export function listHeadings(markdown: string): { id: string; text: string }[] {
+  const withoutCode = markdown.replace(/```[\s\S]*?```/g, '')
+  return [...withoutCode.matchAll(/^##\s+(.+?)\s*#*\s*$/gm)].map((m) => ({
+    id: headingId(m[1]),
+    text: m[1].replace(/\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/[*_`]/g, ''),
+  }))
+}
+
 /** Ids of the h2/h3 headings in a Markdown body (the ones the renderer anchors). */
 export function headingIds(markdown: string): Set<string> {
   const withoutCode = markdown.replace(/```[\s\S]*?```/g, '')

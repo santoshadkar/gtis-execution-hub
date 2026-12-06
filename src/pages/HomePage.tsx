@@ -1,3 +1,4 @@
+import { PhaseTracker } from '../components/transformation/PhaseTracker'
 import { Card } from '../components/ui/Card'
 import { PageHeader } from '../components/ui/PageHeader'
 import { NAV } from '../config/nav'
@@ -24,6 +25,13 @@ export function HomePage() {
           Use this hub to find how each stream is set up, where the transformation is, and what a coach should do next.
           You are viewing it as <strong>{current.label}</strong>. Change that in the header at any time.
         </p>
+      </section>
+
+      <section aria-labelledby="tracker-heading" className="mb-10">
+        <h2 id="tracker-heading" className="mb-4 text-lg font-semibold">
+          Transformation progress
+        </h2>
+        <PhaseTracker />
       </section>
 
       <section aria-labelledby="sections-heading">

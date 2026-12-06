@@ -98,4 +98,8 @@
     padding: 0 !important;
     max-width: none !important;
   }
+  /* Tabbed content: print every panel, not only the selected one. */
+  .print-panel[hidden] {
+    display: block !important;
+  }
 }

@@ -70,7 +70,7 @@ const JSON_SPECS: Record<string, JsonSpec> = {
   'roles.json': { schema: rolesSchema, required: true },
   'service-models.json': { schema: serviceModelsFileSchema, required: true },
   'streams.json': { schema: streamsFileSchema, required: true },
-  'transformation.json': { schema: transformationFileSchema, required: false, phase: 4 },
+  'transformation.json': { schema: transformationFileSchema, required: true },
   'metrics.json': { schema: metricsFileSchema, required: false, phase: 8 },
   'resources/glossary.json': { schema: glossaryFileSchema, required: false, phase: 9 },
   'resources/faq.json': { schema: faqFileSchema, required: false, phase: 9 },
@@ -275,6 +275,11 @@ export function validateContent(files: Files, today = new Date()): Report {
     const t = data['transformation.json'] as Rec
     const phases = t.phases as Rec[]
     for (const d of duplicates(phases.map((p) => p.id as string))) err('transformation.json', `phase id "${d}" is used more than once`)
+    const current = (t.currentPhase as Rec).id as string
+    if (!phases.some((p) => p.id === current)) {
+      err('transformation.json', `"${current}" is not a phase id. Known ids: ${phases.map((p) => p.id).join(', ')}`, 'currentPhase.id')
+    }
+    if ((t.currentPhase as Rec).verified === false) unverified++
     for (const p of phases) {
       if (p.verified === false) unverified++
       for (const d of duplicates((p.checklist as Rec[]).map((c) => c.id as string))) err('transformation.json', `checklist id "${d}" is used more than once`, `phases "${p.id}"`)
@@ -297,6 +302,7 @@ export function validateContent(files: Files, today = new Date()): Report {
   }
   if (valid['pages.json']) for (const [k, p] of Object.entries(data['pages.json'] as Rec)) checkDate('pages.json', k, (p as Rec).lastReviewed)
   for (const s of streams) checkDate('streams.json', `streams "${s.id}"`, s.lastReviewed)
+  if (valid['transformation.json']) checkDate('transformation.json', 'currentPhase.asOf', ((data['transformation.json'] as Rec).currentPhase as Rec).asOf)
   for (const d of mdDocs) checkDate(d.file, 'front matter', d.data.lastReviewed)
 
   // ---------- 5. Links ----------
