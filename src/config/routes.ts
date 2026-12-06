@@ -1,0 +1,53 @@
+/**
+ * Route registry: the single list of URLs the hub serves. Plain data (no React) so the
+ * content validator can import it to check internal links.
+ *
+ * When you add a route in App.tsx, add it here too, or links to it will fail validation.
+ */
+
+/** Top-level pages. Each has an entry in content/pages.json under `pageKey`. */
+export const STATIC_PAGES = [
+  { path: '/', pageKey: 'home', label: 'Home' },
+  { path: '/streams', pageKey: 'streams', label: 'Streams' },
+  { path: '/transformation', pageKey: 'transformation', label: 'Transformation' },
+  { path: '/coach', pageKey: 'coach', label: 'Coach Playbook' },
+  { path: '/ways-of-working', pageKey: 'waysOfWorking', label: 'Ways of Working' },
+  { path: '/templates', pageKey: 'templates', label: 'Templates' },
+  { path: '/metrics', pageKey: 'metrics', label: 'Metrics' },
+  { path: '/ai', pageKey: 'ai', label: 'AI in GTIS' },
+  { path: '/resources', pageKey: 'resources', label: 'Resources' },
+] as const
+
+/** Page keys in pages.json that are not top-level nav entries. */
+export const EXTRA_PAGE_KEYS = ['notFound'] as const
+
+/**
+ * Folders of Markdown pages under src/content/. Every `<dir>/<slug>.md` is served at `<base>/<slug>`.
+ * `phase` is the build phase that creates the folder; before then the folder may be absent.
+ */
+export const DOC_COLLECTIONS = {
+  transformation: { dir: 'transformation', base: '/transformation', phase: 4 },
+  coach: { dir: 'coach', base: '/coach', phase: 5 },
+  waysOfWorking: { dir: 'ways-of-working', base: '/ways-of-working', phase: 6 },
+  ai: { dir: 'ai', base: '/ai', phase: 8 },
+} as const
+
+export type DocCollectionKey = keyof typeof DOC_COLLECTIONS
+
+/** Templates: `templates/<id>.md` is served at `/templates/<id>`. */
+export const TEMPLATES_DIR = 'templates'
+export const TEMPLATES_BASE = '/templates'
+
+/** Streams: each entry in streams.json is served at `/streams/<id>`. */
+export const STREAMS_BASE = '/streams'
+
+/**
+ * Fixed sub-routes: tools and sub-pages that are not Markdown docs, as full paths
+ * (e.g. "/transformation/pilot-scoring"). A doc, template or stream may not take one of these URLs.
+ * Added as each build phase creates them.
+ */
+export const FIXED_SUBROUTES: string[] = []
+
+export const streamPath = (id: string) => `${STREAMS_BASE}/${id}`
+export const templatePath = (id: string) => `${TEMPLATES_BASE}/${id}`
+export const docPath = (collection: DocCollectionKey, slug: string) => `${DOC_COLLECTIONS[collection].base}/${slug}`

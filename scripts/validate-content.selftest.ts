@@ -1,0 +1,144 @@
+/**
+ * npm run test:content
+ * Proves the validator catches what it should: starts from a small valid content set, checks it
+ * passes, then breaks it one way at a time and checks each break is reported.
+ */
+import assert from 'node:assert/strict'
+import { STATIC_PAGES } from '../src/config/routes'
+import { validateContent, type Files } from './content-validator'
+
+const TODAY = new Date('2026-12-06T00:00:00Z')
+const page = { title: 'T', summary: 'S', owner: 'O', lastReviewed: '2026-12-01' }
+
+const stream = (id: string, extra: Record<string, unknown> = {}) => ({
+  id,
+  name: id.toUpperCase(),
+  shortDescription: 'x',
+  purpose: 'x',
+  typicalWorkTypes: ['x'],
+  serviceModel: 'run',
+  keyStakeholders: ['x'],
+  dependenciesOn: [],
+  risksToAgility: ['x'],
+  recommendedWaysOfWorking: ['x'],
+  suggestedFirstSteps: ['x'],
+  coachingFocus: ['x'],
+  metrics: ['lead-time'],
+  templates: ['stream-charter'],
+  verified: false,
+  ...extra,
+})
+
+function baseline(): Record<string, unknown> {
+  return {
+    'site.json': { name: 'N', orgName: 'O', orgFullName: 'F', footerNotice: 'n', defaultOwner: 'd', version: '1' },
+    'pages.json': Object.fromEntries([...STATIC_PAGES.map((p) => p.pageKey), 'notFound'].map((k) => [k, page])),
+    'roles.json': { roles: [{ id: 'coach', label: 'C', short: 'C', description: 'd' }] },
+    'streams.json': { streams: [stream('network'), stream('cloud', { dependenciesOn: ['network'], purpose: 'See [network](/streams/network).' })] },
+    'metrics.json': {
+      metrics: [
+        {
+          id: 'lead-time',
+          name: 'Lead time',
+          category: 'flow',
+          definition: 'd',
+          whyItMatters: 'w',
+          howToCollect: 'h',
+          howToMisuse: ['m'],
+          suits: ['run'],
+          direction: 'lower-better',
+        },
+      ],
+    },
+    'templates/stream-charter.md': `---
+title: Stream charter
+purpose: p
+whenToUse: w
+category: stream-setup
+audience: [coach]
+streamTypes:
+  - run
+  - mixed
+---
+## Purpose
+Text. See the [entry guide](/coach/entering-a-stream#first-meeting).`,
+    'coach/entering-a-stream.md': `---
+title: Entering a stream
+summary: s
+order: 1
+audience: [coach]
+---
+## First meeting
+Jump to [below](#after-that) or the [charter](/templates/stream-charter).
+### After that
+More.`,
+  }
+}
+
+function toFiles(content: Record<string, unknown>): Files {
+  return new Map(Object.entries(content).map(([k, v]) => [k, typeof v === 'string' ? v : JSON.stringify(v)]))
+}
+
+function errorsFor(content: Record<string, unknown>) {
+  return validateContent(toFiles(content), TODAY).issues.filter((i) => i.level === 'error')
+}
+
+// 1. Baseline is clean.
+const clean = errorsFor(baseline())
+assert.deepEqual(clean, [], 'baseline should have no errors:\n' + JSON.stringify(clean, null, 2))
+
+// 2. Each break is reported with a recognisable message.
+type Case = [name: string, mutate: (c: Record<string, any>) => void, expect: RegExp]
+const cases: Case[] = [
+  ['missing required field', (c) => delete c['streams.json'].streams[0].purpose, /purpose: is missing/],
+  ['typo in field name', (c) => (c['streams.json'].streams[0].purpse = 'x'), /unknown field\(s\) "purpse"/],
+  ['empty required list', (c) => (c['streams.json'].streams[0].coachingFocus = []), /needs at least one item/],
+  ['bad serviceModel', (c) => (c['streams.json'].streams[0].serviceModel = 'ops'), /serviceModel/],
+  ['unknown dependency', (c) => (c['streams.json'].streams[1].dependenciesOn = ['storage']), /depends on "storage"/],
+  ['self dependency', (c) => (c['streams.json'].streams[0].dependenciesOn = ['network']), /cannot depend on itself/],
+  ['duplicate stream id', (c) => (c['streams.json'].streams[1].id = 'network'), /stream id "network" is used more than once/],
+  ['bad id format', (c) => (c['streams.json'].streams[0].id = 'Network Team'), /lowercase letters/],
+  ['unknown metric', (c) => (c['streams.json'].streams[0].metrics = ['mttr']), /unknown metric "mttr"/],
+  ['unknown template', (c) => (c['streams.json'].streams[0].templates = ['nope']), /unknown template "nope"/],
+  ['broken internal link in JSON', (c) => (c['streams.json'].streams[1].purpose = 'See [x](/streams/storage)'), /does not exist/],
+  ['relative link', (c) => (c['streams.json'].streams[1].purpose = 'See [x](kanban.md)'), /is not usable/],
+  ['broken same-page anchor', (c) => (c['coach/entering-a-stream.md'] = (c['coach/entering-a-stream.md'] as string).replace('#after-that', '#later')), /heading that does not exist/],
+  ['broken cross-page anchor', (c) => (c['templates/stream-charter.md'] = (c['templates/stream-charter.md'] as string).replace('#first-meeting', '#kickoff')), /no heading "#kickoff"/],
+  ['broken link in markdown', (c) => (c['coach/entering-a-stream.md'] = (c['coach/entering-a-stream.md'] as string).replace('/templates/stream-charter', '/templates/charter')), /does not exist/],
+  ['unknown audience role', (c) => (c['coach/entering-a-stream.md'] = (c['coach/entering-a-stream.md'] as string).replace('[coach]', '[coach, cto]')), /unknown role "cto"/],
+  ['missing front matter field', (c) => (c['coach/entering-a-stream.md'] = (c['coach/entering-a-stream.md'] as string).replace('order: 1\n', '')), /order: is missing/],
+  ['unclosed front matter', (c) => (c['templates/stream-charter.md'] = '---\ntitle: x\n## body'), /not closed/],
+  ['bad date', (c) => (c['pages.json'].home = { ...page, lastReviewed: '06/12/2026' }), /YYYY-MM-DD/],
+  ['missing page entry', (c) => delete c['pages.json'].metrics, /no entry for page "metrics"/],
+  ['invalid JSON', (c) => (c['roles.json'] = '{ "roles": [ }'), /not valid JSON/],
+  ['missing required file', (c) => delete c['site.json'], /file is missing/],
+  ['bad template category', (c) => (c['templates/stream-charter.md'] = (c['templates/stream-charter.md'] as string).replace('stream-setup', 'misc')), /category/],
+]
+
+let failed = 0
+for (const [name, mutate, expect] of cases) {
+  const content = structuredClone(baseline())
+  mutate(content)
+  const errors = errorsFor(content)
+  const hit = errors.some((e) => expect.test(`${e.where ?? ''}: ${e.message}`))
+  if (!hit) {
+    failed++
+    console.log(`FAIL  ${name}\n      expected ${expect}, got:\n      ${errors.map((e) => `${e.where}: ${e.message}`).join('\n      ') || '(no errors)'}`)
+  } else console.log(`ok    ${name}`)
+}
+
+// 3. Warnings, not errors.
+{
+  const content = structuredClone(baseline()) as Record<string, any>
+  content['pages.json'].home = { ...page, lastReviewed: '2024-01-01' }
+  const r = validateContent(toFiles(content), TODAY)
+  assert.ok(r.issues.some((i) => i.level === 'warning' && /more than a year ago/.test(i.message)), 'stale date should warn')
+  assert.ok(!r.issues.some((i) => i.level === 'error'), 'stale date should not be an error')
+  console.log('ok    stale review date is a warning only')
+}
+
+if (failed) {
+  console.log(`\n${failed} of ${cases.length} validator checks did not behave as expected.`)
+  process.exit(1)
+}
+console.log(`\nAll ${cases.length + 2} validator self-tests passed.`)

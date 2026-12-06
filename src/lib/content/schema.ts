@@ -1,0 +1,208 @@
+/**
+ * Content schemas. One definition gives both:
+ *  - the runtime check used by `npm run validate:content` (scripts/validate-content.ts), and
+ *  - the TypeScript types the app uses (`import type { Stream } from '.../schema'`).
+ *
+ * The app only imports *types* from this file, so zod is never shipped to the browser.
+ *
+ * Objects are strict: an unknown field (usually a typo such as "shortDescripton") is an error,
+ * not silently ignored.
+ */
+import { z } from 'zod'
+
+// ---------- building blocks ----------
+
+const text = z.string().trim().min(1, 'must not be empty')
+const nonEmptyList = z.array(text).min(1, 'needs at least one item')
+const slug = z
+  .string()
+  .regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, 'must be lowercase letters, numbers and single dashes, e.g. "cloud-and-hosting"')
+const isoDate = z
+  .string()
+  .regex(/^\d{4}-\d{2}-\d{2}$/, 'must be a date written as YYYY-MM-DD')
+  .refine((s) => !Number.isNaN(new Date(s + 'T00:00:00Z').getTime()), 'is not a real date')
+
+export const serviceModel = z.enum(['run', 'change', 'mixed'])
+export type ServiceModel = z.infer<typeof serviceModel>
+
+/** Owner + review date. Optional on items; the loader falls back to site.defaultOwner / pages.json. */
+const meta = {
+  owner: text.optional(),
+  lastReviewed: isoDate.optional(),
+}
+
+// ---------- site, pages, roles ----------
+
+export const siteSchema = z.strictObject({
+  name: text,
+  orgName: text,
+  orgFullName: text,
+  footerNotice: text,
+  defaultOwner: text,
+  version: text,
+})
+export type Site = z.infer<typeof siteSchema>
+
+export const pageMetaSchema = z.strictObject({
+  title: text,
+  summary: text,
+  owner: text,
+  lastReviewed: isoDate,
+})
+export const pagesSchema = z.record(z.string(), pageMetaSchema)
+export type PageMeta = z.infer<typeof pageMetaSchema>
+
+export const roleSchema = z.strictObject({
+  id: slug,
+  label: text,
+  short: text,
+  description: text,
+})
+export const rolesSchema = z.strictObject({ roles: z.array(roleSchema).min(1) })
+export type Role = z.infer<typeof roleSchema>
+
+// ---------- streams ----------
+
+export const streamSchema = z.strictObject({
+  id: slug,
+  name: text,
+  shortDescription: text,
+  purpose: text,
+  typicalWorkTypes: nonEmptyList,
+  serviceModel,
+  keyStakeholders: nonEmptyList,
+  /** Ids of other streams this one depends on. */
+  dependenciesOn: z.array(slug),
+  risksToAgility: nonEmptyList,
+  recommendedWaysOfWorking: nonEmptyList,
+  suggestedFirstSteps: nonEmptyList,
+  coachingFocus: nonEmptyList,
+  /** Metric ids from metrics.json. */
+  metrics: z.array(slug),
+  /** Template ids (file names in content/templates/ without .md). */
+  templates: z.array(slug),
+  verified: z.boolean(),
+  ...meta,
+})
+export const streamsFileSchema = z.strictObject({
+  _readme: z.string().optional(),
+  streams: z.array(streamSchema).min(1, 'needs at least one stream'),
+})
+export type Stream = z.infer<typeof streamSchema>
+
+// ---------- transformation ----------
+
+export const checklistItemSchema = z.strictObject({
+  /** Stable id: progress is saved in the browser against it. Renaming it resets that tick. */
+  id: slug,
+  text,
+})
+
+export const phaseSchema = z.strictObject({
+  id: slug,
+  name: text,
+  goal: text,
+  entryCriteria: nonEmptyList,
+  activities: nonEmptyList,
+  deliverables: nonEmptyList,
+  coachActions: nonEmptyList,
+  leadershipActions: nonEmptyList,
+  risks: z.array(z.strictObject({ risk: text, mitigation: text })).min(1),
+  exitCriteria: nonEmptyList,
+  checklist: z.array(checklistItemSchema).min(1),
+  verified: z.boolean(),
+})
+export const pilotCriterionSchema = z.strictObject({
+  id: slug,
+  name: text,
+  description: text,
+  /** Relative importance, 1 (nice to have) to 3 (essential). */
+  weight: z.number().int().min(1).max(3),
+})
+export const transformationFileSchema = z.strictObject({
+  _readme: z.string().optional(),
+  phases: z.array(phaseSchema).min(1),
+  pilotCriteria: z.array(pilotCriterionSchema).min(1),
+})
+export type Phase = z.infer<typeof phaseSchema>
+export type PilotCriterion = z.infer<typeof pilotCriterionSchema>
+
+// ---------- metrics ----------
+
+export const metricSchema = z.strictObject({
+  id: slug,
+  name: text,
+  category: z.enum(['flow', 'delivery', 'reliability', 'people']),
+  definition: text,
+  whyItMatters: text,
+  howToCollect: text,
+  howToMisuse: nonEmptyList,
+  /** Which kinds of stream it suits. */
+  suits: z.array(serviceModel).min(1),
+  unit: text.optional(),
+  /** Whether a higher value is better, for the scorecard chart. */
+  direction: z.enum(['higher-better', 'lower-better', 'context']),
+})
+export const metricsFileSchema = z.strictObject({
+  _readme: z.string().optional(),
+  metrics: z.array(metricSchema).min(1),
+})
+export type Metric = z.infer<typeof metricSchema>
+
+// ---------- resources ----------
+
+export const glossaryFileSchema = z.strictObject({
+  terms: z.array(z.strictObject({ term: text, definition: text, seeAlso: z.array(text).optional() })).min(1),
+})
+export const faqFileSchema = z.strictObject({
+  /** Answers are Markdown. */
+  items: z.array(z.strictObject({ question: text, answer: text, audience: z.array(slug).optional() })).min(1),
+})
+export const readingListFileSchema = z.strictObject({
+  items: z
+    .array(
+      z.strictObject({
+        title: text,
+        author: text,
+        why: text,
+        url: z.url().optional(),
+        audience: z.array(slug).optional(),
+      }),
+    )
+    .min(1),
+})
+export const changelogFileSchema = z.strictObject({
+  entries: z.array(z.strictObject({ date: isoDate, version: text.optional(), changes: nonEmptyList })).min(1),
+})
+export type GlossaryTerm = z.infer<typeof glossaryFileSchema>['terms'][number]
+export type FaqItem = z.infer<typeof faqFileSchema>['items'][number]
+export type ReadingItem = z.infer<typeof readingListFileSchema>['items'][number]
+export type ChangelogEntry = z.infer<typeof changelogFileSchema>['entries'][number]
+
+// ---------- Markdown front matter ----------
+
+/** Front matter for pages in the doc collections (coach/, ways-of-working/, transformation/, ai/). */
+export const docFrontMatterSchema = z.strictObject({
+  title: text,
+  summary: text,
+  /** Sort order within its section, lowest first. */
+  order: z.number().int(),
+  /** Role ids this page is especially for (drives "recommended for you"). */
+  audience: z.array(slug).optional(),
+  /** Set to false when the page makes claims about GTIS that need confirming. */
+  verified: z.boolean().optional(),
+  ...meta,
+})
+export type DocFrontMatter = z.infer<typeof docFrontMatterSchema>
+
+/** Front matter for templates/*.md. */
+export const templateFrontMatterSchema = z.strictObject({
+  title: text,
+  purpose: text,
+  whenToUse: text,
+  category: z.enum(['stream-setup', 'backlog', 'flow', 'planning', 'events', 'coaching', 'reporting', 'reliability']),
+  audience: z.array(slug).min(1),
+  streamTypes: z.array(serviceModel).min(1),
+  ...meta,
+})
+export type TemplateFrontMatter = z.infer<typeof templateFrontMatterSchema>

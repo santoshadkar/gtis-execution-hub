@@ -2,7 +2,7 @@ import { Card } from '../components/ui/Card'
 import { PageHeader } from '../components/ui/PageHeader'
 import { NAV } from '../config/nav'
 import pages from '../content/pages.json'
-import site from '../content/site.json'
+import { SITE as site } from '../lib/content/load'
 import { ROLES, useRole } from '../lib/role'
 
 export function HomePage() {

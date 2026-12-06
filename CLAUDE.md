@@ -18,6 +18,7 @@ Audience: agile coaches (primary), stream/tribe leads, PO/SM/squad members, seni
 
 React 18, Vite 8, TypeScript 7, Tailwind CSS 4 (`@tailwindcss/vite`, config in CSS), React Router 6 with
 `HashRouter`, `react-markdown` + `remark-gfm`, `fuse.js`, `lucide-react` 1.x, `recharts` 3.
+Dev-only: `zod` 4 (content schemas), `tsx` (runs the validator scripts).
 
 Note: lucide-react 1.x renamed some icons (`Home` is `House`, `BarChart3` is `ChartBar`). Check
 `node_modules/lucide-react/dist/lucide-react.d.ts` before importing a new icon.
@@ -27,9 +28,10 @@ Note: lucide-react 1.x renamed some icons (`Home` is `House`, `BarChart3` is `Ch
 | Command | What it does |
 | --- | --- |
 | `npm run dev` | Dev server on http://localhost:3022 |
-| `npm run build` | Type-check then build to `dist/` |
+| `npm run validate:content` | Check every content file: missing fields, typo'd field names, bad ids, broken links |
+| `npm run test:content` | Self-test for the validator (breaks fixture content on purpose, expects each break caught) |
+| `npm run build` | validate:content, then type-check, then build to `dist/`. Bad content fails the build. |
 | `npm run preview` | Serve the built `dist/` |
-| `npm run validate:content` | Check content files for missing fields and broken links (added in build phase 2) |
 
 `vite.config.ts` sets `base: './'`, so `dist/` can be dropped on any static host or sub-path.
 
@@ -37,17 +39,59 @@ Note: lucide-react 1.x renamed some icons (`Home` is `House`, `BarChart3` is `Ch
 
 ```
 src/
-  content/            All editable content (JSON + Markdown). The owner edits here.
-    site.json         Portal name, org name, footer notice, version
-    pages.json        Title, summary, owner and lastReviewed for every top-level page
-    roles.json        The four role-lens audiences
-  config/nav.ts       Route -> label/icon/order for the sidebar. Labels for pages come from pages.json.
-  lib/                storage.ts (safe localStorage), theme.tsx, role.tsx (role lens), hooks
-  components/layout/  AppShell, Header, SidebarNav, MobileDrawer, Breadcrumbs, Footer
-  components/ui/      PageHeader (shows Owner + Last reviewed), Card, UnverifiedBadge, BuildNote
-  pages/              One component per route
-  styles/index.css    Tailwind import, design tokens (light + dark), focus ring, reduced motion, print
+  content/                All editable content. The owner edits here, and only here.
+    site.json             Portal name, org name, footer notice, default owner, version
+    pages.json            Title, summary, owner, lastReviewed for every top-level page
+    roles.json            The four role-lens audiences
+    streams.json          (phase 3) the streams
+    transformation.json   (phase 4) phases, checklists, pilot-selection criteria
+    metrics.json          (phase 8) metric definitions
+    resources/*.json      (phase 9) glossary, faq, reading-list, changelog
+    transformation/*.md   (phase 4) guide pages under /transformation/<file-name>
+    coach/*.md            (phase 5) playbook pages under /coach/<file-name>
+    ways-of-working/*.md  (phase 6) pages under /ways-of-working/<file-name>
+    ai/*.md               (phase 8) pages under /ai/<file-name>
+    templates/*.md        (phase 7) templates under /templates/<file-name>
+  config/routes.ts        Route registry (plain data). Validator uses it to check links.
+  config/nav.ts           Sidebar order + icons, derived from routes.ts
+  lib/content/schema.ts   zod schemas = the content contract. Types for the app come from here.
+  lib/content/load.ts     App loader: import.meta.glob over src/content, typed exports
+                          (STREAMS, getStream, PHASES, METRICS, getDocs, getDoc, TEMPLATES, ...)
+  lib/content/frontmatter.ts  Tiny front-matter parser (browser + Node, no deps)
+  lib/content/links.ts    Link rules and heading-anchor ids, shared by renderer and validator
+  lib/                    storage.ts (safe localStorage), theme.tsx, role.tsx, useStoredState.ts
+  components/layout/      AppShell, Header, SidebarNav, MobileDrawer, Breadcrumbs, Footer
+  components/ui/          PageHeader, Card, Markdown, UnverifiedBadge, BuildNote
+  pages/                  One component per route
+  styles/index.css        Tailwind import, design tokens (light + dark), focus ring, reduced motion, print
+scripts/
+  content-validator.ts    Validator core (pure function over a file map)
+  validate-content.ts     CLI for npm run validate:content
+  validate-content.selftest.ts
 ```
+
+### Content rules the validator enforces
+
+- JSON objects are **strict**: an unknown field is an error (it is almost always a typo).
+- Ids and Markdown file names are lowercase-with-dashes. They become URLs.
+- Dates are `YYYY-MM-DD`. A `lastReviewed` older than a year is a warning, not an error.
+- Cross-references must resolve: `dependenciesOn` → stream ids, stream `metrics` → metrics.json ids,
+  stream `templates` → files in templates/, any `audience` → role ids in roles.json.
+- Collections from later build phases may be absent; the validator lists them as "not created yet".
+  Once a file exists it is fully checked.
+
+### Links in content
+
+Write links in Markdown, in `.md` files and inside JSON strings alike:
+
+- Pages in the hub: root-relative path, e.g. `[Kanban](/ways-of-working/kanban)` or
+  `[metrics](/streams/network-and-connectivity#metrics)`. The renderer turns them into router links.
+- Headings on the same page: `[see below](#first-meeting)`. Heading ids are the heading text,
+  lowercased, with spaces as dashes (h2 and h3 only).
+- Other sites: full `https://` URL. Opens in a new tab. Nothing is fetched at runtime.
+- Relative links like `kanban.md` are rejected.
+
+The validator fails on any internal link or `#anchor` that does not resolve.
 
 ### Design tokens
 
@@ -59,46 +103,86 @@ Values are defined once in `src/styles/index.css` for `:root` and `.dark`.
 ### Page metadata
 
 Every page renders `<PageHeader pageKey="..." />`, which reads `owner` and `lastReviewed` from
-`src/content/pages.json`. Sub-pages (a stream, a playbook section, a template) pass their own `owner` /
-`lastReviewed` from their own content file's metadata.
+`src/content/pages.json`. Items with their own metadata (a stream, a Markdown page, a template) may set
+`owner` / `lastReviewed`; when left out, the loader uses `site.defaultOwner` and the section's date from
+pages.json.
 
 ## How to add or change a stream
 
-Streams are defined in one file: `src/content/streams.json` (created in build phase 2/3). Adding, renaming or
-removing an entry there updates cards, filters, navigation, the dependency map and search.
-
-Each stream object:
+Edit `src/content/streams.json` (created in phase 3). Adding, renaming or removing an entry updates
+cards, filters, navigation, the dependency map and search. Then run `npm run validate:content`.
 
 | Field | Type | Notes |
 | --- | --- | --- |
-| `id` | string | URL slug, lowercase-with-dashes. Changing it changes the URL. |
-| `name` | string | Display name |
-| `shortDescription` | string | One line for cards |
-| `purpose` | string | A short paragraph |
-| `typicalWorkTypes` | string[] | e.g. "Firewall rule changes", "Capacity upgrades" |
-| `serviceModel` | `"run"` \| `"change"` \| `"mixed"` | Drives the recommended ways of working |
-| `keyStakeholders` | string[] | Roles, never real names |
-| `dependenciesOn` | string[] | Other stream **ids**. The validator fails on an unknown id. |
-| `risksToAgility` | string[] | |
-| `recommendedWaysOfWorking` | string[] | |
-| `suggestedFirstSteps` | string[] | |
-| `coachingFocus` | string[] | |
-| `metrics` | string[] | Metric ids from the metrics content |
+| `id` | slug | URL: `/streams/<id>`. Changing it changes the URL and breaks links to it (the validator will list them). |
+| `name` | text | Display name |
+| `shortDescription` | text | One line for cards |
+| `purpose` | text | A short paragraph |
+| `typicalWorkTypes` | text[] (1+) | e.g. "Firewall rule changes", "Capacity upgrades" |
+| `serviceModel` | `run` \| `change` \| `mixed` | Drives the recommended ways of working |
+| `keyStakeholders` | text[] (1+) | Roles, never real names |
+| `dependenciesOn` | stream id[] | May be empty |
+| `risksToAgility` | text[] (1+) | |
+| `recommendedWaysOfWorking` | text[] (1+) | May contain Markdown links to /ways-of-working pages |
+| `suggestedFirstSteps` | text[] (1+) | |
+| `coachingFocus` | text[] (1+) | |
+| `metrics` | metric id[] | Ids from metrics.json |
+| `templates` | template id[] | File names in templates/ without `.md` |
 | `verified` | boolean | `false` shows the Unverified badge |
+| `owner`, `lastReviewed` | optional | Fallbacks as above |
 
-After editing, run `npm run validate:content` then `npm run build`.
+## How to add a Markdown page (playbook, ways of working, transformation, AI)
+
+Create `src/content/<folder>/<file-name>.md`. It appears in that section automatically at
+`/<section>/<file-name>`.
+
+```md
+---
+title: Reading a stream
+summary: A one-line description for cards and search.
+order: 4
+audience: [coach, lead]
+verified: true
+lastReviewed: 2026-12-06
+---
+## First heading
+Body in Markdown. Tables and task lists work.
+```
+
+`title`, `summary`, `order` are required. `audience` (role ids), `verified`, `owner`, `lastReviewed` are optional.
 
 ## How to add a template
 
-Templates are Markdown files in `src/content/templates/` (created in build phase 7), one file per template,
-with front-matter metadata: `title`, `purpose`, `whenToUse`, `audience`, `streamTypeFit`, `owner`,
-`lastReviewed`. The library page picks up every file in that folder automatically. Exact format is documented
-here once phase 7 lands.
+Create `src/content/templates/<file-name>.md`. The library page picks it up automatically.
+
+```md
+---
+title: Stream charter
+purpose: Agree why the stream exists and how it will work, on one page.
+whenToUse: In the first two weeks with a stream, and again when its scope changes.
+category: stream-setup
+audience: [coach, lead]
+streamTypes: [run, change, mixed]
+---
+## Stream name
+...
+```
+
+`category` is one of: `stream-setup`, `backlog`, `flow`, `planning`, `events`, `coaching`, `reporting`,
+`reliability`. `audience` is role ids; `streamTypes` is service models. `owner` / `lastReviewed` optional.
+
+## Adding a new kind of content
+
+1. Add the zod schema in `src/lib/content/schema.ts`.
+2. Register the file in `JSON_SPECS` (scripts/content-validator.ts) plus any cross-reference checks.
+3. Export it from `src/lib/content/load.ts`.
+4. Add a self-test case in `scripts/validate-content.selftest.ts`.
+5. New route? Add it to `src/config/routes.ts` and `App.tsx`.
 
 ## Build phases
 
 1. Scaffold, Tailwind, routing, layout, theme, this file. **(done)**
-2. Content schema, types, loaders, `validate:content`.
+2. Content schema, types, loaders, `validate:content`. **(done)**
 3. Streams. 4. Transformation. 5. Coach Playbook. 6. Ways of Working. 7. Templates.
 8. Metrics + AI. 9. Search, command palette, role lens, print. 10. Accessibility, README, update guide.
 

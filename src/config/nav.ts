@@ -1,8 +1,8 @@
 import type { LucideIcon } from 'lucide-react'
 import { Bot, ChartBar, Compass, FileText, House, Layers, Library, Route, Workflow } from 'lucide-react'
-import type pages from '../content/pages.json'
+import { STATIC_PAGES } from './routes'
 
-export type PageKey = keyof typeof pages
+export type PageKey = (typeof STATIC_PAGES)[number]['pageKey'] | 'notFound'
 
 export interface NavItem {
   to: string
@@ -11,19 +11,17 @@ export interface NavItem {
   pageKey: PageKey
 }
 
-/**
- * Top-level navigation. Labels and summaries for each page live in content/pages.json;
- * this file only maps routes to icons and order. Sub-pages (streams, playbook sections...)
- * are added from their own content files in later phases.
- */
-export const NAV: NavItem[] = [
-  { to: '/', label: 'Home', icon: House, pageKey: 'home' },
-  { to: '/streams', label: 'Streams', icon: Layers, pageKey: 'streams' },
-  { to: '/transformation', label: 'Transformation', icon: Route, pageKey: 'transformation' },
-  { to: '/coach', label: 'Coach Playbook', icon: Compass, pageKey: 'coach' },
-  { to: '/ways-of-working', label: 'Ways of Working', icon: Workflow, pageKey: 'waysOfWorking' },
-  { to: '/templates', label: 'Templates', icon: FileText, pageKey: 'templates' },
-  { to: '/metrics', label: 'Metrics', icon: ChartBar, pageKey: 'metrics' },
-  { to: '/ai', label: 'AI in GTIS', icon: Bot, pageKey: 'ai' },
-  { to: '/resources', label: 'Resources', icon: Library, pageKey: 'resources' },
-]
+const ICONS: Record<(typeof STATIC_PAGES)[number]['pageKey'], LucideIcon> = {
+  home: House,
+  streams: Layers,
+  transformation: Route,
+  coach: Compass,
+  waysOfWorking: Workflow,
+  templates: FileText,
+  metrics: ChartBar,
+  ai: Bot,
+  resources: Library,
+}
+
+/** Sidebar navigation, in order. Paths and labels come from config/routes.ts. */
+export const NAV: NavItem[] = STATIC_PAGES.map((p) => ({ to: p.path, label: p.label, pageKey: p.pageKey, icon: ICONS[p.pageKey] }))

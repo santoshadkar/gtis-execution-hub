@@ -4,9 +4,11 @@
   "description": "GTIS Execution Hub: static, content-driven portal for the GTIS agile transformation",
   "scripts": {
     "dev": "vite",
-    "build": "tsc --noEmit && vite build",
+    "build": "npm run validate:content -- --quiet && tsc --noEmit && vite build",
     "preview": "vite preview",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "validate:content": "tsx scripts/validate-content.ts",
+    "test:content": "tsx scripts/validate-content.selftest.ts"
   },
   "type": "module",
   "dependencies": {
@@ -29,7 +31,8 @@
     "tailwindcss": "^4.3.5",
     "tsx": "^4.23.15",
     "typescript": "^7.0.2",
-    "vite": "^8.4.1"
+    "vite": "^8.4.1",
+    "zod": "^4.6.7"
   },
   "private": true
 }
