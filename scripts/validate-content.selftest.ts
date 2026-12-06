@@ -4,7 +4,7 @@
  * passes, then breaks it one way at a time and checks each break is reported.
  */
 import assert from 'node:assert/strict'
-import { STATIC_PAGES } from '../src/config/routes'
+import { EXTRA_PAGE_KEYS, REQUIRED_SNIPPETS, STATIC_PAGES } from '../src/config/routes'
 import { validateContent, type Files } from './content-validator'
 
 const TODAY = new Date('2026-12-06T00:00:00Z')
@@ -33,15 +33,15 @@ const stream = (id: string, extra: Record<string, unknown> = {}) => ({
 function baseline(): Record<string, unknown> {
   return {
     'site.json': { name: 'N', orgName: 'O', orgFullName: 'F', footerNotice: 'n', defaultOwner: 'd', version: '1' },
-    'pages.json': Object.fromEntries([...STATIC_PAGES.map((p) => p.pageKey), 'notFound'].map((k) => [k, page])),
+    'pages.json': Object.fromEntries([...STATIC_PAGES.map((p) => p.pageKey), ...EXTRA_PAGE_KEYS].map((k) => [k, page])),
+    // Every required snippet exists; the intro below overrides one with links to check.
+    ...Object.fromEntries(REQUIRED_SNIPPETS.map((id) => [`snippets/${id}.md`, `---\ntitle: ${id}\n---\nText.`])),
     'roles.json': { roles: [{ id: 'coach', label: 'C', short: 'C', description: 'd' }] },
     'streams.json': { streams: [stream('network'), stream('cloud', { dependenciesOn: ['network'], purpose: 'See [network](/streams/network).' })] },
     'service-models.json': {
       models: ['run', 'change', 'mixed'].map((id) => ({ id, label: id, summary: 's', howAgileFits: 'h', cadences: ['c'], watchOutFor: ['w'] })),
     },
     'snippets/streams-intro.md': '---\ntitle: Intro\n---\nSee the [map](/streams/map) and [metrics tab](/streams/network?tab=metrics).',
-    'snippets/streams-edit-help.md': '---\ntitle: Help\n---\nEdit streams.json.',
-    'snippets/stream-map-help.md': '---\ntitle: Map\n---\nArrows show dependencies.',
     'transformation.json': {
       intro: 'i',
       currentPhase: { id: 'discover', asOf: '2026-12-01', verified: false },

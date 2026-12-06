@@ -4,7 +4,7 @@
   "description": "GTIS Execution Hub: static, content-driven portal for the GTIS agile transformation",
   "scripts": {
     "dev": "vite",
-    "build": "npm run validate:content -- --quiet && tsc --noEmit && vite build",
+    "build": "npm run validate:content -- --quiet && npm run test:content && tsc --noEmit && vite build",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
     "validate:content": "tsx scripts/validate-content.ts",

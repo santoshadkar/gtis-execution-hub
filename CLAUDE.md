@@ -30,7 +30,7 @@ Note: lucide-react 1.x renamed some icons (`Home` is `House`, `BarChart3` is `Ch
 | `npm run dev` | Dev server on http://localhost:3022 |
 | `npm run validate:content` | Check every content file: missing fields, typo'd field names, bad ids, broken links |
 | `npm run test:content` | Self-test for the validator (breaks fixture content on purpose, expects each break caught) |
-| `npm run build` | validate:content, then type-check, then build to `dist/`. Bad content fails the build. |
+| `npm run build` | validate:content, test:content, type-check, then build to `dist/`. Bad content fails the build. |
 | `npm run preview` | Serve the built `dist/` |
 
 `vite.config.ts` sets `base: './'`, so `dist/` can be dropped on any static host or sub-path.
