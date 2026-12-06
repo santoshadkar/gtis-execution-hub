@@ -19,7 +19,7 @@ export const STATIC_PAGES = [
 ] as const
 
 /** Page keys in pages.json that are not top-level nav entries. */
-export const EXTRA_PAGE_KEYS = ['notFound', 'streamMap', 'pilotScoring', 'planBuilder'] as const
+export const EXTRA_PAGE_KEYS = ['notFound', 'streamMap', 'pilotScoring', 'planBuilder', 'wowHelper', 'cadences'] as const
 
 /**
  * Folders of Markdown pages under src/content/. Every `<dir>/<slug>.md` is served at `<base>/<slug>`.
@@ -46,7 +46,13 @@ export const STREAMS_BASE = '/streams'
  * (e.g. "/transformation/pilot-scoring"). A doc, template or stream may not take one of these URLs.
  * Added as each build phase creates them.
  */
-export const FIXED_SUBROUTES: string[] = ['/streams/map', '/transformation/pilot-scoring', '/coach/plan-builder']
+export const FIXED_SUBROUTES: string[] = [
+  '/streams/map',
+  '/transformation/pilot-scoring',
+  '/coach/plan-builder',
+  '/ways-of-working/which-approach',
+  '/ways-of-working/cadences',
+]
 
 export const streamPath = (id: string) => `${STREAMS_BASE}/${id}`
 export const templatePath = (id: string) => `${TEMPLATES_BASE}/${id}`
@@ -60,6 +66,9 @@ export const REQUIRED_SNIPPETS = [
   'pilot-scoring-help',
   'coach-intro',
   'plan-builder-help',
+  'wow-intro',
+  'wow-helper-help',
+  'cadences-help',
 ] as const
 export const SNIPPETS_DIR = 'snippets'
 

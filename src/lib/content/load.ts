@@ -12,6 +12,7 @@ import roles from '../../content/roles.json'
 import site from '../../content/site.json'
 import { parseFrontMatter } from './frontmatter'
 import type {
+  CadencesContent,
   ChangelogEntry,
   CoachPlanContent,
   CurrentPhase,
@@ -28,6 +29,7 @@ import type {
   Site,
   Stream,
   TemplateFrontMatter,
+  WowHelperContent,
 } from './schema'
 
 const jsonFiles = import.meta.glob('../../content/**/*.json', { eager: true, import: 'default' }) as Record<
@@ -85,6 +87,11 @@ export const PILOT_CRITERIA: PilotCriterion[] = transformation?.pilotCriteria ??
 // ---------- coaching plan builder ----------
 
 export const COACH_PLAN: CoachPlanContent | undefined = json<CoachPlanContent>('coach-plan.json')
+
+// ---------- ways of working tools ----------
+
+export const WOW_HELPER: WowHelperContent | undefined = json<WowHelperContent>('wow-helper.json')
+export const CADENCES: CadencesContent | undefined = json<CadencesContent>('cadences.json')
 
 // ---------- metrics ----------
 

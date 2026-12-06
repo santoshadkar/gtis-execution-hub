@@ -3,6 +3,7 @@ import { AppShell } from './components/layout/AppShell'
 import { RoleProvider } from './lib/role'
 import { ThemeProvider } from './lib/theme'
 import { AiPage } from './pages/AiPage'
+import { CadencesPage } from './pages/CadencesPage'
 import { CoachPage } from './pages/CoachPage'
 import { DocPage } from './pages/DocPage'
 import { HomePage } from './pages/HomePage'
@@ -17,6 +18,7 @@ import { StreamsPage } from './pages/StreamsPage'
 import { TemplatesPage } from './pages/TemplatesPage'
 import { TransformationPage } from './pages/TransformationPage'
 import { WaysOfWorkingPage } from './pages/WaysOfWorkingPage'
+import { WowHelperPage } from './pages/WowHelperPage'
 
 export default function App() {
   return (
@@ -36,6 +38,9 @@ export default function App() {
               <Route path="coach/plan-builder" element={<PlanBuilderPage />} />
               <Route path="coach/:slug" element={<DocPage collection="coach" />} />
               <Route path="ways-of-working" element={<WaysOfWorkingPage />} />
+              <Route path="ways-of-working/which-approach" element={<WowHelperPage />} />
+              <Route path="ways-of-working/cadences" element={<CadencesPage />} />
+              <Route path="ways-of-working/:slug" element={<DocPage collection="waysOfWorking" />} />
               <Route path="templates" element={<TemplatesPage />} />
               <Route path="metrics" element={<MetricsPage />} />
               <Route path="ai" element={<AiPage />} />

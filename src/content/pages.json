@@ -76,5 +76,17 @@
     "summary": "Answer a few questions about a stream and get a dated 90-day coaching plan you can download as Markdown.",
     "owner": "Enterprise Agile Coach (placeholder)",
     "lastReviewed": "2026-12-06"
+  },
+  "wowHelper": {
+    "title": "Which approach fits my stream?",
+    "summary": "Eight questions about how your stream works, and a recommended way of working with the pages to read next.",
+    "owner": "Enterprise Agile Coach (placeholder)",
+    "lastReviewed": "2026-12-06"
+  },
+  "cadences": {
+    "title": "Cadence calendars",
+    "summary": "Daily, weekly, two-week and quarterly rhythms: who attends each event and why.",
+    "owner": "Enterprise Agile Coach (placeholder)",
+    "lastReviewed": "2026-12-06"
   }
 }

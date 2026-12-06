@@ -197,6 +197,71 @@ export const coachPlanFileSchema = z.strictObject({
 })
 export type CoachPlanContent = z.infer<typeof coachPlanFileSchema>
 
+// ---------- ways of working: decision helper ----------
+
+export const wowHelperFileSchema = z.strictObject({
+  _readme: z.string().optional(),
+  /** Ways of working the helper can recommend. Each id is a page in content/ways-of-working/. */
+  approaches: z.array(z.strictObject({ id: slug, label: text, summary: text })).min(2),
+  /** Practices suggested alongside the main approach. Each id is a page in content/ways-of-working/. */
+  addOns: z.array(z.strictObject({ id: slug, label: text, why: text })),
+  questions: z
+    .array(
+      z.strictObject({
+        id: slug,
+        question: text,
+        help: text.optional(),
+        options: z
+          .array(
+            z.strictObject({
+              id: slug,
+              label: text,
+              /** Points per approach id. */
+              scores: z.record(slug, z.number().int().min(0).max(5)),
+              addOns: z.array(slug).optional(),
+            }),
+          )
+          .min(2),
+      }),
+    )
+    .min(1),
+})
+export type WowHelperContent = z.infer<typeof wowHelperFileSchema>
+
+// ---------- ways of working: cadence calendars ----------
+
+export const cadenceEventSchema = z.strictObject({
+  id: slug,
+  name: text,
+  /** Column label where the event starts. Must be one of the view's columns. */
+  slot: text,
+  /** How many columns it covers (default 1). */
+  span: z.number().int().min(1).optional(),
+  duration: text,
+  attendees: nonEmptyList,
+  why: text,
+  /** Which kinds of stream use it. */
+  models: z.array(serviceModel).min(1),
+  /** Optional internal link, e.g. /ways-of-working/kanban */
+  link: text.optional(),
+})
+export const cadencesFileSchema = z.strictObject({
+  _readme: z.string().optional(),
+  views: z
+    .array(
+      z.strictObject({
+        id: slug,
+        label: text,
+        description: text,
+        columns: z.array(text).min(1),
+        events: z.array(cadenceEventSchema).min(1),
+      }),
+    )
+    .min(1),
+})
+export type CadencesContent = z.infer<typeof cadencesFileSchema>
+export type CadenceEvent = z.infer<typeof cadenceEventSchema>
+
 // ---------- metrics ----------
 
 export const metricSchema = z.strictObject({

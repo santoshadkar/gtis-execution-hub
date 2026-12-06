@@ -48,11 +48,13 @@ src/
     snippets/*.md         Short Markdown blocks pages embed (intros, help panels). Ids in REQUIRED_SNIPPETS.
     transformation.json   Intro, currentPhase (where GTIS is now), 5 phases with checklists, pilot criteria
     coach-plan.json       Plan builder: baseline steps, diagnostic questions + what each answer adds, goals, cadences
+    wow-helper.json       "Which approach fits my stream?" questions, points per approach, suggested add-ons
+    cadences.json         Cadence calendar views (daily, weekly, two-week, quarterly) and their events
     metrics.json          (phase 8) metric definitions
     resources/*.json      (phase 9) glossary, faq, reading-list, changelog
     transformation/*.md   Guide pages under /transformation/<file-name>
     coach/*.md            Playbook pages under /coach/<file-name>
-    ways-of-working/*.md  (phase 6) pages under /ways-of-working/<file-name>
+    ways-of-working/*.md  Practice pages under /ways-of-working/<file-name>
     ai/*.md               (phase 8) pages under /ai/<file-name>
     templates/*.md        (phase 7) templates under /templates/<file-name>
   config/routes.ts        Route registry (plain data). Validator uses it to check links.
@@ -200,6 +202,18 @@ Fixed routes in this section: `/transformation/pilot-scoring` (a doc may not use
 - Reusable bits from this phase: `SectionPage` (section landing with tools and page list),
   `lib/download.ts` (download / copy), and `<Markdown demote>` for documents shown inside a page.
 
+## Ways of Working: what to edit
+
+- **Practice pages:** Markdown in `src/content/ways-of-working/`, ordered by `order`.
+- **Decision helper** (`/ways-of-working/which-approach`): `src/content/wow-helper.json`.
+  - `approaches`: what can be recommended (ties go to the one listed first).
+  - `questions[].options[].scores`: points per approach id (0 to 5).
+  - `options[].addOns`: extra practices to suggest. Every approach and add-on id must be a page file.
+- **Cadence calendars** (`/ways-of-working/cadences`): `src/content/cadences.json`. Each view has `columns`;
+  each event has a `slot` (one of the columns), optional `span`, `models` (run/change/mixed) and optional `link`.
+  The validator checks slots, spans and links.
+- Fixed routes in this section: `/ways-of-working/which-approach`, `/ways-of-working/cadences`.
+
 ## How to add a template
 
 Create `src/content/templates/<file-name>.md`. The library page picks it up automatically.
@@ -235,7 +249,8 @@ streamTypes: [run, change, mixed]
 3. Streams: cards + filters, stream map (SVG dependency graph + table), detail tabs. **(done)**
 4. Transformation: journey page, phase tracker (Home), checklists, pilot scoring, guide pages. **(done)**
 5. Coach Playbook: 8 Markdown pages, section landing, 90-day plan builder (download .md). **(done)**
-6. Ways of Working. 7. Templates.
+6. Ways of Working: 11 practice pages, decision helper, cadence calendars, links from streams. **(done)**
+7. Templates.
 8. Metrics + AI. 9. Search, command palette, role lens, print. 10. Accessibility, README, update guide.
 
 Pages not yet built show a `BuildNote`. Remove it when the phase lands.

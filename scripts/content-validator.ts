@@ -27,6 +27,7 @@ import {
 import { parseFrontMatter } from '../src/lib/content/frontmatter'
 import { classifyLink, extractLinks, headingIds, routeOf } from '../src/lib/content/links'
 import {
+  cadencesFileSchema,
   changelogFileSchema,
   coachPlanFileSchema,
   docFrontMatterSchema,
@@ -42,6 +43,7 @@ import {
   streamsFileSchema,
   templateFrontMatterSchema,
   transformationFileSchema,
+  wowHelperFileSchema,
 } from '../src/lib/content/schema'
 
 export type Level = 'error' | 'warning' | 'info'
@@ -73,6 +75,8 @@ const JSON_SPECS: Record<string, JsonSpec> = {
   'streams.json': { schema: streamsFileSchema, required: true },
   'transformation.json': { schema: transformationFileSchema, required: true },
   'coach-plan.json': { schema: coachPlanFileSchema, required: true },
+  'wow-helper.json': { schema: wowHelperFileSchema, required: true },
+  'cadences.json': { schema: cadencesFileSchema, required: true },
   'metrics.json': { schema: metricsFileSchema, required: false, phase: 8 },
   'resources/glossary.json': { schema: glossaryFileSchema, required: false, phase: 9 },
   'resources/faq.json': { schema: faqFileSchema, required: false, phase: 9 },
@@ -288,6 +292,43 @@ export function validateContent(files: Files, today = new Date()): Report {
     for (const d of duplicates((plan.cadences as Rec[]).map((c) => c.id as string))) err('coach-plan.json', `cadence id "${d}" is used more than once`)
   }
 
+  const wowBase = DOC_COLLECTIONS.waysOfWorking.base + '/'
+  const wowSlugs = new Set(mdDocs.filter((d) => d.route.startsWith(wowBase)).map((d) => d.route.slice(wowBase.length)))
+
+  if (valid['wow-helper.json']) {
+    const h = data['wow-helper.json'] as Rec
+    const approaches = (h.approaches as Rec[]).map((a) => a.id as string)
+    const addOns = (h.addOns as Rec[]).map((a) => a.id as string)
+    for (const id of [...approaches, ...addOns]) {
+      if (!wowSlugs.has(id)) err('wow-helper.json', `"${id}" has no page (ways-of-working/${id}.md)`)
+    }
+    for (const d of duplicates(approaches)) err('wow-helper.json', `approach "${d}" is listed twice`)
+    for (const q of h.questions as Rec[]) {
+      for (const o of q.options as Rec[]) {
+        const where = `questions "${q.id}".options "${o.id}"`
+        for (const key of Object.keys(o.scores as Rec)) {
+          if (!approaches.includes(key)) err('wow-helper.json', `scores "${key}", which is not an approach id (${approaches.join(', ')})`, where)
+        }
+        for (const a of (o.addOns as string[] | undefined) ?? []) {
+          if (!addOns.includes(a)) err('wow-helper.json', `add-on "${a}" is not in addOns`, where)
+        }
+      }
+    }
+  }
+
+  if (valid['cadences.json']) {
+    for (const v of (data['cadences.json'] as Rec).views as Rec[]) {
+      const cols = v.columns as string[]
+      for (const d of duplicates((v.events as Rec[]).map((e) => e.id as string))) err('cadences.json', `event id "${d}" is used more than once`, `views "${v.id}"`)
+      for (const e of v.events as Rec[]) {
+        const where = `views "${v.id}".events "${e.id}"`
+        const start = cols.indexOf(e.slot as string)
+        if (start === -1) err('cadences.json', `slot "${e.slot}" is not one of the columns (${cols.join(', ')})`, where)
+        else if (start + ((e.span as number | undefined) ?? 1) > cols.length) err('cadences.json', `span runs past the last column`, where)
+      }
+    }
+  }
+
   if (valid['transformation.json']) {
     const t = data['transformation.json'] as Rec
     const phases = t.phases as Rec[]
@@ -360,6 +401,12 @@ export function validateContent(files: Files, today = new Date()): Report {
   for (const d of mdDocs) {
     const own = anchorsByRoute.get(d.route)
     for (const href of extractLinks(d.body)) checkLink(d.file, 'body', href, own)
+  }
+  // Plain (non-Markdown) link fields.
+  if (valid['cadences.json']) {
+    for (const v of (data['cadences.json'] as Rec).views as Rec[]) {
+      for (const e of v.events as Rec[]) if (e.link) checkLink('cadences.json', `views "${v.id}".events "${e.id}".link`, e.link as string)
+    }
   }
 
   return { issues, stats: { files: files.size, links: linkCount, unverified } }

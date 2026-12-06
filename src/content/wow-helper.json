@@ -1,0 +1,128 @@
+{
+  "_readme": "The 'Which approach fits my stream?' questionnaire (/ways-of-working/which-approach). Each answer gives points to approaches; the highest total is recommended (ties go to the approach listed first). addOns are extra practices suggested by particular answers. Every approach and add-on id must be a page in content/ways-of-working/.",
+  "approaches": [
+    {
+      "id": "scrumban",
+      "label": "Scrumban",
+      "summary": "A Kanban board with WIP limits, plus a light planning and review rhythm for planned work. Fits most mixed infrastructure streams."
+    },
+    {
+      "id": "kanban",
+      "label": "Kanban",
+      "summary": "Continuous flow with visible work, WIP limits and classes of service. Fits streams dominated by run work and interruptions."
+    },
+    {
+      "id": "scrum",
+      "label": "Scrum",
+      "summary": "Two-week sprints with a goal, a product owner and reviews with users. Fits streams that mostly build or change things."
+    }
+  ],
+  "addOns": [
+    {
+      "id": "sre-practices",
+      "label": "SRE practices",
+      "why": "Your on-call load suggests service level objectives, error budgets and toil limits would help balance reliability and change."
+    },
+    {
+      "id": "devops-flow",
+      "label": "DevOps flow",
+      "why": "Manual changes are slow and risky. Automating frequent changes shortens lead time and builds the evidence for lighter change control."
+    },
+    {
+      "id": "platform-as-a-product",
+      "label": "Platform as a product",
+      "why": "Other teams consume what you build. Treating it as a product with users, a roadmap and adoption measures keeps it useful."
+    },
+    {
+      "id": "change-enablement",
+      "label": "Change enablement",
+      "why": "Work waits for approvals and windows. Risk-based change enablement can move low-risk changes to lighter routes."
+    },
+    {
+      "id": "definition-of-done-infra",
+      "label": "Definition of Done for infrastructure",
+      "why": "Building controls into your Definition of Done is the evidence change managers need to trust lighter routes."
+    },
+    {
+      "id": "quarterly-planning",
+      "label": "Quarterly planning",
+      "why": "You depend on several other streams. Planning together each quarter makes those dependencies visible before they block you."
+    }
+  ],
+  "questions": [
+    {
+      "id": "work-mix",
+      "question": "What does most of the team's week go on?",
+      "help": "Think of an ordinary week, not a project crunch.",
+      "options": [
+        { "id": "unplanned", "label": "Mostly unplanned: incidents, requests, patching", "scores": { "kanban": 3, "scrumban": 1 } },
+        { "id": "mix", "label": "A real mix of planned and unplanned", "scores": { "scrumban": 3, "kanban": 1 } },
+        { "id": "planned", "label": "Mostly planned: projects, platform features, migrations", "scores": { "scrum": 3, "scrumban": 1 } }
+      ]
+    },
+    {
+      "id": "plan-stability",
+      "question": "If you planned the next two weeks today, how much of the plan would survive?",
+      "options": [
+        { "id": "little", "label": "Very little; priorities change daily", "scores": { "kanban": 2 } },
+        { "id": "some", "label": "About half", "scores": { "scrumban": 2 } },
+        { "id": "most", "label": "Most of it", "scores": { "scrum": 2, "scrumban": 1 } }
+      ]
+    },
+    {
+      "id": "consumers",
+      "question": "Do other teams use what you build as a service or platform?",
+      "help": "For example a landing zone, a pipeline, a monitoring service or a self-service portal.",
+      "options": [
+        { "id": "yes", "label": "Yes, that is a big part of what we do", "scores": { "scrum": 1, "scrumban": 1 }, "addOns": ["platform-as-a-product"] },
+        { "id": "partly", "label": "Partly", "scores": { "scrumban": 1 } },
+        { "id": "no", "label": "No, we mainly operate services", "scores": { "kanban": 1 } }
+      ]
+    },
+    {
+      "id": "automation",
+      "question": "How are infrastructure changes usually made?",
+      "options": [
+        { "id": "manual", "label": "Mostly by hand", "scores": {}, "addOns": ["devops-flow"] },
+        { "id": "partly", "label": "Some scripts or automation", "scores": {}, "addOns": ["devops-flow"] },
+        { "id": "code", "label": "Mostly as code through a pipeline", "scores": { "scrum": 1 } }
+      ]
+    },
+    {
+      "id": "change-control",
+      "question": "How often does work wait for change windows or approvals?",
+      "options": [
+        { "id": "often", "label": "Often; it is a major source of delay", "scores": { "kanban": 1 }, "addOns": ["change-enablement", "definition-of-done-infra"] },
+        { "id": "sometimes", "label": "Sometimes", "scores": {}, "addOns": ["definition-of-done-infra"] },
+        { "id": "rarely", "label": "Rarely", "scores": {} }
+      ]
+    },
+    {
+      "id": "on-call",
+      "question": "How heavy is on-call?",
+      "options": [
+        { "id": "heavy", "label": "Heavy; it disrupts the rest of the week", "scores": { "kanban": 1 }, "addOns": ["sre-practices"] },
+        { "id": "moderate", "label": "Moderate", "scores": { "scrumban": 1 }, "addOns": ["sre-practices"] },
+        { "id": "light", "label": "Light or none", "scores": { "scrum": 1 } }
+      ]
+    },
+    {
+      "id": "dependencies",
+      "question": "How much does the team depend on other streams or vendors to finish work?",
+      "options": [
+        { "id": "many", "label": "A lot; we often wait on others", "scores": { "scrumban": 1 }, "addOns": ["quarterly-planning"] },
+        { "id": "some", "label": "Some", "scores": {} },
+        { "id": "few", "label": "Very little", "scores": { "scrum": 1 } }
+      ]
+    },
+    {
+      "id": "experience",
+      "question": "How does the team feel about agile today?",
+      "options": [
+        { "id": "wary", "label": "New to it, or wary after a bad experience", "scores": { "kanban": 2 } },
+        { "id": "some", "label": "Some experience, open to it", "scores": { "scrumban": 1 } },
+        { "id": "experienced", "label": "Comfortable with Scrum already", "scores": { "scrum": 2 } }
+      ]
+    }
+  ]
+}

@@ -18,9 +18,9 @@ The same questions appear in the [plan builder](/coach/plan-builder), which turn
 
 | Reading | What it means |
 | --- | --- |
-| Mostly run (over 70%) | Kanban and flow. Sprints will break. See the [run service model](/streams/network?tab=agile-approach). |
-| Roughly even | Scrumban with two lanes and an agreed capacity split. |
-| Mostly change (over 70%) | Scrum or Scrumban with a real product owner. |
+| Mostly run (over 70%) | [Kanban](/ways-of-working/kanban) and flow. Sprints will break. See the [run service model](/streams/network?tab=agile-approach). |
+| Roughly even | [Scrumban](/ways-of-working/scrumban) with two lanes and an agreed capacity split. |
+| Mostly change (over 70%) | [Scrum](/ways-of-working/scrum) or [Scrumban](/ways-of-working/scrumban) with a real product owner. |
 
 ## 2. Interrupt rate
 

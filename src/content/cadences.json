@@ -1,0 +1,308 @@
+{
+  "_readme": "Cadence calendar views (/ways-of-working/cadences). Each event sits in a column (slot) and may span several columns. models says which kinds of stream use it: run, change, mixed. These are suggested rhythms, not GTIS policy. link is optional and must be a page in the hub.",
+  "views": [
+    {
+      "id": "daily",
+      "label": "Daily",
+      "description": "A typical day. Most of it should be focus time; the fixed points are short.",
+      "columns": ["Start of day", "Morning", "Midday", "Afternoon", "End of day"],
+      "events": [
+        {
+          "id": "on-call-handover",
+          "name": "On-call or interrupt-shield handover",
+          "slot": "Start of day",
+          "duration": "5 to 10 min",
+          "attendees": ["Outgoing and incoming on-call or shield person"],
+          "why": "Pass on open incidents, alerts to watch and anything half-done, so nothing is lost overnight or between shifts.",
+          "models": ["run", "mixed"]
+        },
+        {
+          "id": "stand-up",
+          "name": "Stand-up at the board",
+          "slot": "Start of day",
+          "duration": "15 min",
+          "attendees": ["Whole team", "Product owner or flow lead (optional)"],
+          "why": "Walk the board from right to left: what is closest to done, what is blocked, what is ageing. Not a status report to a manager.",
+          "models": ["run", "change", "mixed"],
+          "link": "/ways-of-working/kanban"
+        },
+        {
+          "id": "focus-time",
+          "name": "Protected focus time",
+          "slot": "Morning",
+          "span": 2,
+          "duration": "2 to 3 hours",
+          "attendees": ["Everyone not on interrupt-shield duty"],
+          "why": "Planned and improvement work needs uninterrupted time. The interrupt shield takes unplanned work during this block.",
+          "models": ["change", "mixed"],
+          "link": "/ways-of-working/scrumban"
+        },
+        {
+          "id": "pairing",
+          "name": "Pairing or knowledge sharing",
+          "slot": "Afternoon",
+          "duration": "30 to 60 min",
+          "attendees": ["Two team members, ideally an expert and someone learning"],
+          "why": "Spreads knowledge away from single experts so the team copes when they are away or on call.",
+          "models": ["run", "change", "mixed"]
+        },
+        {
+          "id": "board-update",
+          "name": "Board update and blocker escalation",
+          "slot": "End of day",
+          "duration": "5 min each",
+          "attendees": ["Each team member", "Stream lead for escalations"],
+          "why": "Keeps the board true so tomorrow's stand-up is useful, and gets blockers to someone who can act on them the same day.",
+          "models": ["run", "change", "mixed"]
+        }
+      ]
+    },
+    {
+      "id": "weekly",
+      "label": "Weekly",
+      "description": "Recurring weekly events. Days are suggestions; choose what suits the team and the change calendar.",
+      "columns": ["Mon", "Tue", "Wed", "Thu", "Fri"],
+      "events": [
+        {
+          "id": "replenishment",
+          "name": "Replenishment",
+          "slot": "Mon",
+          "duration": "30 min",
+          "attendees": ["Person who orders the work", "Team representatives"],
+          "why": "Choose what to pull next, within WIP limits. Line it up with the change-window calendar so work is ready in time.",
+          "models": ["run", "mixed"],
+          "link": "/ways-of-working/kanban"
+        },
+        {
+          "id": "shield-rotation",
+          "name": "Interrupt-shield rotation",
+          "slot": "Mon",
+          "duration": "5 min",
+          "attendees": ["Team"],
+          "why": "Hand interrupt-shield duty to the next person, so the load is shared and nobody is permanently firefighting.",
+          "models": ["mixed"],
+          "link": "/ways-of-working/scrumban"
+        },
+        {
+          "id": "coach-lead",
+          "name": "Coach and stream lead session",
+          "slot": "Tue",
+          "duration": "45 min",
+          "attendees": ["Agile coach", "Stream lead"],
+          "why": "Progress against coaching goals, impediments that need the lead, and the lead's own development.",
+          "models": ["run", "change", "mixed"],
+          "link": "/coach/engagement-model"
+        },
+        {
+          "id": "refinement",
+          "name": "Backlog refinement",
+          "slot": "Wed",
+          "duration": "45 to 60 min",
+          "attendees": ["Product owner", "Two or three team members", "Security or architecture reviewer when needed"],
+          "why": "Get upcoming work ready: clear outcome, sliced small, dependencies and approvals known.",
+          "models": ["change", "mixed"],
+          "link": "/ways-of-working/scrum"
+        },
+        {
+          "id": "cab",
+          "name": "Change advisory board (where used)",
+          "slot": "Thu",
+          "duration": "Varies",
+          "attendees": ["Change manager", "Change owners for high-risk changes"],
+          "why": "Review genuinely risky changes. Low-risk and standard changes should not need to wait for it.",
+          "models": ["run", "mixed"],
+          "link": "/ways-of-working/change-enablement"
+        },
+        {
+          "id": "improvement-time",
+          "name": "Improvement and toil-reduction time",
+          "slot": "Fri",
+          "duration": "Half a day",
+          "attendees": ["Whole team"],
+          "why": "Protected time to automate, fix root causes and write runbooks. Without it, the run load never falls.",
+          "models": ["run", "mixed"],
+          "link": "/ways-of-working/sre-practices"
+        }
+      ]
+    },
+    {
+      "id": "sprint",
+      "label": "Two-week cycle",
+      "description": "A two-week sprint (Scrum) or planning cycle (Scrumban). Run teams using Kanban keep only the flow review and retrospective.",
+      "columns": ["Day 1", "Day 2", "Day 3", "Day 4", "Day 5", "Day 6", "Day 7", "Day 8", "Day 9", "Day 10"],
+      "events": [
+        {
+          "id": "planning",
+          "name": "Planning",
+          "slot": "Day 1",
+          "duration": "1 to 2 hours",
+          "attendees": ["Product owner", "Whole team"],
+          "why": "Agree the goal for the two weeks and the work that serves it. Plan only the capacity left after expected run load.",
+          "models": ["change", "mixed"],
+          "link": "/ways-of-working/scrum"
+        },
+        {
+          "id": "refinement-1",
+          "name": "Refinement",
+          "slot": "Day 3",
+          "duration": "45 min",
+          "attendees": ["Product owner", "Team members"],
+          "why": "Prepare work for the next cycle.",
+          "models": ["change", "mixed"]
+        },
+        {
+          "id": "flow-review",
+          "name": "Flow review",
+          "slot": "Day 5",
+          "duration": "30 min",
+          "attendees": ["Team", "Flow lead or Scrum Master"],
+          "why": "Look at cycle time, WIP, ageing items and blockers. Decide one thing to change.",
+          "models": ["run", "mixed"],
+          "link": "/ways-of-working/kanban"
+        },
+        {
+          "id": "capacity-check",
+          "name": "Capacity split check",
+          "slot": "Day 6",
+          "duration": "15 min",
+          "attendees": ["Stream lead", "Product owner or flow lead"],
+          "why": "Compare planned and unplanned load with the agreed split. Adjust the next cycle if reality is different.",
+          "models": ["mixed"],
+          "link": "/ways-of-working/scrumban"
+        },
+        {
+          "id": "refinement-2",
+          "name": "Refinement",
+          "slot": "Day 8",
+          "duration": "45 min",
+          "attendees": ["Product owner", "Team members"],
+          "why": "Make sure the next cycle's top items are ready before planning.",
+          "models": ["change", "mixed"]
+        },
+        {
+          "id": "review",
+          "name": "Review with users",
+          "slot": "Day 10",
+          "duration": "45 to 60 min",
+          "attendees": ["Team", "Product owner", "Users and stakeholders"],
+          "why": "Show what is working and get feedback that changes the backlog. If no users attend, it is a status meeting.",
+          "models": ["change", "mixed"],
+          "link": "/ways-of-working/scrum"
+        },
+        {
+          "id": "retro",
+          "name": "Retrospective",
+          "slot": "Day 10",
+          "duration": "45 to 75 min",
+          "attendees": ["Whole team", "Facilitator"],
+          "why": "Reflect on how the team works and agree one to three actions. Check last time's actions first.",
+          "models": ["run", "change", "mixed"],
+          "link": "/coach/facilitation-toolkit#retrospective-formats"
+        }
+      ]
+    },
+    {
+      "id": "quarterly",
+      "label": "Quarterly",
+      "description": "A thirteen-week quarter. These events connect streams to each other and to GTIS leadership.",
+      "columns": ["W1", "W2", "W3", "W4", "W5", "W6", "W7", "W8", "W9", "W10", "W11", "W12", "W13"],
+      "events": [
+        {
+          "id": "quarterly-planning",
+          "name": "Quarterly planning",
+          "slot": "W1",
+          "duration": "1 day",
+          "attendees": ["Stream leads", "Product owners", "Team representatives", "GTIS leadership"],
+          "why": "Agree objectives, capacity after run load, and cross-stream dependencies for the quarter.",
+          "models": ["run", "change", "mixed"],
+          "link": "/ways-of-working/quarterly-planning"
+        },
+        {
+          "id": "cop-1",
+          "name": "Community of practice",
+          "slot": "W3",
+          "duration": "1 hour",
+          "attendees": ["Scrum Masters, flow leads, product owners or coaches from all streams"],
+          "why": "Share what works across streams and solve common problems together.",
+          "models": ["run", "change", "mixed"]
+        },
+        {
+          "id": "service-review-1",
+          "name": "Monthly service and transformation review",
+          "slot": "W4",
+          "duration": "1 hour",
+          "attendees": ["Stream leads", "GTIS leadership", "Coaches"],
+          "why": "Look at flow and service metrics and transformation progress. Decide on impediments that need leadership.",
+          "models": ["run", "change", "mixed"],
+          "link": "/transformation"
+        },
+        {
+          "id": "okr-check-1",
+          "name": "OKR check-in",
+          "slot": "W6",
+          "duration": "30 min per stream",
+          "attendees": ["Stream lead", "Product owner"],
+          "why": "Are the key results moving? If not, change the approach now rather than at the end of the quarter.",
+          "models": ["change", "mixed"],
+          "link": "/ways-of-working/okrs"
+        },
+        {
+          "id": "cop-2",
+          "name": "Community of practice",
+          "slot": "W7",
+          "duration": "1 hour",
+          "attendees": ["Practitioners from all streams"],
+          "why": "Share what works across streams.",
+          "models": ["run", "change", "mixed"]
+        },
+        {
+          "id": "service-review-2",
+          "name": "Monthly service and transformation review",
+          "slot": "W8",
+          "duration": "1 hour",
+          "attendees": ["Stream leads", "GTIS leadership", "Coaches"],
+          "why": "Same as the first monthly review: data, progress, decisions.",
+          "models": ["run", "change", "mixed"]
+        },
+        {
+          "id": "okr-check-2",
+          "name": "OKR check-in",
+          "slot": "W10",
+          "duration": "30 min per stream",
+          "attendees": ["Stream lead", "Product owner"],
+          "why": "Second check; start drafting next quarter's objectives.",
+          "models": ["change", "mixed"]
+        },
+        {
+          "id": "service-review-3",
+          "name": "Monthly service and transformation review",
+          "slot": "W12",
+          "duration": "1 hour",
+          "attendees": ["Stream leads", "GTIS leadership", "Coaches"],
+          "why": "Final review of the quarter's data before planning the next one.",
+          "models": ["run", "change", "mixed"]
+        },
+        {
+          "id": "planning-prep",
+          "name": "Preparation for next quarter",
+          "slot": "W12",
+          "span": 2,
+          "duration": "Spread over two weeks",
+          "attendees": ["Stream leads", "Product owners"],
+          "why": "Draft objectives, estimate capacity after run load, list expected dependencies.",
+          "models": ["run", "change", "mixed"],
+          "link": "/ways-of-working/quarterly-planning#preparation"
+        },
+        {
+          "id": "quarter-retro",
+          "name": "Quarter retrospective",
+          "slot": "W13",
+          "duration": "1 hour",
+          "attendees": ["Stream leads", "Coaches", "Leadership representative"],
+          "why": "Reflect on the quarter across streams, including on the planning process itself.",
+          "models": ["run", "change", "mixed"]
+        }
+      ]
+    }
+  ]
+}

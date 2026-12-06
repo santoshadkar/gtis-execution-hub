@@ -1,11 +1,15 @@
-import { BuildNote } from '../components/ui/BuildNote'
-import { PageHeader } from '../components/ui/PageHeader'
+import { SectionPage } from './SectionPage'
 
 export function WaysOfWorkingPage() {
   return (
-    <>
-      <PageHeader pageKey="waysOfWorking" />
-      <BuildNote phase={6}>Scrum, Kanban, Scrumban, DevOps flow, SRE, platform-as-a-product, quarterly planning, OKRs, infra Definition of Done, change enablement, cadence calendars and the which-approach-fits helper.</BuildNote>
-    </>
+    <SectionPage
+      pageKey="waysOfWorking"
+      collection="waysOfWorking"
+      intro="wow-intro"
+      tools={[
+        { to: '/ways-of-working/which-approach', pageKey: 'wowHelper' },
+        { to: '/ways-of-working/cadences', pageKey: 'cadences' },
+      ]}
+    />
   )
 }

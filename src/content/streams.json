@@ -30,8 +30,8 @@
         "Cost work keeps losing to urgent requests because it has no protected capacity."
       ],
       "recommendedWaysOfWorking": [
-        "Scrumban: a visible board with a lane for planned platform and migration work and a lane for requests and incidents.",
-        "Treat the landing zone as a product with its own backlog, owner and users (the application teams).",
+        "[Scrumban](/ways-of-working/scrumban): a visible board with a lane for planned platform and migration work and a lane for requests and incidents.",
+        "Treat the landing zone as a [product](/ways-of-working/platform-as-a-product) with its own backlog, owner and users (the application teams).",
         "Agree a fixed share of capacity for requests and support, reviewed every two weeks against real data.",
         "Bring security reviewers into refinement for guardrail changes instead of handing work over at the end."
       ],
@@ -97,7 +97,7 @@
         "A few experts carry most of the knowledge, so they become the bottleneck for everything."
       ],
       "recommendedWaysOfWorking": [
-        "Kanban with explicit classes of service: emergency, fixed-date (change window), standard and improvement.",
+        "[Kanban](/ways-of-working/kanban) with explicit classes of service: emergency, fixed-date (change window), standard and improvement.",
         "WIP limits per person or per skill area, so experts are not spread across ten things at once.",
         "A weekly replenishment meeting that plans what goes into the next change window.",
         "Protected capacity for automation, because it is what reduces the request load over time."
@@ -164,10 +164,10 @@
         "Big consolidation projects pull the best people out of operations without anyone seeing the impact."
       ],
       "recommendedWaysOfWorking": [
-        "Kanban for run work, with patching shown as recurring work rather than an interruption.",
+        "[Kanban](/ways-of-working/kanban) for run work, with patching shown as recurring work rather than an interruption.",
         "Separate project lanes for consolidation or exit work, with their own WIP limit.",
         "Rolling capacity forecast reviewed monthly, not only at budget time.",
-        "Definition of Done for decommissioning that includes owner sign-off and asset records."
+        "[Definition of Done](/ways-of-working/definition-of-done-infra) for decommissioning that includes owner sign-off and asset records."
       ],
       "suggestedFirstSteps": [
         "Count how many servers are waiting to be decommissioned and how long they have waited.",
@@ -234,7 +234,7 @@
         "Kanban with a recurring lane for restore tests, so they are visible and not skipped.",
         "Track repeat backup failures as problems with root causes, not just tickets.",
         "Monthly capacity forecast using trend data.",
-        "Borrow SRE practice: agree a target for successful restores and review misses."
+        "Borrow [SRE practice](/ways-of-working/sre-practices): agree a target for successful restores and review misses."
       ],
       "suggestedFirstSteps": [
         "Count how many backup failures last month were repeats of the same job.",
@@ -298,7 +298,7 @@
         "Packaging work waits on approvals from many application owners."
       ],
       "recommendedWaysOfWorking": [
-        "Scrumban: a request and incident lane alongside a planned rollout lane.",
+        "[Scrumban](/ways-of-working/scrumban): a request and incident lane alongside a planned rollout lane.",
         "Roll out in rings (pilot group, early adopters, everyone) and review feedback between rings.",
         "Treat the employee device experience as a product with an owner and user feedback loop.",
         "Rotate an 'interrupt shield' so most of the team can focus on improvement work."
@@ -366,7 +366,7 @@
       ],
       "recommendedWaysOfWorking": [
         "Kanban for the team's own improvement work, with problems as first-class work items.",
-        "Move towards risk-based change enablement: pre-approved standard changes, peer review for low risk, the board for high risk.",
+        "Move towards [risk-based change enablement](/ways-of-working/change-enablement): pre-approved standard changes, peer review for low risk, the board for high risk.",
         "Treat the change and request processes as products whose users are the other streams.",
         "Run blameless post-incident reviews and track actions to completion."
       ],
@@ -433,7 +433,7 @@
       ],
       "recommendedWaysOfWorking": [
         "Scrumban for the team's own work, with incident response as an expedite lane.",
-        "Shift security left: security champions in each stream and reviewers in refinement.",
+        "Shift security left, building checks into the [Definition of Done](/ways-of-working/definition-of-done-infra): security champions in each stream and reviewers in refinement.",
         "Publish the review queue and expected waiting time so other streams can plan.",
         "Turn common review findings into reusable patterns and automated checks."
       ],
@@ -499,8 +499,8 @@
         "Each stream asks for its own custom automation, so the platform fragments."
       ],
       "recommendedWaysOfWorking": [
-        "Scrum or Scrumban with a product owner and a published platform roadmap.",
-        "Platform-as-a-product: user research with internal teams, adoption metrics, documentation as a feature.",
+        "[Scrum](/ways-of-working/scrum) or [Scrumban](/ways-of-working/scrumban) with a product owner and a published platform roadmap.",
+        "[Platform-as-a-product](/ways-of-working/platform-as-a-product): user research with internal teams, adoption metrics, documentation as a feature.",
         "Sprint reviews with real platform users, not only the team.",
         "A support rota and a clear 'paved road' of supported patterns."
       ],
@@ -567,7 +567,7 @@
       ],
       "recommendedWaysOfWorking": [
         "Scrumban: planned reliability work plus an expedite lane for incident support.",
-        "Error budgets agreed with service owners and an error-budget policy that says what happens when one runs out.",
+        "[Error budgets](/ways-of-working/sre-practices) agreed with service owners and an error-budget policy that says what happens when one runs out.",
         "Toil cap: if a team spends more than an agreed share of time on toil, improvement work takes priority.",
         "Blameless post-incident reviews with actions tracked on the board."
       ],
@@ -633,7 +633,7 @@
         "The team builds clever tools that operations teams do not trust or use."
       ],
       "recommendedWaysOfWorking": [
-        "Scrum with short sprints and an explicit discovery track alongside delivery.",
+        "[Scrum](/ways-of-working/scrum) with short sprints and an explicit discovery track alongside delivery.",
         "Every experiment starts with a hypothesis, a success measure and a stop date.",
         "Responsible-AI and risk checkpoints built into the Definition of Done.",
         "Pair with an operations team from day one so the tool is built with its users."
@@ -701,7 +701,7 @@
       ],
       "recommendedWaysOfWorking": [
         "Kanban for purchase and renewal work, with a renewal calendar on the board.",
-        "Rolling quarterly forecasts linked to quarterly planning.",
+        "Rolling quarterly forecasts linked to [quarterly planning](/ways-of-working/quarterly-planning).",
         "Work with suppliers on outcome-based or capacity-based contracts where possible.",
         "Publish purchase lead times so other streams can plan."
       ],

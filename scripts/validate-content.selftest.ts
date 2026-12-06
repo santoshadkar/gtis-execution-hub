@@ -42,6 +42,39 @@ function baseline(): Record<string, unknown> {
       models: ['run', 'change', 'mixed'].map((id) => ({ id, label: id, summary: 's', howAgileFits: 'h', cadences: ['c'], watchOutFor: ['w'] })),
     },
     'snippets/streams-intro.md': '---\ntitle: Intro\n---\nSee the [map](/streams/map) and [metrics tab](/streams/network?tab=metrics).',
+    'ways-of-working/kanban.md': '---\ntitle: Kanban\nsummary: s\norder: 1\n---\n## Start\nBody',
+    'ways-of-working/scrum.md': '---\ntitle: Scrum\nsummary: s\norder: 2\n---\nBody',
+    'ways-of-working/sre-practices.md': '---\ntitle: SRE\nsummary: s\norder: 3\n---\nBody',
+    'wow-helper.json': {
+      approaches: [
+        { id: 'kanban', label: 'Kanban', summary: 's' },
+        { id: 'scrum', label: 'Scrum', summary: 's' },
+      ],
+      addOns: [{ id: 'sre-practices', label: 'SRE', why: 'w' }],
+      questions: [
+        {
+          id: 'mix',
+          question: 'q',
+          options: [
+            { id: 'run', label: 'Run', scores: { kanban: 3 }, addOns: ['sre-practices'] },
+            { id: 'change', label: 'Change', scores: { scrum: 3 } },
+          ],
+        },
+      ],
+    },
+    'cadences.json': {
+      views: [
+        {
+          id: 'weekly',
+          label: 'Weekly',
+          description: 'd',
+          columns: ['Mon', 'Tue', 'Wed'],
+          events: [
+            { id: 'replenish', name: 'Replenishment', slot: 'Mon', duration: '30 min', attendees: ['Team'], why: 'w', models: ['run'], link: '/ways-of-working/kanban#start' },
+          ],
+        },
+      ],
+    },
     'coach-plan.json': {
       baseline: { weeks1to2: ['observe'] },
       diagnostics: [
@@ -168,6 +201,12 @@ const cases: Case[] = [
   ['doc slug clashes with tool route', (c) => (c['transformation/pilot-scoring.md'] = '---\ntitle: x\nsummary: s\norder: 1\n---\nBody'), /already used by a built-in page/],
   ['plan effect for unknown option', (c) => (c['coach-plan.json'].diagnostics[0].effects = { medium: {} }), /effect "medium" does not match/],
   ['plan additions typo', (c) => (c['coach-plan.json'].baseline = { week1to2: ['x'] }), /unknown field\(s\) "week1to2"/],
+  ['helper approach without a page', (c) => c['wow-helper.json'].approaches.push({ id: 'safe', label: 'S', summary: 's' }), /"safe" has no page/],
+  ['helper scores unknown approach', (c) => (c['wow-helper.json'].questions[0].options[0].scores = { kanbn: 2 }), /scores "kanbn"/],
+  ['helper unknown add-on', (c) => (c['wow-helper.json'].questions[0].options[0].addOns = ['devops']), /add-on "devops"/],
+  ['cadence slot not a column', (c) => (c['cadences.json'].views[0].events[0].slot = 'Fri'), /slot "Fri" is not one of the columns/],
+  ['cadence span too long', (c) => Object.assign(c['cadences.json'].views[0].events[0], { slot: 'Tue', span: 3 }), /span runs past/],
+  ['cadence broken link', (c) => (c['cadences.json'].views[0].events[0].link = '/ways-of-working/xp'), /does not exist/],
   ['bad template category', (c) => (c['templates/stream-charter.md'] = (c['templates/stream-charter.md'] as string).replace('stream-setup', 'misc')), /category/],
 ]
 

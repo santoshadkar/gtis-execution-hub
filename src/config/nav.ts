@@ -38,6 +38,11 @@ const CHILDREN: Partial<Record<PageKey, NavChild[]>> = {
   streams: [{ to: '/streams/map', label: PAGES.streamMap.title }, ...STREAMS.map((st) => ({ to: streamPath(st.id), label: st.name }))],
   transformation: [...docChildren('transformation'), { to: '/transformation/pilot-scoring', label: PAGES.pilotScoring.title }],
   coach: [...docChildren('coach'), { to: '/coach/plan-builder', label: PAGES.planBuilder.title }],
+  waysOfWorking: [
+    { to: '/ways-of-working/which-approach', label: PAGES.wowHelper.title },
+    { to: '/ways-of-working/cadences', label: PAGES.cadences.title },
+    ...docChildren('waysOfWorking'),
+  ],
 }
 
 export const NAV: NavItem[] = STATIC_PAGES.map((p) => ({

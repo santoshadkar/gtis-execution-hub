@@ -18,7 +18,7 @@ Three questions help in almost every case:
 
 | What you hear | What it often means | A useful response |
 | --- | --- | --- |
-| "We're an ops team. Agile is for developers." | "Don't make us do sprints that break every Tuesday." | Agree that sprints often do not fit run work. Show Kanban and flow, which were designed for exactly this kind of work. |
+| "We're an ops team. Agile is for developers." | "Don't make us do sprints that break every Tuesday." | Agree that sprints often do not fit run work. Show [Kanban](/ways-of-working/kanban) and flow, which were designed for exactly this kind of work. |
 | "We tried agile before and it didn't work." | "We got ceremonies and more meetings, and nothing improved." | Ask what they tried and what went wrong. Start with one problem they care about, not a framework. |
 | "We don't have time for this." | "We are already overloaded and you are adding more." | Start by making the overload visible. Limiting work in progress is the first thing that gives time back. |
 | "The change board will never allow it." | "Controls are real and we will be blamed if we skip them." | Keep the controls. Measure how long work waits for them, and use that data with the change board. |

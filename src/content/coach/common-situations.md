@@ -32,7 +32,7 @@ Each pattern has four parts: what is usually behind the statement, what to say f
 
 1. Add a "waiting for approval" column to the board and record time in it.
 2. After a month, group changes by risk and by wait time.
-3. With service management, propose standard pre-approved changes for the low-risk, repeatable ones, with evidence.
+3. With service management, propose [standard pre-approved changes](/ways-of-working/change-enablement) for the low-risk, repeatable ones, with evidence.
 4. Invite a change manager to a review to see the team's controls (testing, peer review, rollback plans).
 
 **Avoid:** Encouraging the team to route around the change process. Treating change managers as the enemy; they want fewer failed changes too.
