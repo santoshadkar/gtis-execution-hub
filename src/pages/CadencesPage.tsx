@@ -17,7 +17,7 @@ function applies(e: CadenceEvent, model: ServiceModel | 'all') {
 function Grid({ view, model }: { view: View; model: ServiceModel | 'all' }) {
   const n = view.columns.length
   return (
-    <div className="overflow-x-auto rounded-lg border border-line bg-surface" aria-hidden="true">
+    <div className="relative overflow-x-auto rounded-lg border border-line bg-surface" aria-hidden="true">
       <div
         className="grid gap-1.5 p-2"
         style={{ gridTemplateColumns: `repeat(${n}, minmax(${n > 7 ? 84 : 120}px, 1fr))`, gridAutoFlow: 'row dense', minWidth: n * (n > 7 ? 88 : 124) }}

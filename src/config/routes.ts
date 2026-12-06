@@ -19,7 +19,7 @@ export const STATIC_PAGES = [
 ] as const
 
 /** Page keys in pages.json that are not top-level nav entries. */
-export const EXTRA_PAGE_KEYS = ['notFound', 'streamMap', 'pilotScoring', 'planBuilder', 'wowHelper', 'cadences'] as const
+export const EXTRA_PAGE_KEYS = ['notFound', 'streamMap', 'pilotScoring', 'planBuilder', 'wowHelper', 'cadences', 'scorecard'] as const
 
 /**
  * Folders of Markdown pages under src/content/. Every `<dir>/<slug>.md` is served at `<base>/<slug>`.
@@ -41,6 +41,9 @@ export const TEMPLATES_BASE = '/templates'
 /** Streams: each entry in streams.json is served at `/streams/<id>`. */
 export const STREAMS_BASE = '/streams'
 
+/** Metrics: each entry in metrics.json is served at `/metrics/<id>`. */
+export const METRICS_BASE = '/metrics'
+
 /**
  * Fixed sub-routes: tools and sub-pages that are not Markdown docs, as full paths
  * (e.g. "/transformation/pilot-scoring"). A doc, template or stream may not take one of these URLs.
@@ -52,10 +55,12 @@ export const FIXED_SUBROUTES: string[] = [
   '/coach/plan-builder',
   '/ways-of-working/which-approach',
   '/ways-of-working/cadences',
+  '/metrics/scorecard',
 ]
 
 export const streamPath = (id: string) => `${STREAMS_BASE}/${id}`
 export const templatePath = (id: string) => `${TEMPLATES_BASE}/${id}`
+export const metricPath = (id: string) => `${METRICS_BASE}/${id}`
 export const docPath = (collection: DocCollectionKey, slug: string) => `${DOC_COLLECTIONS[collection].base}/${slug}`
 
 /** Snippets (content/snippets/<id>.md) that pages embed. The validator fails if one is missing. */
@@ -70,6 +75,9 @@ export const REQUIRED_SNIPPETS = [
   'wow-helper-help',
   'cadences-help',
   'templates-intro',
+  'metrics-intro',
+  'scorecard-help',
+  'ai-intro',
 ] as const
 export const SNIPPETS_DIR = 'snippets'
 

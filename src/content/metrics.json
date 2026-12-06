@@ -1,0 +1,263 @@
+{
+  "_readme": "Metric definitions. Ids are used by streams.json (metrics lists) and the scorecard builder. Do not add benchmark or target numbers here: baselines and targets must come from GTIS's own data. direction drives how the scorecard labels a trend: higher-better, lower-better or context (no automatic judgement).",
+  "categories": [
+    { "id": "flow", "label": "Flow", "description": "How work moves from request to done, and where it waits." },
+    { "id": "delivery", "label": "Delivery", "description": "How often and how safely changes reach production, and how well plans hold." },
+    { "id": "reliability", "label": "Reliability", "description": "How stable services are and how quickly they recover." },
+    { "id": "people", "label": "People", "description": "How the team and its customers experience the work." }
+  ],
+  "metrics": [
+    {
+      "id": "lead-time",
+      "name": "Lead time",
+      "category": "flow",
+      "unit": "days",
+      "direction": "lower-better",
+      "definition": "Time from when a request is made to when it is done and delivered to the person who asked. Includes all waiting before the team starts.",
+      "whyItMatters": "This is what requesters experience. A firewall rule that takes two hours of work but nine days to arrive feels like nine days to the application team waiting for it.",
+      "howToCollect": "Use the created and resolved timestamps from the ticketing tool, or the date a card enters the board and the date it reaches Done. Report the median and the 85th percentile per work type, not the average, which a few very old items distort.",
+      "howToRead": "Look at the trend per work type over several weeks. A falling median means faster service. A widening gap between the median and the 85th percentile means a growing tail of items that get stuck. Compare with cycle time: if lead time is much longer than cycle time, most of the delay is before the team starts.",
+      "howToMisuse": [
+        "Setting a lead-time target per person, which encourages closing tickets early or splitting them artificially.",
+        "Mixing very different work types (a password reset and a data centre move) into one number.",
+        "Comparing teams with different kinds of work."
+      ],
+      "suits": ["run", "change", "mixed"],
+      "related": ["cycle-time", "flow-efficiency", "backlog-age"]
+    },
+    {
+      "id": "cycle-time",
+      "name": "Cycle time",
+      "category": "flow",
+      "unit": "days",
+      "direction": "lower-better",
+      "definition": "Time from when the team actually starts work on an item to when it is done.",
+      "whyItMatters": "It shows how quickly the team finishes what it starts. Long cycle times usually mean too much work in progress, waiting inside the process (approvals, change windows) or work that is too big.",
+      "howToCollect": "Record the date an item moves into the first 'in progress' column and the date it reaches Done. Many tools do this automatically; on a physical board, write the start date on the card.",
+      "howToRead": "Watch the spread as well as the median. Items far above the usual range are worth discussing at the flow review: what happened to them? If cycle time rises as WIP rises, the WIP limit is too high.",
+      "howToMisuse": [
+        "Pushing people to move cards to Done before the work is really done.",
+        "Ignoring the waiting states inside the process and blaming individuals for slow items.",
+        "Using it to compare individual engineers."
+      ],
+      "suits": ["run", "change", "mixed"],
+      "related": ["lead-time", "wip", "throughput"]
+    },
+    {
+      "id": "throughput",
+      "name": "Throughput",
+      "category": "flow",
+      "unit": "items per week",
+      "direction": "context",
+      "definition": "Number of work items finished in a period, usually per week or per two weeks.",
+      "whyItMatters": "It is the basis for forecasting. If a team finishes between 12 and 18 standard requests a week, it can tell stakeholders roughly how long a queue of 50 will take, without estimating each one.",
+      "howToCollect": "Count items reaching Done per week, by work type. Keep at least eight to twelve weeks of history for forecasting.",
+      "howToRead": "Look for stability rather than growth. A stable range makes forecasting reliable. A sudden drop usually has a cause worth finding: an incident-heavy week, people away, or a large item blocking others. More is not automatically better if items are being split to raise the count.",
+      "howToMisuse": [
+        "Treating it as a productivity target, which leads to splitting work into tiny items.",
+        "Comparing throughput between teams whose items are different sizes.",
+        "Counting started items instead of finished ones."
+      ],
+      "suits": ["run", "change", "mixed"],
+      "related": ["cycle-time", "predictability", "wip"]
+    },
+    {
+      "id": "wip",
+      "name": "Work in progress (WIP)",
+      "category": "flow",
+      "unit": "items",
+      "direction": "lower-better",
+      "definition": "Number of items started but not finished at a point in time.",
+      "whyItMatters": "The more a team has in progress, the longer each item takes and the more switching people do. It is the lever a team controls most directly.",
+      "howToCollect": "Count items in the in-progress columns of the board at the same time each day or week, including blocked items.",
+      "howToRead": "Compare WIP with the team's WIP limits and with cycle time. Rising WIP with flat throughput means work is piling up. A lot of blocked WIP points to dependencies or approvals outside the team.",
+      "howToMisuse": [
+        "Hiding work off the board to stay under the limit.",
+        "Setting WIP limits and never talking about them when they are hit.",
+        "Reading low WIP as 'the team is not busy'."
+      ],
+      "suits": ["run", "change", "mixed"],
+      "related": ["cycle-time", "throughput"]
+    },
+    {
+      "id": "flow-efficiency",
+      "name": "Flow efficiency",
+      "category": "flow",
+      "unit": "%",
+      "direction": "higher-better",
+      "definition": "Share of an item's elapsed time that is spent actively working on it, rather than waiting. Working time divided by total elapsed time.",
+      "whyItMatters": "In infrastructure most delay is waiting: for approvals, change windows, vendors or clarification. Flow efficiency makes that visible and shifts the conversation from 'work harder' to 'wait less'.",
+      "howToCollect": "Easiest through a value-stream mapping session on a sample of real items. For ongoing tracking, mark waiting columns on the board and let the tool record time spent in each.",
+      "howToRead": "Expect low numbers at first; that is normal for request work and is the point of measuring. Look at which waiting step contributes most, and track whether improvements to that step raise the figure.",
+      "howToMisuse": [
+        "Treating a low figure as a sign that the team is lazy, when the waiting is usually outside its control.",
+        "Comparing against figures from other organisations instead of the team's own baseline.",
+        "Measuring it once and never again."
+      ],
+      "suits": ["run", "mixed", "change"],
+      "related": ["lead-time", "cycle-time"]
+    },
+    {
+      "id": "deployment-frequency",
+      "name": "Deployment frequency",
+      "category": "delivery",
+      "unit": "changes per week",
+      "direction": "higher-better",
+      "definition": "How often the team successfully puts changes into production, for example infrastructure-as-code changes, platform releases or configuration updates.",
+      "whyItMatters": "Frequent, small changes are easier to test, review and roll back than large, infrequent ones. Rising frequency with a stable failure rate is a sign of healthy delivery.",
+      "howToCollect": "Count successful production deployments from the pipeline or change records per week. Count each change once, even if it touches several components.",
+      "howToRead": "Always read it together with change failure rate. Frequency going up while failures stay level or fall is good. Frequency going up with rising failures means changes are being rushed.",
+      "howToMisuse": [
+        "Raising the count by splitting one change into several meaningless deployments.",
+        "Pushing for frequency on platforms that cannot yet roll back safely.",
+        "Applying it to teams whose work is mostly manual operations, where it says little."
+      ],
+      "suits": ["change", "mixed"],
+      "related": ["change-failure-rate", "lead-time"]
+    },
+    {
+      "id": "change-failure-rate",
+      "name": "Change failure rate",
+      "category": "delivery",
+      "unit": "%",
+      "direction": "lower-better",
+      "definition": "Share of production changes that lead to an incident, rollback, fix-forward or degraded service.",
+      "whyItMatters": "It shows whether changes are safe. It is also the evidence change managers need before agreeing to lighter approval routes for a type of change.",
+      "howToCollect": "Link incidents and rollbacks to the change that caused them in the change records. Divide failed changes by total changes over the same period, per change type where possible.",
+      "howToRead": "Look at the rate per change type over a few months. A low, stable rate for a change type supports making it a standard change. A sudden rise after a process change is a signal to look at what changed.",
+      "howToMisuse": [
+        "Punishing teams for failures, which leads to failures not being recorded.",
+        "Reducing failures by making fewer, larger changes, which increases risk overall.",
+        "Ignoring 'quiet' failures that were fixed without an incident record."
+      ],
+      "suits": ["run", "change", "mixed"],
+      "related": ["deployment-frequency", "time-to-restore"]
+    },
+    {
+      "id": "time-to-restore",
+      "name": "Time to restore service",
+      "category": "reliability",
+      "unit": "hours",
+      "direction": "lower-better",
+      "definition": "Time from when a service is disrupted (or first detected as disrupted) to when it is working again for users.",
+      "whyItMatters": "Failures will happen. How quickly users get service back often matters more to them than how often failures occur.",
+      "howToCollect": "From incident records: start of impact (or detection) to service restored. Report the median per priority level, and look separately at the longest incidents.",
+      "howToRead": "Split the time into detect, diagnose and fix where you can. If detection is slow, look at monitoring. If diagnosis is slow, look at runbooks and knowledge spread. Trends matter more than one bad month.",
+      "howToMisuse": [
+        "Closing incidents before the user confirms service is back.",
+        "Recording the start of impact later than it really began.",
+        "Comparing across services with very different architectures."
+      ],
+      "suits": ["run", "mixed"],
+      "related": ["incident-volume-trend", "change-failure-rate", "error-budget-burn"]
+    },
+    {
+      "id": "incident-volume-trend",
+      "name": "Incident volume trend",
+      "category": "reliability",
+      "unit": "incidents per month",
+      "direction": "lower-better",
+      "definition": "Number of incidents per period for a stream's services, split by priority and, where possible, by repeat versus new causes.",
+      "whyItMatters": "A falling trend, especially in repeat incidents, shows that root causes are being fixed and that improvement work is paying off.",
+      "howToCollect": "From the ITSM tool, count incidents per month by priority. Tag repeats (same cause as a previous incident) using problem records.",
+      "howToRead": "Look at repeats separately: they are the most fixable. A rise right after better monitoring is often good news, because you are now seeing problems that were hidden. Read the trend over quarters rather than months.",
+      "howToMisuse": [
+        "Discouraging people from logging incidents to keep the number down.",
+        "Re-classifying incidents as requests to improve the figure.",
+        "Treating a rise caused by better detection as a failure."
+      ],
+      "suits": ["run", "mixed"],
+      "related": ["time-to-restore", "error-budget-burn"]
+    },
+    {
+      "id": "error-budget-burn",
+      "name": "Error-budget burn",
+      "category": "reliability",
+      "unit": "% of budget used",
+      "direction": "context",
+      "definition": "How much of a service's error budget (the allowed unreliability under its service level objective) has been used in the current period.",
+      "whyItMatters": "It turns 'should we focus on reliability or new change?' into a decision agreed in advance with the service owner, based on data rather than opinion.",
+      "howToCollect": "Measure the service level indicator (for example share of successful backup jobs) against the objective over a rolling window, and calculate the share of the allowed failures already used.",
+      "howToRead": "Fast burn early in the period is a warning to slow risky changes. Consistently using almost none of the budget can mean the objective is stricter than users need, or that the team is too cautious with change. Act according to the agreed error-budget policy.",
+      "howToMisuse": [
+        "Setting objectives without the service owner, so nobody acts on the burn.",
+        "Treating a 100% objective as the goal, which leaves no room for any change.",
+        "Ignoring the policy when the budget runs out because a deadline is close."
+      ],
+      "suits": ["run", "mixed"],
+      "related": ["time-to-restore", "incident-volume-trend", "change-failure-rate"]
+    },
+    {
+      "id": "backlog-age",
+      "name": "Backlog and work-item age",
+      "category": "flow",
+      "unit": "days",
+      "direction": "lower-better",
+      "definition": "How long items have been waiting, either on the backlog (not started) or in progress (started but not finished). Usually reported as the age of the oldest items and the number above a threshold.",
+      "whyItMatters": "Old items are often forgotten promises. Ageing in-progress items are the earliest sign that something is stuck, before it shows up in lead time.",
+      "howToCollect": "From the board or ticketing tool, list open items with their created date (backlog) or start date (in progress). Count those older than an agreed threshold.",
+      "howToRead": "Review the oldest in-progress items at every flow review. For the backlog, a growing number of very old items means the team accepts more than it can do: decide what to drop and tell requesters.",
+      "howToMisuse": [
+        "Closing old items without telling requesters, just to shrink the count.",
+        "Re-creating old items to reset their age.",
+        "Using one threshold for all work types."
+      ],
+      "suits": ["run", "change", "mixed"],
+      "related": ["lead-time", "wip"]
+    },
+    {
+      "id": "predictability",
+      "name": "Predictability",
+      "category": "delivery",
+      "unit": "% of plan delivered",
+      "direction": "context",
+      "definition": "How closely what a team delivers matches what it planned for a sprint, cycle or quarter. Often shown as the share of planned objectives or items completed.",
+      "whyItMatters": "Stakeholders plan around a team's commitments. A team that reliably delivers most of what it plans is easier to depend on than one that sometimes delivers everything and sometimes very little.",
+      "howToCollect": "At the end of each cycle or quarter, record planned objectives or items and how many were completed. Note why the rest were not, especially unplanned run load.",
+      "howToRead": "Aim for a stable figure rather than 100%. Consistently delivering everything can mean the team plans too cautiously. Large swings usually point to unplanned work not being accounted for in planning.",
+      "howToMisuse": [
+        "Demanding 100%, which leads to padded plans and hidden work.",
+        "Ignoring the reasons for misses, such as a major incident.",
+        "Comparing teams with different run loads."
+      ],
+      "suits": ["change", "mixed"],
+      "related": ["throughput", "lead-time"]
+    },
+    {
+      "id": "team-health",
+      "name": "Team health",
+      "category": "people",
+      "unit": "score 1 to 5",
+      "direction": "higher-better",
+      "definition": "The team's own view of how well it is working, from a short regular check covering areas such as workload, clarity of goals, ability to improve, support and psychological safety.",
+      "whyItMatters": "Burned-out or confused teams cannot sustain improvement. Infrastructure teams with heavy on-call and interruptions are especially at risk, and the numbers on the board will not show it until too late.",
+      "howToCollect": "Run a short health check (a few questions scored 1 to 5, plus space for comments) every month or quarter, anonymously, and discuss the results with the team.",
+      "howToRead": "The conversation matters more than the score. Look at the lowest-scoring area and its trend. A sudden drop after a reorganisation or a bad incident period is a prompt to act, not a judgement on the team.",
+      "howToMisuse": [
+        "Sharing scores upwards in a way that identifies individuals or ranks teams.",
+        "Running the check and never acting on it.",
+        "Tying it to anyone's performance rating."
+      ],
+      "suits": ["run", "change", "mixed"],
+      "related": ["engagement"]
+    },
+    {
+      "id": "engagement",
+      "name": "Engagement and stakeholder satisfaction",
+      "category": "people",
+      "unit": "score",
+      "direction": "higher-better",
+      "definition": "How engaged people are with the new ways of working, and how satisfied internal customers are with the stream's service. Measured through short pulse surveys and attendance at key events such as reviews.",
+      "whyItMatters": "Practices only stick if people find them useful. Customer satisfaction shows whether the changes make a difference outside the team.",
+      "howToCollect": "A two- or three-question pulse survey for team members each quarter, and a short survey for internal customers after reviews or major deliveries. Track attendance of users at reviews.",
+      "howToRead": "Read the comments as well as the scores. Falling engagement often shows up before practices quietly stop. Low customer satisfaction with good flow numbers means the team may be delivering the wrong things quickly.",
+      "howToMisuse": [
+        "Surveying so often that people stop answering.",
+        "Asking leading questions to get good numbers.",
+        "Treating it as a popularity contest between teams."
+      ],
+      "suits": ["run", "change", "mixed"],
+      "related": ["team-health"]
+    }
+  ]
+}

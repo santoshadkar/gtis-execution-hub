@@ -20,6 +20,7 @@ import type {
   FaqItem,
   GlossaryTerm,
   Metric,
+  MetricCategoryInfo,
   Phase,
   PilotCriterion,
   ReadingItem,
@@ -96,8 +97,12 @@ export const CADENCES: CadencesContent | undefined = json<CadencesContent>('cade
 
 // ---------- metrics ----------
 
-export const METRICS: Metric[] = json<{ metrics: Metric[] }>('metrics.json')?.metrics ?? []
+const metricsFile = json<{ categories: MetricCategoryInfo[]; metrics: Metric[] }>('metrics.json')
+export const METRICS: Metric[] = metricsFile?.metrics ?? []
+export const METRIC_CATEGORIES: MetricCategoryInfo[] = metricsFile?.categories ?? []
 export const getMetric = (id: string) => METRICS.find((m) => m.id === id)
+/** Streams whose `metrics` list includes this metric. */
+export const getStreamsUsingMetric = (id: string) => STREAMS.filter((s) => s.metrics.includes(id))
 
 // ---------- resources ----------
 

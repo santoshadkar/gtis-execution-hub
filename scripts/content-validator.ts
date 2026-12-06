@@ -19,6 +19,7 @@ import {
   SNIPPETS_DIR,
   STATIC_PAGES,
   STREAM_TABS,
+  METRICS_BASE,
   STREAMS_BASE,
   TEMPLATES_BASE,
   TEMPLATES_DIR,
@@ -33,6 +34,7 @@ import {
   docFrontMatterSchema,
   faqFileSchema,
   glossaryFileSchema,
+  metricCategory,
   metricsFileSchema,
   pagesSchema,
   readingListFileSchema,
@@ -80,7 +82,7 @@ const JSON_SPECS: Record<string, JsonSpec> = {
   'wow-helper.json': { schema: wowHelperFileSchema, required: true },
   'cadences.json': { schema: cadencesFileSchema, required: true },
   'template-categories.json': { schema: templateCategoriesFileSchema, required: true },
-  'metrics.json': { schema: metricsFileSchema, required: false, phase: 8 },
+  'metrics.json': { schema: metricsFileSchema, required: true },
   'resources/glossary.json': { schema: glossaryFileSchema, required: false, phase: 9 },
   'resources/faq.json': { schema: faqFileSchema, required: false, phase: 9 },
   'resources/reading-list.json': { schema: readingListFileSchema, required: false, phase: 9 },
@@ -247,6 +249,15 @@ export function validateContent(files: Files, today = new Date()): Report {
   const metricIds = valid['metrics.json'] ? new Set(((data['metrics.json'] as Rec).metrics as Rec[]).map((m) => m.id as string)) : null
   if (metricIds) {
     for (const d of duplicates(((data['metrics.json'] as Rec).metrics as Rec[]).map((m) => m.id as string))) err('metrics.json', `metric id "${d}" is used more than once`)
+    const catIds = ((data['metrics.json'] as Rec).categories as Rec[]).map((c) => c.id as string)
+    for (const id of metricCategory.options) if (!catIds.includes(id)) err('metrics.json', `no entry in categories for "${id}"`)
+    for (const m of (data['metrics.json'] as Rec).metrics as Rec[]) {
+      if (FIXED_SUBROUTES.includes(`${METRICS_BASE}/${m.id}`)) err('metrics.json', `id "${m.id}" clashes with a built-in page`, `metrics "${m.id}"`)
+      for (const r of (m.related as string[] | undefined) ?? []) {
+        if (r === m.id) err('metrics.json', 'a metric cannot be related to itself', `metrics "${m.id}".related`)
+        else if (!metricIds.has(r)) err('metrics.json', `related metric "${r}" does not exist`, `metrics "${m.id}".related`)
+      }
+    }
   }
   const templateIds = mdDocs.some((d) => d.kind === 'template')
     ? new Set(mdDocs.filter((d) => d.kind === 'template').map((d) => d.route.slice(TEMPLATES_BASE.length + 1)))
@@ -377,7 +388,13 @@ export function validateContent(files: Files, today = new Date()): Report {
   for (const d of mdDocs) checkDate(d.file, 'front matter', d.data.lastReviewed)
 
   // ---------- 5. Links ----------
-  const routes = new Set<string>([...STATIC_PAGES.map((p) => p.path), ...FIXED_SUBROUTES, ...[...streamIds].map((id) => `${STREAMS_BASE}/${id}`), ...mdDocs.filter((d) => d.kind !== 'snippet').map((d) => d.route)])
+  const routes = new Set<string>([
+    ...STATIC_PAGES.map((p) => p.path),
+    ...FIXED_SUBROUTES,
+    ...[...streamIds].map((id) => `${STREAMS_BASE}/${id}`),
+    ...[...(metricIds ?? [])].map((id) => `${METRICS_BASE}/${id}`),
+    ...mdDocs.filter((d) => d.kind !== 'snippet').map((d) => d.route),
+  ])
   const anchorsByRoute = new Map(mdDocs.map((d) => [d.route, headingIds(d.body)]))
   let linkCount = 0
 

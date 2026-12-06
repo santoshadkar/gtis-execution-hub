@@ -1,3 +1,4 @@
+import { lazy, Suspense } from 'react'
 import { HashRouter, Route, Routes } from 'react-router-dom'
 import { AppShell } from './components/layout/AppShell'
 import { RoleProvider } from './lib/role'
@@ -7,6 +8,7 @@ import { CadencesPage } from './pages/CadencesPage'
 import { CoachPage } from './pages/CoachPage'
 import { DocPage } from './pages/DocPage'
 import { HomePage } from './pages/HomePage'
+import { MetricDetailPage } from './pages/MetricDetailPage'
 import { MetricsPage } from './pages/MetricsPage'
 import { NotFoundPage } from './pages/NotFoundPage'
 import { PilotScoringPage } from './pages/PilotScoringPage'
@@ -20,6 +22,9 @@ import { TemplatesPage } from './pages/TemplatesPage'
 import { TransformationPage } from './pages/TransformationPage'
 import { WaysOfWorkingPage } from './pages/WaysOfWorkingPage'
 import { WowHelperPage } from './pages/WowHelperPage'
+
+// The scorecard is the only page using the charting library; load it on demand so other pages stay light.
+const ScorecardPage = lazy(() => import('./pages/ScorecardPage').then((m) => ({ default: m.ScorecardPage })))
 
 export default function App() {
   return (
@@ -45,7 +50,17 @@ export default function App() {
               <Route path="templates" element={<TemplatesPage />} />
               <Route path="templates/:id" element={<TemplateDetailPage />} />
               <Route path="metrics" element={<MetricsPage />} />
+              <Route
+                path="metrics/scorecard"
+                element={
+                  <Suspense fallback={<p className="text-muted">Loading the scorecard…</p>}>
+                    <ScorecardPage />
+                  </Suspense>
+                }
+              />
+              <Route path="metrics/:id" element={<MetricDetailPage />} />
               <Route path="ai" element={<AiPage />} />
+              <Route path="ai/:slug" element={<DocPage collection="ai" />} />
               <Route path="resources" element={<ResourcesPage />} />
               <Route path="*" element={<NotFoundPage />} />
             </Route>

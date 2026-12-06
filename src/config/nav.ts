@@ -1,7 +1,7 @@
 import type { LucideIcon } from 'lucide-react'
 import { Bot, ChartBar, Compass, FileText, House, Layers, Library, Route, Workflow } from 'lucide-react'
-import { getDocs, getTemplate, PAGES, STREAMS } from '../lib/content/load'
-import { docPath, EXTRA_PAGE_KEYS, STATIC_PAGES, streamPath, TEMPLATES_BASE, type DocCollectionKey } from './routes'
+import { getDocs, getTemplate, METRICS, PAGES, STREAMS } from '../lib/content/load'
+import { docPath, EXTRA_PAGE_KEYS, metricPath, STATIC_PAGES, streamPath, TEMPLATES_BASE, type DocCollectionKey } from './routes'
 
 export type PageKey = (typeof STATIC_PAGES)[number]['pageKey'] | (typeof EXTRA_PAGE_KEYS)[number]
 
@@ -38,6 +38,8 @@ const CHILDREN: Partial<Record<PageKey, NavChild[]>> = {
   streams: [{ to: '/streams/map', label: PAGES.streamMap.title }, ...STREAMS.map((st) => ({ to: streamPath(st.id), label: st.name }))],
   transformation: [...docChildren('transformation'), { to: '/transformation/pilot-scoring', label: PAGES.pilotScoring.title }],
   coach: [...docChildren('coach'), { to: '/coach/plan-builder', label: PAGES.planBuilder.title }],
+  metrics: [{ to: '/metrics/scorecard', label: PAGES.scorecard.title }, ...METRICS.map((m) => ({ to: metricPath(m.id), label: m.name }))],
+  ai: docChildren('ai'),
   waysOfWorking: [
     { to: '/ways-of-working/which-approach', label: PAGES.wowHelper.title },
     { to: '/ways-of-working/cadences', label: PAGES.cadences.title },

@@ -8,8 +8,8 @@ import { Markdown } from '../components/ui/Markdown'
 import { PageHeader } from '../components/ui/PageHeader'
 import { Tabs, type TabDef } from '../components/ui/Tabs'
 import { UnverifiedBadge } from '../components/ui/UnverifiedBadge'
-import { STREAM_TABS, streamPath } from '../config/routes'
-import { getDependents, getMetric, getServiceModel, getStream, getTemplate, METRICS, TEMPLATES, type StreamWithMeta } from '../lib/content/load'
+import { metricPath, STREAM_TABS, streamPath } from '../config/routes'
+import { getDependents, getMetric, getServiceModel, getStream, getTemplate, TEMPLATES, type StreamWithMeta } from '../lib/content/load'
 import { humanizeId } from '../lib/labels'
 import { NotFoundPage } from './NotFoundPage'
 
@@ -153,17 +153,23 @@ function Metrics({ s }: { s: StreamWithMeta }) {
           const m = getMetric(id)
           return (
             <li key={id} className="rounded-lg border border-line bg-surface p-4">
-              <p className="font-medium">{m?.name ?? humanizeId(id)}</p>
+              {m ? (
+                <Link to={metricPath(m.id)} className="font-medium text-accent hover:underline">
+                  {m.name}
+                </Link>
+              ) : (
+                <p className="font-medium">{humanizeId(id)}</p>
+              )}
               {m && <p className="mt-1 text-sm text-muted">{m.definition}</p>}
             </li>
           )
         })}
       </ul>
-      {!METRICS.length && (
-        <div className="mt-6">
-          <BuildNote phase={8}>Definitions, how to collect each metric and how it gets misused will appear here.</BuildNote>
-        </div>
-      )}
+      <p className="no-print mt-4 text-sm">
+        <Link to={`/metrics/scorecard?stream=${s.id}`} className="font-medium text-accent hover:underline">
+          Chart these metrics in the scorecard builder
+        </Link>
+      </p>
     </>
   )
 }

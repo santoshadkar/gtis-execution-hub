@@ -115,6 +115,7 @@ function baseline(): Record<string, unknown> {
       pilotCriteria: [{ id: 'sponsor', name: 'Sponsor', description: 'd', weight: 3 }],
     },
     'metrics.json': {
+      categories: ['flow', 'delivery', 'reliability', 'people'].map((id) => ({ id, label: id, description: 'd' })),
       metrics: [
         {
           id: 'lead-time',
@@ -123,6 +124,7 @@ function baseline(): Record<string, unknown> {
           definition: 'd',
           whyItMatters: 'w',
           howToCollect: 'h',
+          howToRead: 'r',
           howToMisuse: ['m'],
           suits: ['run'],
           direction: 'lower-better',
@@ -186,6 +188,9 @@ const cases: Case[] = [
   ['duplicate stream id', (c) => (c['streams.json'].streams[1].id = 'network'), /stream id "network" is used more than once/],
   ['bad id format', (c) => (c['streams.json'].streams[0].id = 'Network Team'), /lowercase letters/],
   ['unknown metric', (c) => (c['streams.json'].streams[0].metrics = ['mttr']), /unknown metric "mttr"/],
+  ['missing metric category label', (c) => c['metrics.json'].categories.pop(), /no entry in categories for "people"/],
+  ['unknown related metric', (c) => (c['metrics.json'].metrics[0].related = ['cycle-time']), /related metric "cycle-time" does not exist/],
+  ['link to missing metric page', (c) => (c['streams.json'].streams[1].purpose = 'See [x](/metrics/mttr)'), /does not exist/],
   ['unknown template', (c) => (c['streams.json'].streams[0].templates = ['nope']), /unknown template "nope"/],
   ['broken internal link in JSON', (c) => (c['streams.json'].streams[1].purpose = 'See [x](/streams/storage)'), /does not exist/],
   ['relative link', (c) => (c['streams.json'].streams[1].purpose = 'See [x](kanban.md)'), /is not usable/],

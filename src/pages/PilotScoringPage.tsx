@@ -134,7 +134,7 @@ export function PilotScoringPage() {
         <h2 id="scores-heading" className="mb-3 text-xl font-semibold">
           Scores
         </h2>
-        <div className="overflow-x-auto rounded-lg border border-line">
+        <div className="relative overflow-x-auto rounded-lg border border-line">
           <table className="w-full min-w-[820px] text-left text-sm">
             <caption className="sr-only">Pilot criteria scores for each stream, 1 to 5</caption>
             <thead className="bg-surface-2 align-bottom">

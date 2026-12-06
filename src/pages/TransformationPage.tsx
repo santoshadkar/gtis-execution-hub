@@ -58,7 +58,7 @@ function PhasePanel({ phase, index }: { phase: Phase; index: number }) {
           </div>
 
           <Block title="Risks and mitigations">
-            <div className="overflow-x-auto rounded-lg border border-line">
+            <div className="relative overflow-x-auto rounded-lg border border-line">
               <table className="w-full min-w-[480px] text-left text-sm">
                 <thead className="bg-surface-2">
                   <tr>

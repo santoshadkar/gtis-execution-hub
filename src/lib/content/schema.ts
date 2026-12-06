@@ -264,25 +264,34 @@ export type CadenceEvent = z.infer<typeof cadenceEventSchema>
 
 // ---------- metrics ----------
 
+export const metricCategory = z.enum(['flow', 'delivery', 'reliability', 'people'])
+
 export const metricSchema = z.strictObject({
   id: slug,
   name: text,
-  category: z.enum(['flow', 'delivery', 'reliability', 'people']),
+  category: metricCategory,
   definition: text,
   whyItMatters: text,
   howToCollect: text,
+  /** How to interpret it: what a trend or a change usually means. */
+  howToRead: text,
   howToMisuse: nonEmptyList,
   /** Which kinds of stream it suits. */
   suits: z.array(serviceModel).min(1),
   unit: text.optional(),
   /** Whether a higher value is better, for the scorecard chart. */
   direction: z.enum(['higher-better', 'lower-better', 'context']),
+  /** Other metric ids to read alongside this one. */
+  related: z.array(slug).optional(),
 })
 export const metricsFileSchema = z.strictObject({
   _readme: z.string().optional(),
+  /** Labels for the metric categories. Exactly one entry per category. */
+  categories: z.array(z.strictObject({ id: metricCategory, label: text, description: text })).min(1),
   metrics: z.array(metricSchema).min(1),
 })
 export type Metric = z.infer<typeof metricSchema>
+export type MetricCategoryInfo = z.infer<typeof metricsFileSchema>['categories'][number]
 
 // ---------- resources ----------
 

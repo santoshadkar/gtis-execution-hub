@@ -635,7 +635,7 @@
       "recommendedWaysOfWorking": [
         "[Scrum](/ways-of-working/scrum) with short sprints and an explicit discovery track alongside delivery.",
         "Every experiment starts with a hypothesis, a success measure and a stop date.",
-        "Responsible-AI and risk checkpoints built into the Definition of Done.",
+        "[Responsible-AI and risk checkpoints](/ai/responsible-ai-checkpoints) built into the Definition of Done. See also [how the AI stream works](/ai/ai-stream-ways-of-working).",
         "Pair with an operations team from day one so the tool is built with its users."
       ],
       "suggestedFirstSteps": [

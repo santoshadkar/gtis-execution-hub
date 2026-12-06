@@ -50,12 +50,12 @@ src/
     coach-plan.json       Plan builder: baseline steps, diagnostic questions + what each answer adds, goals, cadences
     wow-helper.json       "Which approach fits my stream?" questions, points per approach, suggested add-ons
     cadences.json         Cadence calendar views (daily, weekly, two-week, quarterly) and their events
-    metrics.json          (phase 8) metric definitions
+    metrics.json          14 metric definitions + category labels (no benchmarks, by design)
     resources/*.json      (phase 9) glossary, faq, reading-list, changelog
     transformation/*.md   Guide pages under /transformation/<file-name>
     coach/*.md            Playbook pages under /coach/<file-name>
     ways-of-working/*.md  Practice pages under /ways-of-working/<file-name>
-    ai/*.md               (phase 8) pages under /ai/<file-name>
+    ai/*.md               AI in GTIS pages under /ai/<file-name>
     templates/*.md        23 templates under /templates/<file-name>
     template-categories.json  Labels and descriptions for the 8 template categories
   config/routes.ts        Route registry (plain data). Validator uses it to check links.
@@ -108,6 +108,15 @@ Use the semantic Tailwind colours, not raw palette colours, so light and dark mo
 `bg-accent` / `text-accent-ink`, `bg-accent-soft`, `bg-warn-soft` / `text-warn-ink` / `border-warn-line`.
 Values are defined once in `src/styles/index.css` for `:root` and `.dark`.
 
+**Charts** use `--c-series-1` (blue `#257de0` light, `#338ced` dark), validated with the dataviz palette
+checker (lightness, chroma, contrast >= 3:1) against the light and dark surfaces. The teal accent failed the
+chroma check for data marks, so it stays a UI colour only. Recharts cannot read CSS variables, so charts get
+resolved values from `useChartColors()` (`src/lib/useChartColors.ts`), which re-reads them when the `dark`
+class changes. If you change a series colour, re-run the validator.
+
+**Scrolling boxes:** give any `overflow-x-auto` wrapper `relative` as well. Without it, visually hidden
+(`sr-only`) text inside a wide table is positioned against the page and makes the whole page scroll sideways.
+
 ### Page metadata
 
 Every page renders `<PageHeader pageKey="..." />`, which reads `owner` and `lastReviewed` from
@@ -143,15 +152,13 @@ renaming an id makes it list every stream that still depends on the old id.
 
 ### Planned metric and template ids (streams.json already uses most of them)
 
-Metrics (phase 8 must define these in metrics.json): lead-time, cycle-time, throughput, wip, flow-efficiency,
+Metrics: all 14 exist in `metrics.json` (lead-time, cycle-time, throughput, wip, flow-efficiency,
 deployment-frequency, change-failure-rate, time-to-restore, incident-volume-trend, error-budget-burn,
-backlog-age, predictability, team-health, engagement.
+backlog-age, predictability, team-health, engagement).
 
-Templates: all 23 now exist in `src/content/templates/`, and the validator checks every stream's
-`templates` ids against them.
+Templates: all 23 exist in `src/content/templates/`.
 
-Until metrics.json exists the validator cannot check metric ids (it says so as an info line); once it
-does, any mismatch fails the build.
+The validator checks every stream's `metrics` and `templates` ids against these; a mismatch fails the build.
 
 ## How to add a Markdown page (playbook, ways of working, transformation, AI)
 
@@ -212,6 +219,24 @@ Fixed routes in this section: `/transformation/pilot-scoring` (a doc may not use
   The validator checks slots, spans and links.
 - Fixed routes in this section: `/ways-of-working/which-approach`, `/ways-of-working/cadences`.
 
+## Metrics: what to edit
+
+- **Metric definitions:** `src/content/metrics.json`. Each metric has `definition`, `whyItMatters`,
+  `howToCollect`, `howToRead`, `howToMisuse` (list), `suits` (run/change/mixed), `direction`
+  (`higher-better`, `lower-better` or `context`), optional `unit` and `related` (other metric ids).
+  Each is served at `/metrics/<id>`, linkable from content.
+- **Never add benchmark or target numbers.** Baselines and targets come from GTIS's own data; the pages say so.
+- **Scorecard builder** (`/metrics/scorecard`): uses `direction` to label trends; `context` metrics get no
+  "better/worse" label. Links: `/metrics/scorecard?stream=<id>` loads that stream's metrics,
+  `?add=<metric-id>` adds one. It is lazy-loaded so the charting library only downloads on that page.
+
+## AI in GTIS: what to edit
+
+- Pages are Markdown in `src/content/ai/`. `responsible-ai-checkpoints.md` and `guardrails.md` are
+  `verified: false` because they depend on GTIS's own AI policy. When the policy is confirmed, replace
+  "Link to your internal policy here" with the real link (a full https:// URL), fill in the placeholder
+  table in `guardrails.md`, and set `verified: true`.
+
 ## How to add a template
 
 Create `src/content/templates/<file-name>.md`. The library page picks it up automatically.
@@ -261,6 +286,7 @@ streamTypes: [run, change, mixed]
 5. Coach Playbook: 8 Markdown pages, section landing, 90-day plan builder (download .md). **(done)**
 6. Ways of Working: 11 practice pages, decision helper, cadence calendars, links from streams. **(done)**
 7. Templates: 23 templates, filterable library, detail pages with copy/download/print. **(done)**
-8. Metrics + AI. 9. Search, command palette, role lens, print. 10. Accessibility, README, update guide.
+8. Metrics (14 + detail pages + scorecard builder) and AI in GTIS (5 pages). **(done)**
+9. Search, command palette, role lens, print. 10. Accessibility, README, update guide.
 
 Pages not yet built show a `BuildNote`. Remove it when the phase lands.

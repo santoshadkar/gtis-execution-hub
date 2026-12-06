@@ -40,7 +40,7 @@ const components: Components = {
   h3: ({ children }) => <h3 id={headingId(textOf(children))}>{children}</h3>,
   // Wide tables scroll inside their own box instead of widening the page on phones.
   table: ({ children }) => (
-    <div className="overflow-x-auto">
+    <div className="relative overflow-x-auto">
       <table>{children}</table>
     </div>
   ),

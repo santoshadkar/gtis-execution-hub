@@ -88,5 +88,11 @@
     "summary": "Daily, weekly, two-week and quarterly rhythms: who attends each event and why.",
     "owner": "Enterprise Agile Coach (placeholder)",
     "lastReviewed": "2026-12-06"
+  },
+  "scorecard": {
+    "title": "Metrics scorecard builder",
+    "summary": "Enter sample values for a few metrics over time and see the trends charted. Nothing leaves your browser.",
+    "owner": "Enterprise Agile Coach (placeholder)",
+    "lastReviewed": "2026-12-06"
   }
 }
