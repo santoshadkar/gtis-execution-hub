@@ -1,0 +1,41 @@
+import { HashRouter, Route, Routes } from 'react-router-dom'
+import { AppShell } from './components/layout/AppShell'
+import { RoleProvider } from './lib/role'
+import { ThemeProvider } from './lib/theme'
+import { AiPage } from './pages/AiPage'
+import { CoachPage } from './pages/CoachPage'
+import { HomePage } from './pages/HomePage'
+import { MetricsPage } from './pages/MetricsPage'
+import { NotFoundPage } from './pages/NotFoundPage'
+import { ResourcesPage } from './pages/ResourcesPage'
+import { StreamDetailPage } from './pages/StreamDetailPage'
+import { StreamsPage } from './pages/StreamsPage'
+import { TemplatesPage } from './pages/TemplatesPage'
+import { TransformationPage } from './pages/TransformationPage'
+import { WaysOfWorkingPage } from './pages/WaysOfWorkingPage'
+
+export default function App() {
+  return (
+    <ThemeProvider>
+      <RoleProvider>
+        <HashRouter>
+          <Routes>
+            <Route element={<AppShell />}>
+              <Route index element={<HomePage />} />
+              <Route path="streams" element={<StreamsPage />} />
+              <Route path="streams/:id" element={<StreamDetailPage />} />
+              <Route path="transformation" element={<TransformationPage />} />
+              <Route path="coach" element={<CoachPage />} />
+              <Route path="ways-of-working" element={<WaysOfWorkingPage />} />
+              <Route path="templates" element={<TemplatesPage />} />
+              <Route path="metrics" element={<MetricsPage />} />
+              <Route path="ai" element={<AiPage />} />
+              <Route path="resources" element={<ResourcesPage />} />
+              <Route path="*" element={<NotFoundPage />} />
+            </Route>
+          </Routes>
+        </HashRouter>
+      </RoleProvider>
+    </ThemeProvider>
+  )
+}

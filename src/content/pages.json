@@ -1,0 +1,62 @@
+{
+  "home": {
+    "title": "GTIS Execution Hub",
+    "summary": "How the GTIS streams are set up, how the agile transformation runs, and how to coach each stream.",
+    "owner": "Enterprise Agile Coach (placeholder)",
+    "lastReviewed": "2026-12-06"
+  },
+  "streams": {
+    "title": "Streams",
+    "summary": "Every GTIS stream, what it does, who it depends on, and how agile fits its kind of work.",
+    "owner": "Enterprise Agile Coach (placeholder)",
+    "lastReviewed": "2026-12-06"
+  },
+  "transformation": {
+    "title": "Transformation journey",
+    "summary": "The five phases of the GTIS agile transformation, with what each one needs and produces.",
+    "owner": "Enterprise Agile Coach (placeholder)",
+    "lastReviewed": "2026-12-06"
+  },
+  "coach": {
+    "title": "Coach playbook",
+    "summary": "How to enter, read, coach and exit a GTIS stream.",
+    "owner": "Enterprise Agile Coach (placeholder)",
+    "lastReviewed": "2026-12-06"
+  },
+  "waysOfWorking": {
+    "title": "Ways of working",
+    "summary": "Practices and cadences, and which one fits which kind of stream.",
+    "owner": "Enterprise Agile Coach (placeholder)",
+    "lastReviewed": "2026-12-06"
+  },
+  "templates": {
+    "title": "Templates",
+    "summary": "Ready-to-use templates you can copy or download as Markdown.",
+    "owner": "Enterprise Agile Coach (placeholder)",
+    "lastReviewed": "2026-12-06"
+  },
+  "metrics": {
+    "title": "Metrics",
+    "summary": "Flow and outcome metrics, how to read them, and how not to misuse them.",
+    "owner": "Enterprise Agile Coach (placeholder)",
+    "lastReviewed": "2026-12-06"
+  },
+  "ai": {
+    "title": "AI in GTIS",
+    "summary": "How the AI stream works, and how AI assistants can help the other streams safely.",
+    "owner": "Enterprise Agile Coach (placeholder)",
+    "lastReviewed": "2026-12-06"
+  },
+  "resources": {
+    "title": "Resources",
+    "summary": "Glossary, FAQ, reading list and changelog.",
+    "owner": "Enterprise Agile Coach (placeholder)",
+    "lastReviewed": "2026-12-06"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "summary": "That link does not point to anything in the hub.",
+    "owner": "Enterprise Agile Coach (placeholder)",
+    "lastReviewed": "2026-12-06"
+  }
+}

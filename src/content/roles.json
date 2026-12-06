@@ -1,0 +1,28 @@
+{
+  "roles": [
+    {
+      "id": "coach",
+      "label": "Agile coach",
+      "short": "Coach",
+      "description": "You support one or more streams through the transformation."
+    },
+    {
+      "id": "lead",
+      "label": "Stream / tribe lead",
+      "short": "Stream lead",
+      "description": "You own a stream's outcomes and decide how it works."
+    },
+    {
+      "id": "team",
+      "label": "PO, Scrum Master or squad member",
+      "short": "PO / SM / Squad",
+      "description": "You do the work day to day and shape how your team runs."
+    },
+    {
+      "id": "leadership",
+      "label": "Senior leadership",
+      "short": "Leadership",
+      "description": "You set direction, fund the change and model the behaviours."
+    }
+  ]
+}
