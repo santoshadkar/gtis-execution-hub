@@ -4,6 +4,8 @@ A static web portal for the agile transformation of GTIS (Global Technology Infr
 
 It is written for four audiences, each with its own "Start here" view: agile coaches, stream and tribe leads, product owners / Scrum Masters / squad members, and senior leadership.
 
+**Live site:** <https://gtis-execution-hub.vercel.app/>, deployed by Vercel from the `main` branch. Every push to `main` publishes automatically.
+
 > **Content is generic guidance.** The streams, the current transformation phase and the AI policy references are placeholders, marked *Unverified* in the hub until GTIS leadership confirms them. Confirm against internal policy before use.
 
 ## What is in it
@@ -48,7 +50,9 @@ npm run dev          # http://localhost:3022
 
 ## Publish it
 
-`npm run build` produces a fully static site in `dist/`. Copy the contents of `dist/` to any static web host: an internal web server, SharePoint or intranet file hosting that serves HTML, GitHub Pages, Netlify, an S3 bucket, and so on.
+**Current setup:** the Vercel project `gtis-execution-hub` is connected to this GitHub repository. Pushing to `main` builds on Vercel and publishes `dist/` to <https://gtis-execution-hub.vercel.app/>. With Vercel's default build command (`npm run build`), the content validator runs first, so a push with broken content fails the deploy and the live site stays on the last good version. Keep that default in the Vercel project settings.
+
+**Any other host:** `npm run build` produces a fully static site in `dist/`. Copy the contents of `dist/` to any static web host: an internal web server, SharePoint or intranet file hosting that serves HTML, GitHub Pages, Netlify, an S3 bucket, and so on.
 
 - Paths are relative and routing uses the URL hash (`/#/streams`), so it works from any folder or sub-path with no server configuration.
 - It must be **served over HTTP(S)**. Opening `dist/index.html` straight from disk (`file://`) does not work, because browsers block JavaScript modules on local files. Any static host, even `npm run preview` or `python -m http.server` in the `dist` folder, is enough.

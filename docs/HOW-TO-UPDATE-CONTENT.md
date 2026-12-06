@@ -9,7 +9,7 @@ A practical guide for whoever looks after the hub's content. You do not need to 
 3. **Edit** the file for what you are changing (see the table below).
 4. **Check:** run `npm run validate:content`. It lists every problem with the file and the exact place, for example `streams "network".dependenciesOn: depends on "storage", which is not a stream id`. Fix and run it again until it says *Content validation passed*.
 5. **Update the changelog** (`src/content/resources/changelog.json`) with a line about what changed, and bump `version` in `src/content/site.json` if you like.
-6. **Build and publish:** run `npm run build`, then copy the contents of `dist/` to the web host. The build refuses to finish if content has errors, so a broken hub cannot be published by accident.
+6. **Build and publish:** run `npm run build` to make sure it passes, then commit and push to the `main` branch on GitHub. Vercel rebuilds and publishes <https://gtis-execution-hub.vercel.app/> within a minute or two. The build refuses to finish if content has errors, so a broken hub cannot be published by accident: the live site stays on the last good version. (To host somewhere else instead, copy the contents of `dist/` to that web server.)
 
 First time only: install Node.js 20.19 or later, then run `npm install` in the project folder.
 

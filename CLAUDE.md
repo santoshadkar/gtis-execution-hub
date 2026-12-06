@@ -23,6 +23,10 @@ Dev-only: `zod` 4 (content schemas), `tsx` (runs the validator scripts).
 Note: lucide-react 1.x renamed some icons (`Home` is `House`, `BarChart3` is `ChartBar`). Check
 `node_modules/lucide-react/dist/lucide-react.d.ts` before importing a new icon.
 
+**Deployment:** live at https://gtis-execution-hub.vercel.app/ (Vercel team golden-eagle1, project
+`gtis-execution-hub`), auto-deployed from `main` on every push. Treat a push to `main` as publishing.
+Run `npm run build` locally before pushing.
+
 For the human-facing overview see `README.md`; for content owners see `docs/HOW-TO-UPDATE-CONTENT.md`.
 Keep both in step when you change how content is edited or published.
 
