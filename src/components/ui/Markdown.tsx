@@ -38,12 +38,24 @@ const components: Components = {
   },
   h2: ({ children }) => <h2 id={headingId(textOf(children))}>{children}</h2>,
   h3: ({ children }) => <h3 id={headingId(textOf(children))}>{children}</h3>,
-  // Wide tables scroll inside their own box instead of widening the page on phones.
+  // Wide tables scroll inside their own box instead of widening the page on phones. The box is
+  // focusable so keyboard users can scroll it (WCAG 2.1.1).
   table: ({ children }) => (
-    <div className="relative overflow-x-auto">
+    <div className="relative overflow-x-auto" tabIndex={0} role="region" aria-label="Table, scrolls sideways on small screens">
       <table>{children}</table>
     </div>
   ),
+  // Task-list boxes in content ("- [ ] item") are a printed-checklist look, not form controls:
+  // draw them as symbols and say "To do" / "Done" to screen readers.
+  input: ({ type, checked }) =>
+    type === 'checkbox' ? (
+      <>
+        <span aria-hidden="true" className="mr-1.5 inline-block w-4 text-center">
+          {checked ? '☑' : '☐'}
+        </span>
+        <span className="sr-only">{checked ? 'Done: ' : 'To do: '}</span>
+      </>
+    ) : null,
 }
 
 /**

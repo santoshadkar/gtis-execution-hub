@@ -82,7 +82,7 @@ export function StreamMapPage() {
       </div>
 
       <figure className="mb-2">
-        <div className="relative overflow-x-auto rounded-lg border border-line bg-surface p-2">
+        <div className="relative overflow-x-auto rounded-lg border border-line bg-surface p-2" tabIndex={0} role="region" aria-label="Stream map, scrolls sideways on small screens">
           <DependencyGraph streams={STREAMS} dependentsOf={(id) => getDependents(id).length} model={model} />
         </div>
         <figcaption className="mt-2 text-sm text-muted">
@@ -136,7 +136,7 @@ export function StreamMapPage() {
         <h2 id="dep-table" className="mb-3 text-lg font-semibold">
           Dependencies as a table
         </h2>
-        <div className="relative overflow-x-auto rounded-lg border border-line">
+        <div className="relative overflow-x-auto rounded-lg border border-line" tabIndex={0} role="region" aria-label="Dependencies table, scrolls sideways">
           <table className="w-full min-w-[560px] text-left text-sm">
             <thead className="bg-surface-2">
               <tr>

@@ -91,7 +91,8 @@ function StreamNode({
           textAnchor="middle"
           className="fill-[var(--c-ink)] text-[15px] font-medium"
         >
-          {line}
+          {/* Trailing space keeps words apart when lines are read as one string (accessible name). */}
+          {i < n.lines.length - 1 ? `${line} ` : line}
         </text>
       ))}
     </a>

@@ -58,7 +58,7 @@ function PhasePanel({ phase, index }: { phase: Phase; index: number }) {
           </div>
 
           <Block title="Risks and mitigations">
-            <div className="relative overflow-x-auto rounded-lg border border-line">
+            <div className="relative overflow-x-auto rounded-lg border border-line" tabIndex={0} role="region" aria-label="Risks table, scrolls sideways">
               <table className="w-full min-w-[480px] text-left text-sm">
                 <thead className="bg-surface-2">
                   <tr>
@@ -79,7 +79,7 @@ function PhasePanel({ phase, index }: { phase: Phase; index: number }) {
           </Block>
         </div>
 
-        <aside className="lg:sticky lg:top-20 lg:self-start">
+        <aside aria-label="Phase checklist" className="lg:sticky lg:top-20 lg:self-start">
           <section className="rounded-lg border border-line bg-surface p-4">
             <h3 className="mb-3 font-semibold">{phase.name} checklist</h3>
             <Checklist storageKey={phaseChecklistKey(phase.id)} items={phase.checklist} label={`${phase.name} checklist`} />

@@ -182,7 +182,7 @@ export function ScorecardPage() {
             <h2 id="values-heading" className="mb-3 text-lg font-semibold">
               Values
             </h2>
-            <div className="relative overflow-x-auto rounded-lg border border-line">
+            <div className="relative overflow-x-auto rounded-lg border border-line" tabIndex={0} role="region" aria-label="Values table, scrolls sideways">
               <table className="w-full text-sm">
                 <caption className="sr-only">Metric values per period, with baseline and target</caption>
                 <thead className="bg-surface-2">

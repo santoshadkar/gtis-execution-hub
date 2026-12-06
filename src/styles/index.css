@@ -78,6 +78,15 @@
   }
 }
 
+/* Task lists in content ("- [ ] item") use a drawn box instead of a bullet. */
+.prose .contains-task-list {
+  list-style: none;
+  padding-left: 0;
+}
+.prose .contains-task-list > li {
+  padding-left: 0;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

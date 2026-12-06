@@ -68,7 +68,7 @@ export function MetricDetailPage() {
           </p>
         </div>
 
-        <aside className="space-y-6 text-sm">
+        <aside aria-label="About this metric" className="space-y-6 text-sm">
           <section>
             <h2 className="mb-2 font-semibold">Suits</h2>
             <div className="flex flex-wrap gap-1.5">

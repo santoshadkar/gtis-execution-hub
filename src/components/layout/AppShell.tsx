@@ -82,7 +82,7 @@ export function AppShell() {
       {searchOpen && <CommandPalette open onClose={closeSearch} />}
 
       <div className="flex">
-        <aside className="no-print sticky top-14 hidden h-[calc(100vh-3.5rem)] w-60 shrink-0 overflow-y-auto border-r border-line bg-surface p-3 lg:block">
+        <aside aria-label="Site sections" className="no-print sticky top-14 hidden h-[calc(100vh-3.5rem)] w-60 shrink-0 overflow-y-auto border-r border-line bg-surface p-3 lg:block">
           <SidebarNav />
         </aside>
 

@@ -37,12 +37,13 @@ export function Header({ onOpenMenu, onOpenSearch }: { onOpenMenu: () => void; o
           <button
             type="button"
             onClick={onOpenSearch}
-            aria-label={`Search the hub (${shortcut})`}
             aria-keyshortcuts={IS_MAC ? 'Meta+K' : 'Control+K'}
             className="flex items-center gap-2 rounded-md border-line p-2 text-sm text-muted hover:bg-surface-2 hover:text-ink md:w-56 md:border md:bg-canvas md:px-3 md:py-1.5"
           >
             <Search aria-hidden="true" className="size-5 md:size-4" />
-            <span className="hidden md:inline">Search…</span>
+            {/* The accessible name starts with the visible word "Search" (WCAG 2.5.3, label in name). */}
+            <span className="sr-only md:not-sr-only">Search…</span>
+            <span className="sr-only"> the hub</span>
             <kbd aria-hidden="true" className="ml-auto hidden rounded border border-line px-1.5 text-xs md:inline">
               {shortcut}
             </kbd>

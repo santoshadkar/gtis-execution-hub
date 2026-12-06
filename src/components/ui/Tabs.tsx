@@ -85,7 +85,8 @@ export function Tabs<T extends string>({ tabs, active, onChange, label }: Props<
           tabIndex={0}
           className="print-panel pt-6 outline-none"
         >
-          <h2 className="mb-4 hidden text-xl font-semibold print:block">{t.label}</h2>
+          {/* Panel heading: read by screen readers (keeps h1 > h2 > h3 order) and printed; visually the tab names it. */}
+          <h2 className="sr-only print:not-sr-only print:mb-4 print:text-xl print:font-semibold">{t.label}</h2>
           {t.content}
         </div>
       ))}
