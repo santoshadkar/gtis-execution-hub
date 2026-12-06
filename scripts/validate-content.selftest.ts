@@ -25,6 +25,7 @@ const stream = (id: string, extra: Record<string, unknown> = {}) => ({
   coachingFocus: ['x'],
   metrics: ['lead-time'],
   templates: ['stream-charter'],
+  first90Days: { days1to30: ['x'], days31to60: ['x'], days61to90: ['x'] },
   verified: false,
   ...extra,
 })
@@ -35,6 +36,12 @@ function baseline(): Record<string, unknown> {
     'pages.json': Object.fromEntries([...STATIC_PAGES.map((p) => p.pageKey), 'notFound'].map((k) => [k, page])),
     'roles.json': { roles: [{ id: 'coach', label: 'C', short: 'C', description: 'd' }] },
     'streams.json': { streams: [stream('network'), stream('cloud', { dependenciesOn: ['network'], purpose: 'See [network](/streams/network).' })] },
+    'service-models.json': {
+      models: ['run', 'change', 'mixed'].map((id) => ({ id, label: id, summary: 's', howAgileFits: 'h', cadences: ['c'], watchOutFor: ['w'] })),
+    },
+    'snippets/streams-intro.md': '---\ntitle: Intro\n---\nSee the [map](/streams/map) and [metrics tab](/streams/network?tab=metrics).',
+    'snippets/streams-edit-help.md': '---\ntitle: Help\n---\nEdit streams.json.',
+    'snippets/stream-map-help.md': '---\ntitle: Map\n---\nArrows show dependencies.',
     'metrics.json': {
       metrics: [
         {
@@ -112,6 +119,10 @@ const cases: Case[] = [
   ['missing page entry', (c) => delete c['pages.json'].metrics, /no entry for page "metrics"/],
   ['invalid JSON', (c) => (c['roles.json'] = '{ "roles": [ }'), /not valid JSON/],
   ['missing required file', (c) => delete c['site.json'], /file is missing/],
+  ['missing first90Days stage', (c) => delete c['streams.json'].streams[0].first90Days.days31to60, /days31to60: is missing/],
+  ['service model missing', (c) => (c['service-models.json'].models[2].id = 'run'), /no entry for "mixed"/],
+  ['missing required snippet', (c) => delete c['snippets/stream-map-help.md'], /stream-map-help.md: file is missing|file is missing/],
+  ['unknown stream tab in link', (c) => (c['snippets/streams-intro.md'] = (c['snippets/streams-intro.md'] as string).replace('tab=metrics', 'tab=kpis')), /unknown tab "kpis"/],
   ['bad template category', (c) => (c['templates/stream-charter.md'] = (c['templates/stream-charter.md'] as string).replace('stream-setup', 'misc')), /category/],
 ]
 

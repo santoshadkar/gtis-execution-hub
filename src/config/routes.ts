@@ -46,8 +46,15 @@ export const STREAMS_BASE = '/streams'
  * (e.g. "/transformation/pilot-scoring"). A doc, template or stream may not take one of these URLs.
  * Added as each build phase creates them.
  */
-export const FIXED_SUBROUTES: string[] = []
+export const FIXED_SUBROUTES: string[] = ['/streams/map']
 
 export const streamPath = (id: string) => `${STREAMS_BASE}/${id}`
 export const templatePath = (id: string) => `${TEMPLATES_BASE}/${id}`
 export const docPath = (collection: DocCollectionKey, slug: string) => `${DOC_COLLECTIONS[collection].base}/${slug}`
+
+/** Snippets (content/snippets/<id>.md) that pages embed. The validator fails if one is missing. */
+export const REQUIRED_SNIPPETS = ['streams-intro', 'streams-edit-help', 'stream-map-help'] as const
+export const SNIPPETS_DIR = 'snippets'
+
+/** Detail-page tabs for a stream, linkable as /streams/<id>?tab=<tab>. */
+export const STREAM_TABS = ['overview', 'agile-approach', 'coaching-guide', 'metrics', 'first-90-days', 'templates'] as const

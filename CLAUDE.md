@@ -43,7 +43,9 @@ src/
     site.json             Portal name, org name, footer notice, default owner, version
     pages.json            Title, summary, owner, lastReviewed for every top-level page
     roles.json            The four role-lens audiences
-    streams.json          (phase 3) the streams
+    streams.json          The streams (placeholders, verified: false)
+    service-models.json   How agile fits run / change / mixed streams (exactly these three)
+    snippets/*.md         Short Markdown blocks pages embed (intros, help panels). Ids in REQUIRED_SNIPPETS.
     transformation.json   (phase 4) phases, checklists, pilot-selection criteria
     metrics.json          (phase 8) metric definitions
     resources/*.json      (phase 9) glossary, faq, reading-list, changelog
@@ -85,7 +87,9 @@ scripts/
 Write links in Markdown, in `.md` files and inside JSON strings alike:
 
 - Pages in the hub: root-relative path, e.g. `[Kanban](/ways-of-working/kanban)` or
-  `[metrics](/streams/network-and-connectivity#metrics)`. The renderer turns them into router links.
+  `[metrics tab](/streams/network?tab=metrics)`. The renderer turns them into router links.
+- Stream detail tabs: `?tab=` one of overview, agile-approach, coaching-guide, metrics, first-90-days, templates.
+  The validator rejects unknown tab names.
 - Headings on the same page: `[see below](#first-meeting)`. Heading ids are the heading text,
   lowercased, with spaces as dashes (h2 and h3 only).
 - Other sites: full `https://` URL. Opens in a new tab. Nothing is fetched at runtime.
@@ -109,8 +113,9 @@ pages.json.
 
 ## How to add or change a stream
 
-Edit `src/content/streams.json` (created in phase 3). Adding, renaming or removing an entry updates
-cards, filters, navigation, the dependency map and search. Then run `npm run validate:content`.
+Edit `src/content/streams.json`. Adding, renaming or removing an entry updates cards, filters, the sidebar,
+breadcrumbs, the stream map and (from phase 9) search. Then run `npm run validate:content`: removing or
+renaming an id makes it list every stream that still depends on the old id.
 
 | Field | Type | Notes |
 | --- | --- | --- |
@@ -128,8 +133,24 @@ cards, filters, navigation, the dependency map and search. Then run `npm run val
 | `coachingFocus` | text[] (1+) | |
 | `metrics` | metric id[] | Ids from metrics.json |
 | `templates` | template id[] | File names in templates/ without `.md` |
+| `first90Days` | object | `days1to30`, `days31to60`, `days61to90`: lists, 1+ each. Shown as tick-lists. |
 | `verified` | boolean | `false` shows the Unverified badge |
 | `owner`, `lastReviewed` | optional | Fallbacks as above |
+
+### Planned metric and template ids (streams.json already uses most of them)
+
+Metrics (phase 8 must define these in metrics.json): lead-time, cycle-time, throughput, wip, flow-efficiency,
+deployment-frequency, change-failure-rate, time-to-restore, incident-volume-trend, error-budget-burn,
+backlog-age, predictability, team-health, engagement.
+
+Templates (phase 7 must create these files): stream-charter, team-working-agreement, definition-of-ready-done,
+backlog-item, epic, kanban-board-canvas, wip-policy, value-stream-map, dependency-map, sprint-goal,
+review-format, retro-formats, okr, quarterly-planning-pack, risk-impediment-log, coaching-contract,
+coaching-session-notes, stream-assessment-report, plan-30-60-90, leadership-update,
+transformation-status-report, incident-postmortem, error-budget-policy.
+
+Until those files exist the validator cannot check these ids (it says so as an info line); once they do,
+any mismatch fails the build.
 
 ## How to add a Markdown page (playbook, ways of working, transformation, AI)
 
@@ -183,7 +204,8 @@ streamTypes: [run, change, mixed]
 
 1. Scaffold, Tailwind, routing, layout, theme, this file. **(done)**
 2. Content schema, types, loaders, `validate:content`. **(done)**
-3. Streams. 4. Transformation. 5. Coach Playbook. 6. Ways of Working. 7. Templates.
+3. Streams: cards + filters, stream map (SVG dependency graph + table), detail tabs. **(done)**
+4. Transformation. 5. Coach Playbook. 6. Ways of Working. 7. Templates.
 8. Metrics + AI. 9. Search, command palette, role lens, print. 10. Accessibility, README, update guide.
 
 Pages not yet built show a `BuildNote`. Remove it when the phase lands.

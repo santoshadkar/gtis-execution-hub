@@ -1,0 +1,742 @@
+{
+  "_readme": "PLACEHOLDER streams. These are common infrastructure domains, not the confirmed GTIS structure. Rename, remove or add entries here and the whole hub updates. Field guide: CLAUDE.md, 'How to add or change a stream'. After editing run: npm run validate:content",
+  "streams": [
+    {
+      "id": "cloud-hosting",
+      "name": "Cloud and Hosting",
+      "shortDescription": "Public and private cloud landing zones, hosting platforms and the migrations onto them.",
+      "purpose": "Gives application teams a safe, cost-aware place to run their workloads, whether that is a public cloud account, a private cloud cluster or a traditional hosting service. Owns landing zones, account vending, guardrails and the migration of workloads off older platforms.",
+      "typicalWorkTypes": [
+        "New cloud account or subscription requests",
+        "Landing zone and guardrail changes",
+        "Workload migrations from on-premise hosting",
+        "Cost optimisation and rightsizing",
+        "Hosting platform patching and lifecycle upgrades",
+        "Escalated incidents from application teams"
+      ],
+      "serviceModel": "mixed",
+      "keyStakeholders": [
+        "Application and product teams who consume hosting",
+        "Cloud platform architects",
+        "Security and compliance reviewers",
+        "Finance or FinOps contacts",
+        "Service desk and major incident managers"
+      ],
+      "dependenciesOn": ["network", "cyber-security", "platform-engineering", "finance-vendor"],
+      "risksToAgility": [
+        "Migration work is planned as a fixed-date programme, so the team cannot adjust scope when it learns something.",
+        "Account and access requests arrive as tickets with no visible queue, so nobody sees how long people wait.",
+        "Guardrail changes need a security sign-off that happens outside the team's cadence.",
+        "Cost work keeps losing to urgent requests because it has no protected capacity."
+      ],
+      "recommendedWaysOfWorking": [
+        "Scrumban: a visible board with a lane for planned platform and migration work and a lane for requests and incidents.",
+        "Treat the landing zone as a product with its own backlog, owner and users (the application teams).",
+        "Agree a fixed share of capacity for requests and support, reviewed every two weeks against real data.",
+        "Bring security reviewers into refinement for guardrail changes instead of handing work over at the end."
+      ],
+      "suggestedFirstSteps": [
+        "Put every open request, migration task and platform change on one board for a week, without changing anything else.",
+        "Measure how long a standard account request takes from ask to ready.",
+        "Name one person who owns the order of the platform backlog.",
+        "Pick one migration wave and plan it in two-week slices with a demo at the end of each."
+      ],
+      "coachingFocus": [
+        "Help the lead separate platform product work from request handling, so both get attention.",
+        "Coach the team to slice migrations by workload or capability rather than by technical layer.",
+        "Work with the lead on saying 'not this fortnight' to low-value requests.",
+        "Make cost a visible, regular backlog topic rather than an annual exercise."
+      ],
+      "metrics": ["lead-time", "cycle-time", "throughput", "wip", "change-failure-rate", "backlog-age"],
+      "templates": ["stream-charter", "kanban-board-canvas", "wip-policy", "epic", "dependency-map", "quarterly-planning-pack"],
+      "first90Days": {
+        "days1to30": [
+          "One board shows all work: requests, migrations, platform changes, incidents.",
+          "Baseline lead time for account requests and migration tasks is written down.",
+          "Stream charter drafted with the lead, including who the customers are."
+        ],
+        "days31to60": [
+          "Capacity split between planned and request work agreed and visible on the board.",
+          "Landing zone backlog has an owner and is refined every two weeks.",
+          "First migration slice demoed to the application team that asked for it."
+        ],
+        "days61to90": [
+          "WIP limits in place and discussed at a weekly flow review.",
+          "Security reviewers attend refinement for guardrail work.",
+          "First retrospective action on cost or request handling is done and checked."
+        ]
+      },
+      "verified": false
+    },
+    {
+      "id": "network",
+      "name": "Network and Connectivity",
+      "shortDescription": "WAN, LAN, data centre networking, firewalls, load balancers and remote access.",
+      "purpose": "Keeps sites, data centres and cloud environments connected, fast and secure. Most of the week is operational: changes in planned windows, faults, carrier issues and firewall requests. A smaller part is improvement work such as network refresh or automation.",
+      "typicalWorkTypes": [
+        "Firewall rule requests",
+        "Faults and carrier escalations",
+        "Planned changes in maintenance windows",
+        "Site openings, moves and closures",
+        "Hardware refresh and end-of-life replacement",
+        "Network automation and configuration standardisation"
+      ],
+      "serviceModel": "run",
+      "keyStakeholders": [
+        "Site and facilities contacts",
+        "Carriers and network vendors",
+        "Change advisory board",
+        "Security operations",
+        "Application teams who need connectivity"
+      ],
+      "dependenciesOn": ["cyber-security", "finance-vendor", "service-management"],
+      "risksToAgility": [
+        "Change windows are fixed and scarce, so work piles up waiting for the next one.",
+        "Firewall requests are handled one by one with no view of the queue or the waiting time.",
+        "Carrier lead times are long and outside the team's control, which makes dates feel meaningless.",
+        "A few experts carry most of the knowledge, so they become the bottleneck for everything."
+      ],
+      "recommendedWaysOfWorking": [
+        "Kanban with explicit classes of service: emergency, fixed-date (change window), standard and improvement.",
+        "WIP limits per person or per skill area, so experts are not spread across ten things at once.",
+        "A weekly replenishment meeting that plans what goes into the next change window.",
+        "Protected capacity for automation, because it is what reduces the request load over time."
+      ],
+      "suggestedFirstSteps": [
+        "Map the firewall request process end to end and time each step, including the waiting.",
+        "List the work waiting for the next change window and how long each item has waited.",
+        "Identify the two or three people everything routes through.",
+        "Agree what 'emergency' means so it stops being used for anything urgent-feeling."
+      ],
+      "coachingFocus": [
+        "Show the team that agile here means flow and visibility, not sprints.",
+        "Help the lead use waiting-time data in conversations with the change board.",
+        "Coach pairing and runbook writing to spread knowledge away from single experts.",
+        "Work with the lead to make improvement work visible and protected."
+      ],
+      "metrics": ["lead-time", "cycle-time", "wip", "flow-efficiency", "change-failure-rate", "time-to-restore"],
+      "templates": ["kanban-board-canvas", "wip-policy", "value-stream-map", "definition-of-ready-done", "risk-impediment-log"],
+      "first90Days": {
+        "days1to30": [
+          "Value-stream map of the firewall request process, with waiting time marked.",
+          "Board with classes of service in use for all work.",
+          "Agreed definition of an emergency change, written down."
+        ],
+        "days31to60": [
+          "WIP limits trialled for a month and reviewed with data.",
+          "Weekly replenishment linked to the change window calendar.",
+          "Two runbooks written by someone other than the usual expert."
+        ],
+        "days61to90": [
+          "Lead time for standard firewall requests reported weekly and trending.",
+          "Improvement or automation work has a fixed share of capacity.",
+          "Change board shown the flow data and asked what would let standard changes move faster."
+        ]
+      },
+      "verified": false
+    },
+    {
+      "id": "data-centre-compute",
+      "name": "Data Centre and Compute",
+      "shortDescription": "Physical sites, servers, virtualisation, operating systems and capacity.",
+      "purpose": "Runs the physical and virtual compute estate: data centre facilities, server hardware, hypervisors and operating systems. Work is dominated by lifecycle (patching, refresh, decommissioning), capacity and incident response, with occasional large consolidation or exit projects.",
+      "typicalWorkTypes": [
+        "Operating system and firmware patching",
+        "Server build and decommission requests",
+        "Hardware refresh and end-of-support remediation",
+        "Capacity planning and procurement",
+        "Data centre consolidation or exit work",
+        "Hardware faults and incident support"
+      ],
+      "serviceModel": "run",
+      "keyStakeholders": [
+        "Facilities and site management",
+        "Hardware vendors and maintenance providers",
+        "Application owners affected by patching windows",
+        "Change advisory board",
+        "Procurement"
+      ],
+      "dependenciesOn": ["network", "storage-backup", "finance-vendor", "service-management"],
+      "risksToAgility": [
+        "Patching is treated as a monthly fire drill rather than a steady flow of work.",
+        "Hardware lead times turn every project into a long waterfall plan.",
+        "Decommissioning stalls because no one owns confirming the server is unused.",
+        "Big consolidation projects pull the best people out of operations without anyone seeing the impact."
+      ],
+      "recommendedWaysOfWorking": [
+        "Kanban for run work, with patching shown as recurring work rather than an interruption.",
+        "Separate project lanes for consolidation or exit work, with their own WIP limit.",
+        "Rolling capacity forecast reviewed monthly, not only at budget time.",
+        "Definition of Done for decommissioning that includes owner sign-off and asset records."
+      ],
+      "suggestedFirstSteps": [
+        "Count how many servers are waiting to be decommissioned and how long they have waited.",
+        "Make the patching cycle visible as a flow on the board.",
+        "List who is working on projects versus operations this month.",
+        "Agree one Definition of Done for a server build."
+      ],
+      "coachingFocus": [
+        "Help the team see recurring work as planned work, so it stops feeling like interruption.",
+        "Coach the lead to limit how many projects run at once.",
+        "Introduce small, frequent reviews of capacity data.",
+        "Encourage the team to remove steps from the build and decommission process."
+      ],
+      "metrics": ["cycle-time", "throughput", "wip", "backlog-age", "incident-volume-trend", "team-health"],
+      "templates": ["kanban-board-canvas", "definition-of-ready-done", "wip-policy", "backlog-item", "risk-impediment-log"],
+      "first90Days": {
+        "days1to30": [
+          "Board shows patching, builds, decommissions, projects and incidents together.",
+          "Decommission backlog counted, with age of each item.",
+          "Definition of Done agreed for server build and decommission."
+        ],
+        "days31to60": [
+          "Project WIP limit agreed with the lead.",
+          "Cycle time for server builds measured and shared.",
+          "Monthly capacity review held with the data in front of the group."
+        ],
+        "days61to90": [
+          "Decommission backlog shrinking month on month.",
+          "One build step removed or automated based on team ideas.",
+          "Team health check run and the lowest-scoring item has an owner."
+        ]
+      },
+      "verified": false
+    },
+    {
+      "id": "storage-backup",
+      "name": "Storage and Backup",
+      "shortDescription": "Block, file and object storage, backup, restore and data retention.",
+      "purpose": "Makes sure data is stored on the right platform and can be restored when it matters. Day-to-day work is capacity, provisioning and backup failures. The work that matters most, regular restore testing, is the easiest to skip when the queue is busy.",
+      "typicalWorkTypes": [
+        "Storage provisioning and expansion requests",
+        "Backup job failures and reruns",
+        "Restore requests",
+        "Restore testing and recovery exercises",
+        "Platform upgrades and migrations",
+        "Retention and archive policy changes"
+      ],
+      "serviceModel": "run",
+      "keyStakeholders": [
+        "Application and database owners",
+        "Business continuity and resilience teams",
+        "Audit and compliance reviewers",
+        "Storage and backup vendors",
+        "Data centre and cloud teams"
+      ],
+      "dependenciesOn": ["data-centre-compute", "network", "cyber-security"],
+      "risksToAgility": [
+        "Backup failures are fixed one by one every morning, and the causes are never removed.",
+        "Restore testing is scheduled once a year for audit rather than practised regularly.",
+        "Capacity is added in a rush when someone runs out, never planned.",
+        "Retention changes need legal or compliance input that arrives late."
+      ],
+      "recommendedWaysOfWorking": [
+        "Kanban with a recurring lane for restore tests, so they are visible and not skipped.",
+        "Track repeat backup failures as problems with root causes, not just tickets.",
+        "Monthly capacity forecast using trend data.",
+        "Borrow SRE practice: agree a target for successful restores and review misses."
+      ],
+      "suggestedFirstSteps": [
+        "Count how many backup failures last month were repeats of the same job.",
+        "Check when each critical service last had a successful restore test.",
+        "Put restore testing on the board as planned work with an owner.",
+        "Look at the last three capacity expansions and how much notice the team had."
+      ],
+      "coachingFocus": [
+        "Help the team move from fixing failures to removing their causes.",
+        "Coach the lead to protect time for restore testing.",
+        "Bring compliance stakeholders into planning earlier.",
+        "Encourage short, blameless reviews after failed restores."
+      ],
+      "metrics": ["cycle-time", "wip", "incident-volume-trend", "time-to-restore", "backlog-age", "error-budget-burn"],
+      "templates": ["kanban-board-canvas", "incident-postmortem", "error-budget-policy", "risk-impediment-log"],
+      "first90Days": {
+        "days1to30": [
+          "Repeat backup failures listed and the top five have owners.",
+          "Restore test status known for every critical service.",
+          "Restore tests on the board as planned work."
+        ],
+        "days31to60": [
+          "Top repeat failure fixed at the cause.",
+          "At least two restore tests done and reviewed.",
+          "Capacity trend reviewed monthly."
+        ],
+        "days61to90": [
+          "Repeat failure count trending down.",
+          "Restore success target agreed with service owners.",
+          "One blameless review run after a failed restore or backup issue."
+        ]
+      },
+      "verified": false
+    },
+    {
+      "id": "end-user-computing",
+      "name": "End User Computing / Workplace Technology",
+      "shortDescription": "Laptops, desktops, mobile devices, collaboration tools and the employee technology experience.",
+      "purpose": "Gives employees working devices and tools, and fixes them when they break. Combines a high-volume request and incident flow with larger rollouts such as operating system upgrades, device refresh or a new collaboration platform. The users are the whole organisation, so feedback is fast and loud.",
+      "typicalWorkTypes": [
+        "Device requests and joiner, mover, leaver changes",
+        "Escalated desktop incidents",
+        "Operating system and application packaging",
+        "Device refresh and fleet upgrades",
+        "Collaboration and productivity tool rollouts",
+        "Device security and compliance policies"
+      ],
+      "serviceModel": "mixed",
+      "keyStakeholders": [
+        "Employees and their managers",
+        "Service desk",
+        "HR for joiner and leaver processes",
+        "Security for device policies",
+        "Device and software vendors"
+      ],
+      "dependenciesOn": ["network", "cyber-security", "service-management", "finance-vendor"],
+      "risksToAgility": [
+        "Rollouts are planned as big-bang events with long test cycles.",
+        "User feedback arrives as complaints after a rollout instead of during it.",
+        "Request volume swamps the people who should be improving the service.",
+        "Packaging work waits on approvals from many application owners."
+      ],
+      "recommendedWaysOfWorking": [
+        "Scrumban: a request and incident lane alongside a planned rollout lane.",
+        "Roll out in rings (pilot group, early adopters, everyone) and review feedback between rings.",
+        "Treat the employee device experience as a product with an owner and user feedback loop.",
+        "Rotate an 'interrupt shield' so most of the team can focus on improvement work."
+      ],
+      "suggestedFirstSteps": [
+        "Find the top five request types by volume and how long each takes.",
+        "Pick the next rollout and design it in rings with a feedback step.",
+        "Agree who owns the order of the rollout and improvement backlog.",
+        "Try a weekly interrupt-shield rota for one month."
+      ],
+      "coachingFocus": [
+        "Help the team gather user feedback before and during rollouts, not after.",
+        "Coach the lead on protecting improvement capacity from request volume.",
+        "Introduce product thinking: who is the user, what problem are we solving.",
+        "Help the team slice rollouts into small, reversible steps."
+      ],
+      "metrics": ["lead-time", "throughput", "incident-volume-trend", "change-failure-rate", "engagement", "team-health"],
+      "templates": ["stream-charter", "kanban-board-canvas", "sprint-goal", "review-format", "retro-formats"],
+      "first90Days": {
+        "days1to30": [
+          "Top request types and their lead times known.",
+          "Board shows request and rollout lanes.",
+          "Next rollout planned in rings."
+        ],
+        "days31to60": [
+          "Interrupt-shield rota trialled and reviewed.",
+          "First ring of a rollout completed with feedback gathered.",
+          "Backlog owner confirmed and refining weekly."
+        ],
+        "days61to90": [
+          "One high-volume request type simplified or automated.",
+          "Review held with real users for a rollout.",
+          "Incident trend for the rolled-out change compared with the previous rollout."
+        ]
+      },
+      "verified": false
+    },
+    {
+      "id": "service-management",
+      "name": "Service Management and Operations",
+      "shortDescription": "Incident, problem, change and request management across all infrastructure services.",
+      "purpose": "Runs the processes that keep infrastructure services stable and accountable: incident, major incident, problem, change and request management, plus the service desk interface. It sets many of the controls other streams work within, so the way it works shapes how agile the rest of GTIS can be.",
+      "typicalWorkTypes": [
+        "Major incident coordination",
+        "Problem investigations and known-error records",
+        "Change advisory board and change scheduling",
+        "Request catalogue and workflow changes",
+        "Service reporting and service reviews",
+        "ITSM tool configuration"
+      ],
+      "serviceModel": "run",
+      "keyStakeholders": [
+        "All infrastructure streams",
+        "Service desk",
+        "Business service owners",
+        "Audit and risk functions",
+        "ITSM tool vendor or platform team"
+      ],
+      "dependenciesOn": ["observability-sre"],
+      "risksToAgility": [
+        "Change control is applied the same way to every change regardless of risk.",
+        "Problem records stay open for months with no capacity assigned to fix causes.",
+        "Reporting counts tickets closed rather than outcomes for users.",
+        "The team is seen as a gatekeeper, so other streams route around it."
+      ],
+      "recommendedWaysOfWorking": [
+        "Kanban for the team's own improvement work, with problems as first-class work items.",
+        "Move towards risk-based change enablement: pre-approved standard changes, peer review for low risk, the board for high risk.",
+        "Treat the change and request processes as products whose users are the other streams.",
+        "Run blameless post-incident reviews and track actions to completion."
+      ],
+      "suggestedFirstSteps": [
+        "Look at last quarter's changes and how many were low risk but went through the full board.",
+        "Count open problem records and their age.",
+        "Ask two other streams what slows them down in change or request handling.",
+        "Pick one change type to propose as a standard pre-approved change."
+      ],
+      "coachingFocus": [
+        "Help the team see itself as an enabler of flow, not only a control point.",
+        "Coach on using data to argue for lighter controls where risk is low.",
+        "Facilitate joint sessions with delivery streams on change enablement.",
+        "Build blameless review habits after major incidents."
+      ],
+      "metrics": ["lead-time", "change-failure-rate", "time-to-restore", "incident-volume-trend", "backlog-age", "predictability"],
+      "templates": ["incident-postmortem", "value-stream-map", "risk-impediment-log", "leadership-update", "definition-of-ready-done"],
+      "first90Days": {
+        "days1to30": [
+          "Change data analysed by risk level and outcome.",
+          "Open problem records counted and aged.",
+          "Interviews held with at least two delivery streams."
+        ],
+        "days31to60": [
+          "First standard change type proposed with evidence.",
+          "Problem work visible on a board with WIP limits.",
+          "Blameless post-incident review template in use."
+        ],
+        "days61to90": [
+          "Standard change approved and in use.",
+          "Lead time for low-risk changes measured before and after.",
+          "Service review includes at least one outcome measure, not only ticket counts."
+        ]
+      },
+      "verified": false
+    },
+    {
+      "id": "cyber-security",
+      "name": "Cyber and Infrastructure Security",
+      "shortDescription": "Infrastructure security controls, vulnerability management, identity and access, and security operations.",
+      "purpose": "Protects infrastructure from threats and keeps it in line with security policy. Works across every other stream: reviewing designs, running vulnerability management, managing privileged access and responding to security events. Its review capacity is often what other streams wait on.",
+      "typicalWorkTypes": [
+        "Design and change security reviews",
+        "Vulnerability scanning and remediation tracking",
+        "Privileged access management",
+        "Security incident response",
+        "Policy and standard updates",
+        "Audit evidence and control testing"
+      ],
+      "serviceModel": "mixed",
+      "keyStakeholders": [
+        "Chief information security office",
+        "Every infrastructure stream",
+        "Internal and external auditors",
+        "Risk and compliance",
+        "Security tool vendors"
+      ],
+      "dependenciesOn": ["service-management"],
+      "risksToAgility": [
+        "Security review happens at the end of delivery, so findings cause late rework.",
+        "Review requests queue with no visible order or expected wait.",
+        "Vulnerability remediation is tracked by security but owned by other teams, so it stalls between them.",
+        "Policies are written without input from the teams who must apply them."
+      ],
+      "recommendedWaysOfWorking": [
+        "Scrumban for the team's own work, with incident response as an expedite lane.",
+        "Shift security left: security champions in each stream and reviewers in refinement.",
+        "Publish the review queue and expected waiting time so other streams can plan.",
+        "Turn common review findings into reusable patterns and automated checks."
+      ],
+      "suggestedFirstSteps": [
+        "Measure how long design reviews wait before someone starts them.",
+        "List the five most common review findings.",
+        "Pick one stream to pilot a security champion.",
+        "Agree who owns vulnerability remediation for each asset type."
+      ],
+      "coachingFocus": [
+        "Help the team see review waiting time as a cost the whole of GTIS pays.",
+        "Coach on building patterns and guardrails instead of reviewing everything by hand.",
+        "Facilitate joint planning with delivery streams.",
+        "Support the lead in balancing control with flow when talking to auditors."
+      ],
+      "metrics": ["lead-time", "wip", "backlog-age", "time-to-restore", "throughput", "team-health"],
+      "templates": ["kanban-board-canvas", "dependency-map", "definition-of-ready-done", "risk-impediment-log", "coaching-contract"],
+      "first90Days": {
+        "days1to30": [
+          "Review queue visible and waiting time measured.",
+          "Top five review findings documented.",
+          "Remediation ownership agreed for each asset type."
+        ],
+        "days31to60": [
+          "Security champion pilot running in one stream.",
+          "One common finding turned into a pattern or automated check.",
+          "Reviewers attend refinement for one delivery stream."
+        ],
+        "days61to90": [
+          "Review waiting time trending down.",
+          "Champion pilot reviewed and a decision made on scaling it.",
+          "Vulnerability backlog age reported alongside counts."
+        ]
+      },
+      "verified": false
+    },
+    {
+      "id": "platform-engineering",
+      "name": "Platform Engineering and DevOps / Automation",
+      "shortDescription": "Internal platforms, infrastructure as code, CI/CD pipelines and automation tooling.",
+      "purpose": "Builds the shared tools and platforms that let other teams provision and change infrastructure themselves, quickly and safely. This is the most change-oriented stream in GTIS and the natural place to treat a platform as a product with real internal customers.",
+      "typicalWorkTypes": [
+        "Infrastructure-as-code modules and templates",
+        "CI/CD pipeline features and fixes",
+        "Self-service portals and APIs",
+        "Automation of manual operational tasks",
+        "Developer and engineer onboarding to the platform",
+        "Platform reliability and support"
+      ],
+      "serviceModel": "change",
+      "keyStakeholders": [
+        "Infrastructure engineers in other streams (the platform's users)",
+        "Application teams",
+        "Security for pipeline controls",
+        "Architecture",
+        "Operations and SRE"
+      ],
+      "dependenciesOn": ["cloud-hosting", "cyber-security", "observability-sre"],
+      "risksToAgility": [
+        "The team builds what it finds interesting rather than what users need.",
+        "Platform adoption is assumed, not measured.",
+        "Support requests for the platform crowd out roadmap work.",
+        "Each stream asks for its own custom automation, so the platform fragments."
+      ],
+      "recommendedWaysOfWorking": [
+        "Scrum or Scrumban with a product owner and a published platform roadmap.",
+        "Platform-as-a-product: user research with internal teams, adoption metrics, documentation as a feature.",
+        "Sprint reviews with real platform users, not only the team.",
+        "A support rota and a clear 'paved road' of supported patterns."
+      ],
+      "suggestedFirstSteps": [
+        "Interview three internal users about what slows them down.",
+        "Measure how many teams actually use each platform capability.",
+        "Name a product owner and publish the next quarter's roadmap.",
+        "Invite users to the next sprint review."
+      ],
+      "coachingFocus": [
+        "Coach the product owner on discovery with internal users.",
+        "Help the team decide what not to build.",
+        "Strengthen the review as a feedback event rather than a status meeting.",
+        "Help the team measure adoption and user satisfaction."
+      ],
+      "metrics": ["deployment-frequency", "lead-time", "change-failure-rate", "throughput", "predictability", "engagement"],
+      "templates": ["stream-charter", "epic", "backlog-item", "sprint-goal", "review-format", "okr"],
+      "first90Days": {
+        "days1to30": [
+          "Three user interviews done and themes shared.",
+          "Product owner named and backlog ordered by user value.",
+          "Adoption baseline for each platform capability."
+        ],
+        "days31to60": [
+          "Sprint reviews include at least two platform users.",
+          "Roadmap for the next quarter published.",
+          "Support rota running so roadmap work has protected time."
+        ],
+        "days61to90": [
+          "One capability improved based on user feedback, and adoption rechecked.",
+          "Deployment frequency and change failure rate reported.",
+          "Quarterly OKRs drafted with input from user teams."
+        ]
+      },
+      "verified": false
+    },
+    {
+      "id": "observability-sre",
+      "name": "Observability and Resilience (SRE)",
+      "shortDescription": "Monitoring, alerting, service level objectives, resilience testing and reliability engineering.",
+      "purpose": "Helps every stream know whether its services are healthy and how reliable they need to be. Owns monitoring and alerting platforms, works with service owners to set service level objectives, and leads reliability practices such as error budgets, toil reduction and resilience testing.",
+      "typicalWorkTypes": [
+        "Monitoring and alerting setup for services",
+        "Alert noise reduction",
+        "Service level objective definition with service owners",
+        "Resilience and failover testing",
+        "Toil measurement and automation",
+        "Major incident technical support"
+      ],
+      "serviceModel": "mixed",
+      "keyStakeholders": [
+        "Service owners across GTIS",
+        "Service management and major incident managers",
+        "Platform engineering",
+        "Application teams",
+        "Business continuity"
+      ],
+      "dependenciesOn": ["platform-engineering", "service-management"],
+      "risksToAgility": [
+        "Alerts are so noisy that teams ignore them.",
+        "Service level objectives are set but nobody acts when they are missed.",
+        "SRE becomes another operations team that takes on everyone's toil.",
+        "Resilience testing is postponed because it feels risky."
+      ],
+      "recommendedWaysOfWorking": [
+        "Scrumban: planned reliability work plus an expedite lane for incident support.",
+        "Error budgets agreed with service owners and an error-budget policy that says what happens when one runs out.",
+        "Toil cap: if a team spends more than an agreed share of time on toil, improvement work takes priority.",
+        "Blameless post-incident reviews with actions tracked on the board."
+      ],
+      "suggestedFirstSteps": [
+        "Count alerts per week per service and how many led to action.",
+        "Pick one important service and draft a service level objective with its owner.",
+        "Ask each team to estimate the share of their time spent on toil.",
+        "Review the last three major incidents and check whether their actions were completed."
+      ],
+      "coachingFocus": [
+        "Help the team negotiate error budgets as a shared agreement, not a target imposed on others.",
+        "Coach on saying no to absorbing other teams' toil.",
+        "Build confidence in small, controlled resilience tests.",
+        "Support blameless facilitation skills."
+      ],
+      "metrics": ["error-budget-burn", "time-to-restore", "incident-volume-trend", "change-failure-rate", "flow-efficiency", "team-health"],
+      "templates": ["error-budget-policy", "incident-postmortem", "okr", "kanban-board-canvas", "leadership-update"],
+      "first90Days": {
+        "days1to30": [
+          "Alert volume and actionability measured for the top services.",
+          "One service level objective drafted with a service owner.",
+          "Toil estimates gathered from at least three teams."
+        ],
+        "days31to60": [
+          "Noisiest alerts removed or tuned.",
+          "Error-budget policy agreed for the pilot service.",
+          "Incident actions tracked to completion on the board."
+        ],
+        "days61to90": [
+          "Error budget reviewed monthly with the service owner.",
+          "First controlled resilience test run and reviewed.",
+          "Toil trend visible for at least one team."
+        ]
+      },
+      "verified": false
+    },
+    {
+      "id": "ai-automation",
+      "name": "AI and Intelligent Automation",
+      "shortDescription": "AI-assisted operations, intelligent automation and AI capabilities for infrastructure teams.",
+      "purpose": "Explores and delivers AI and automation that make infrastructure operations faster and safer: ticket triage, event correlation, runbook automation, knowledge search and similar. The work is experimental by nature, so the team needs short learning loops and clear risk checkpoints.",
+      "typicalWorkTypes": [
+        "Discovery and proof-of-concept experiments",
+        "Automation of repetitive operational tasks",
+        "AI model or prompt evaluation",
+        "Integration with ITSM and monitoring tools",
+        "Responsible-AI and risk reviews",
+        "Production support for live automations"
+      ],
+      "serviceModel": "change",
+      "keyStakeholders": [
+        "Operations teams who will use the tools",
+        "Data protection and privacy",
+        "Security and risk",
+        "AI governance or ethics forum (if one exists)",
+        "Platform engineering"
+      ],
+      "dependenciesOn": ["platform-engineering", "cyber-security", "service-management", "cloud-hosting"],
+      "risksToAgility": [
+        "Proofs of concept never reach production, or reach it without the controls they need.",
+        "Experiments have no clear hypothesis or success measure.",
+        "Risk and privacy reviews happen at the end and block release.",
+        "The team builds clever tools that operations teams do not trust or use."
+      ],
+      "recommendedWaysOfWorking": [
+        "Scrum with short sprints and an explicit discovery track alongside delivery.",
+        "Every experiment starts with a hypothesis, a success measure and a stop date.",
+        "Responsible-AI and risk checkpoints built into the Definition of Done.",
+        "Pair with an operations team from day one so the tool is built with its users."
+      ],
+      "suggestedFirstSteps": [
+        "List current experiments with their hypothesis and status.",
+        "Agree with risk and privacy what checkpoints an AI change needs and when.",
+        "Pick one operations team as a partner for the next experiment.",
+        "Set a stop-or-scale review date for every open proof of concept."
+      ],
+      "coachingFocus": [
+        "Coach on hypothesis-driven experiments and stopping ones that do not work.",
+        "Help the product owner balance discovery and delivery.",
+        "Bring risk reviewers in early as collaborators.",
+        "Keep the users (operations teams) in every review."
+      ],
+      "metrics": ["lead-time", "deployment-frequency", "change-failure-rate", "throughput", "predictability", "engagement"],
+      "templates": ["okr", "epic", "sprint-goal", "review-format", "definition-of-ready-done", "stream-assessment-report"],
+      "first90Days": {
+        "days1to30": [
+          "Inventory of experiments with hypothesis and stop date.",
+          "Risk and privacy checkpoints agreed and written into the Definition of Done.",
+          "Partner operations team confirmed."
+        ],
+        "days31to60": [
+          "One experiment finished with a clear stop-or-scale decision.",
+          "Sprint reviews include the partner team.",
+          "Discovery and delivery work visible as separate tracks."
+        ],
+        "days61to90": [
+          "First automation in production with its controls in place.",
+          "Usage of live automations measured.",
+          "Quarterly OKRs agreed with the partner team's outcomes in mind."
+        ]
+      },
+      "verified": false
+    },
+    {
+      "id": "finance-vendor",
+      "name": "Infrastructure Finance and Vendor Management",
+      "shortDescription": "Infrastructure budgets, licensing, contracts and supplier performance.",
+      "purpose": "Placeholder stream. Manages the money and the suppliers behind infrastructure: budgets and forecasts, software licensing, hardware and service contracts, renewals and supplier performance reviews. Whether this is a stream of its own in GTIS, or a function shared with other parts of the organisation, needs confirming.",
+      "typicalWorkTypes": [
+        "Contract renewals and negotiations",
+        "Licence compliance and true-ups",
+        "Budget forecasting and variance reporting",
+        "Purchase requests for other streams",
+        "Supplier performance reviews",
+        "Cost allocation and chargeback"
+      ],
+      "serviceModel": "mixed",
+      "keyStakeholders": [
+        "Finance business partners",
+        "Procurement",
+        "Every infrastructure stream that buys services or hardware",
+        "Suppliers",
+        "Legal for contract terms"
+      ],
+      "dependenciesOn": [],
+      "risksToAgility": [
+        "Annual budgeting fixes scope a year ahead, which works against iterative delivery.",
+        "Purchase requests have long, invisible lead times that block other streams.",
+        "Contract renewals arrive as surprises close to the deadline.",
+        "Supplier contracts lock in ways of working, for example fixed-scope statements of work."
+      ],
+      "recommendedWaysOfWorking": [
+        "Kanban for purchase and renewal work, with a renewal calendar on the board.",
+        "Rolling quarterly forecasts linked to quarterly planning.",
+        "Work with suppliers on outcome-based or capacity-based contracts where possible.",
+        "Publish purchase lead times so other streams can plan."
+      ],
+      "suggestedFirstSteps": [
+        "Build a renewal calendar for the next 12 months.",
+        "Measure lead time from purchase request to order.",
+        "Ask two streams which purchases blocked them last quarter.",
+        "Confirm with GTIS leadership whether this is a stream of its own."
+      ],
+      "coachingFocus": [
+        "Help the team see its lead times as a constraint on every other stream.",
+        "Coach on linking funding conversations to quarterly planning.",
+        "Support conversations with procurement about more flexible contract models.",
+        "Make supplier dependencies visible in other streams' planning."
+      ],
+      "metrics": ["lead-time", "backlog-age", "predictability", "throughput"],
+      "templates": ["kanban-board-canvas", "dependency-map", "quarterly-planning-pack", "risk-impediment-log"],
+      "first90Days": {
+        "days1to30": [
+          "Status confirmed with GTIS leadership: stream or shared function.",
+          "Renewal calendar built.",
+          "Purchase lead time measured."
+        ],
+        "days31to60": [
+          "Renewals and purchases on a visible board.",
+          "Lead times shared with the other streams.",
+          "Quarterly forecast aligned to quarterly planning."
+        ],
+        "days61to90": [
+          "No renewal surprises in the period.",
+          "One supplier conversation about a more flexible contract model.",
+          "Purchase blockers appear on other streams' dependency maps."
+        ]
+      },
+      "verified": false
+    }
+  ]
+}

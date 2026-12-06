@@ -15,7 +15,10 @@ import {
   DOC_COLLECTIONS,
   EXTRA_PAGE_KEYS,
   FIXED_SUBROUTES,
+  REQUIRED_SNIPPETS,
+  SNIPPETS_DIR,
   STATIC_PAGES,
+  STREAM_TABS,
   STREAMS_BASE,
   TEMPLATES_BASE,
   TEMPLATES_DIR,
@@ -32,7 +35,9 @@ import {
   pagesSchema,
   readingListFileSchema,
   rolesSchema,
+  serviceModelsFileSchema,
   siteSchema,
+  snippetFrontMatterSchema,
   streamsFileSchema,
   templateFrontMatterSchema,
   transformationFileSchema,
@@ -63,7 +68,8 @@ const JSON_SPECS: Record<string, JsonSpec> = {
   'site.json': { schema: siteSchema, required: true },
   'pages.json': { schema: pagesSchema, required: true },
   'roles.json': { schema: rolesSchema, required: true },
-  'streams.json': { schema: streamsFileSchema, required: false, phase: 3 },
+  'service-models.json': { schema: serviceModelsFileSchema, required: true },
+  'streams.json': { schema: streamsFileSchema, required: true },
   'transformation.json': { schema: transformationFileSchema, required: false, phase: 4 },
   'metrics.json': { schema: metricsFileSchema, required: false, phase: 8 },
   'resources/glossary.json': { schema: glossaryFileSchema, required: false, phase: 9 },
@@ -147,7 +153,7 @@ export function validateContent(files: Files, today = new Date()): Report {
   interface MdDoc {
     file: string
     route: string
-    kind: 'doc' | 'template'
+    kind: 'doc' | 'template' | 'snippet'
     data: Record<string, unknown>
     body: string
     ok: boolean
@@ -173,9 +179,10 @@ export function validateContent(files: Files, today = new Date()): Report {
       continue
     }
     const isTemplate = dir === TEMPLATES_DIR
+    const isSnippet = dir === SNIPPETS_DIR
     const collection = docDirs.get(dir)
-    if (!isTemplate && !collection) {
-      warn(file, `Markdown file is outside the known folders (${[TEMPLATES_DIR, ...docDirs.keys()].join(', ')}), so nothing reads it`)
+    if (!isTemplate && !isSnippet && !collection) {
+      warn(file, `Markdown file is outside the known folders (${[TEMPLATES_DIR, SNIPPETS_DIR, ...docDirs.keys()].join(', ')}), so nothing reads it`)
       continue
     }
     seenDirs.add(dir)
@@ -183,22 +190,30 @@ export function validateContent(files: Files, today = new Date()): Report {
     if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug)) {
       err(file, 'file name must be lowercase letters, numbers and single dashes, because it becomes the URL')
     }
-    const route = isTemplate ? `${TEMPLATES_BASE}/${slug}` : `${DOC_COLLECTIONS[collection!].base}/${slug}`
+    // Snippets are not pages; their pseudo-route only keys their anchors for link checking.
+    const route = isSnippet
+      ? `snippet:${slug}`
+      : isTemplate
+        ? `${TEMPLATES_BASE}/${slug}`
+        : `${DOC_COLLECTIONS[collection!].base}/${slug}`
     if (FIXED_SUBROUTES.includes(route)) err(file, `"${route}" is already used by a built-in page. Rename the file`)
 
     const fm = parseFrontMatter(raw)
     for (const e of fm.errors) err(file, e, 'front matter')
-    const schema = isTemplate ? templateFrontMatterSchema : docFrontMatterSchema
+    const schema = isSnippet ? snippetFrontMatterSchema : isTemplate ? templateFrontMatterSchema : docFrontMatterSchema
     const result = schema.safeParse(fm.data)
     if (!result.success) issues.push(...zodIssues(file, fm.data, result.error, 'front matter: '))
     if (!fm.body.trim()) err(file, 'has no content below the front matter')
     if (fm.data.verified === false) unverified++
-    mdDocs.push({ file, route, kind: isTemplate ? 'template' : 'doc', data: fm.data, body: fm.body, ok: result.success && !fm.errors.length })
+    mdDocs.push({ file, route, kind: isSnippet ? 'snippet' : isTemplate ? 'template' : 'doc', data: fm.data, body: fm.body, ok: result.success && !fm.errors.length })
   }
   for (const [dir, key] of docDirs) {
     if (!seenDirs.has(dir)) info(`${dir}/`, `not created yet (build phase ${DOC_COLLECTIONS[key].phase})`)
   }
   if (!seenDirs.has(TEMPLATES_DIR)) info(`${TEMPLATES_DIR}/`, 'not created yet (build phase 7)')
+  for (const id of REQUIRED_SNIPPETS) {
+    if (!files.has(`${SNIPPETS_DIR}/${id}.md`)) err(`${SNIPPETS_DIR}/${id}.md`, 'file is missing (a page embeds this snippet)')
+  }
 
   // ---------- 3. Cross-references ----------
   type Rec = Record<string, unknown>
@@ -251,6 +266,11 @@ export function validateContent(files: Files, today = new Date()): Report {
   if (streams.length && !metricIds) info('streams.json', 'stream metric ids are not checked until metrics.json exists (phase 8)')
   if (streams.length && !templateIds) info('streams.json', 'stream template ids are not checked until templates/ exists (phase 7)')
 
+  if (valid['service-models.json']) {
+    const ids = ((data['service-models.json'] as Rec).models as Rec[]).map((m) => m.id as string)
+    for (const id of ['run', 'change', 'mixed']) if (!ids.includes(id)) err('service-models.json', `no entry for "${id}"`)
+  }
+
   if (valid['transformation.json']) {
     const t = data['transformation.json'] as Rec
     const phases = t.phases as Rec[]
@@ -280,7 +300,7 @@ export function validateContent(files: Files, today = new Date()): Report {
   for (const d of mdDocs) checkDate(d.file, 'front matter', d.data.lastReviewed)
 
   // ---------- 5. Links ----------
-  const routes = new Set<string>([...STATIC_PAGES.map((p) => p.path), ...FIXED_SUBROUTES, ...[...streamIds].map((id) => `${STREAMS_BASE}/${id}`), ...mdDocs.map((d) => d.route)])
+  const routes = new Set<string>([...STATIC_PAGES.map((p) => p.path), ...FIXED_SUBROUTES, ...[...streamIds].map((id) => `${STREAMS_BASE}/${id}`), ...mdDocs.filter((d) => d.kind !== 'snippet').map((d) => d.route)])
   const anchorsByRoute = new Map(mdDocs.map((d) => [d.route, headingIds(d.body)]))
   let linkCount = 0
 
@@ -296,6 +316,10 @@ export function validateContent(files: Files, today = new Date()): Report {
       if (!routes.has(route)) {
         err(file, `link "${href}" goes to a page that does not exist`, where)
       } else {
+        const tab = /[?&]tab=([^&#]+)/.exec(href)?.[1]
+        if (tab && route.startsWith(STREAMS_BASE + '/') && !(STREAM_TABS as readonly string[]).includes(tab)) {
+          err(file, `link "${href}": unknown tab "${tab}". Tabs: ${STREAM_TABS.join(', ')}`, where)
+        }
         const hash = href.includes('#') ? href.slice(href.indexOf('#') + 1) : ''
         const targetAnchors = anchorsByRoute.get(route)
         if (hash && targetAnchors && !targetAnchors.has(hash)) err(file, `link "${href}": page exists but has no heading "#${hash}"`, where)

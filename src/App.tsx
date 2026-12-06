@@ -9,6 +9,7 @@ import { MetricsPage } from './pages/MetricsPage'
 import { NotFoundPage } from './pages/NotFoundPage'
 import { ResourcesPage } from './pages/ResourcesPage'
 import { StreamDetailPage } from './pages/StreamDetailPage'
+import { StreamMapPage } from './pages/StreamMapPage'
 import { StreamsPage } from './pages/StreamsPage'
 import { TemplatesPage } from './pages/TemplatesPage'
 import { TransformationPage } from './pages/TransformationPage'
@@ -23,6 +24,7 @@ export default function App() {
             <Route element={<AppShell />}>
               <Route index element={<HomePage />} />
               <Route path="streams" element={<StreamsPage />} />
+              <Route path="streams/map" element={<StreamMapPage />} />
               <Route path="streams/:id" element={<StreamDetailPage />} />
               <Route path="transformation" element={<TransformationPage />} />
               <Route path="coach" element={<CoachPage />} />

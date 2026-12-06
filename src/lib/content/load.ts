@@ -6,7 +6,7 @@
  * trusts that check and only casts types; it never throws on missing optional collections, so
  * sections that have not been written yet simply come back empty.
  */
-import { DOC_COLLECTIONS, TEMPLATES_DIR, type DocCollectionKey } from '../../config/routes'
+import { DOC_COLLECTIONS, SNIPPETS_DIR, TEMPLATES_DIR, type DocCollectionKey } from '../../config/routes'
 import pages from '../../content/pages.json'
 import roles from '../../content/roles.json'
 import site from '../../content/site.json'
@@ -21,6 +21,8 @@ import type {
   PilotCriterion,
   ReadingItem,
   Role,
+  ServiceModel,
+  ServiceModelInfo,
   Site,
   Stream,
   TemplateFrontMatter,
@@ -60,6 +62,13 @@ export const STREAMS: StreamWithMeta[] = (json<{ streams: Stream[] }>('streams.j
   withMeta(s, pages.streams.lastReviewed),
 )
 export const getStream = (id: string) => STREAMS.find((s) => s.id === id)
+/** Streams that list `id` in their dependenciesOn. */
+export const getDependents = (id: string) => STREAMS.filter((s) => s.dependenciesOn.includes(id))
+
+// ---------- service models ----------
+
+export const SERVICE_MODELS: ServiceModelInfo[] = json<{ models: ServiceModelInfo[] }>('service-models.json')?.models ?? []
+export const getServiceModel = (id: ServiceModel) => SERVICE_MODELS.find((m) => m.id === id)
 
 // ---------- transformation ----------
 
@@ -134,3 +143,14 @@ export const TEMPLATES: Template[] = filesIn(TEMPLATES_DIR)
   })
   .sort((a, b) => a.title.localeCompare(b.title))
 export const getTemplate = (id: string) => TEMPLATES.find((t) => t.id === id)
+
+// ---------- snippets ----------
+
+const SNIPPETS = Object.fromEntries(
+  filesIn(SNIPPETS_DIR).map(([path, raw]) => {
+    const { data, body } = parsed(path, raw)
+    return [slugOf(path), { title: String(data.title ?? ''), body }]
+  }),
+)
+/** A short Markdown block from content/snippets/<id>.md. */
+export const getSnippet = (id: string): { title: string; body: string } | undefined => SNIPPETS[id]

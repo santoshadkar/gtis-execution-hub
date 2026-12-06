@@ -81,6 +81,12 @@ export const streamSchema = z.strictObject({
   metrics: z.array(slug),
   /** Template ids (file names in content/templates/ without .md). */
   templates: z.array(slug),
+  /** What a coach and the stream lead aim to have in place by day 30, 60 and 90. */
+  first90Days: z.strictObject({
+    days1to30: nonEmptyList,
+    days31to60: nonEmptyList,
+    days61to90: nonEmptyList,
+  }),
   verified: z.boolean(),
   ...meta,
 })
@@ -89,6 +95,24 @@ export const streamsFileSchema = z.strictObject({
   streams: z.array(streamSchema).min(1, 'needs at least one stream'),
 })
 export type Stream = z.infer<typeof streamSchema>
+
+// ---------- service models ----------
+
+/** How agile fits each kind of stream: run, change or mixed. Exactly one entry per model. */
+export const serviceModelInfoSchema = z.strictObject({
+  id: serviceModel,
+  label: text,
+  summary: text,
+  /** Markdown. */
+  howAgileFits: text,
+  cadences: nonEmptyList,
+  watchOutFor: nonEmptyList,
+})
+export const serviceModelsFileSchema = z.strictObject({
+  _readme: z.string().optional(),
+  models: z.array(serviceModelInfoSchema).length(3, 'needs exactly three entries: run, change and mixed'),
+})
+export type ServiceModelInfo = z.infer<typeof serviceModelInfoSchema>
 
 // ---------- transformation ----------
 
@@ -194,6 +218,13 @@ export const docFrontMatterSchema = z.strictObject({
   ...meta,
 })
 export type DocFrontMatter = z.infer<typeof docFrontMatterSchema>
+
+/** Front matter for snippets/*.md: short Markdown blocks that pages embed (intros, help panels). */
+export const snippetFrontMatterSchema = z.strictObject({
+  title: text,
+  ...meta,
+})
+export type SnippetFrontMatter = z.infer<typeof snippetFrontMatterSchema>
 
 /** Front matter for templates/*.md. */
 export const templateFrontMatterSchema = z.strictObject({

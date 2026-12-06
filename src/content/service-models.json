@@ -1,0 +1,59 @@
+{
+  "_readme": "How agile fits each kind of stream. Every stream in streams.json has a serviceModel of run, change or mixed, and its Agile approach tab shows the matching entry. Keep exactly these three ids.",
+  "models": [
+    {
+      "id": "run",
+      "label": "Run",
+      "summary": "Mostly keeping services up: incidents, requests, patching and planned maintenance. Work arrives when it arrives, and a lot of it cannot wait for a sprint to end.",
+      "howAgileFits": "Sprints rarely suit a run team. When half the week is incidents and requests, a two-week plan is out of date by Tuesday. Use **Kanban** instead and focus on flow:\n\n- **Make all work visible** on one board, including the interruptions. The interruptions are the work.\n- **Use classes of service** (for example emergency, fixed-date for a change window, standard, improvement), each with its own policy, so urgency is agreed instead of shouted.\n- **Limit work in progress.** Fewer things started means each one finishes sooner, and experts are not split across ten tickets.\n- **Protect improvement capacity.** Agree a share of time for automation and fixing root causes. Without it, the request load never goes down.\n- **Borrow from SRE**: measure toil, agree service level objectives with service owners, and run blameless reviews after incidents.\n\nChange windows and change-board approvals still apply. Treat them as a step in the flow, measure how long work waits there, and use that data to argue for lighter controls on low-risk changes.",
+      "cadences": [
+        "Daily: 15-minute stand-up at the board, walking the work from right to left (closest to done first).",
+        "Weekly: replenishment, choosing what to pull next, linked to the change-window calendar.",
+        "Every two weeks: flow review, looking at cycle time, ageing work and blockers.",
+        "Monthly: retrospective and service review with service owners."
+      ],
+      "watchOutFor": [
+        "Forcing Scrum on an ops team. Sprint commitments get broken every week and people conclude agile does not work here.",
+        "Calling everything an emergency. If more than a small share of work is expedited, the policy is not working.",
+        "A board that shows only planned work while the real day is spent on tickets in another tool.",
+        "Measuring ticket counts closed instead of how long people wait."
+      ]
+    },
+    {
+      "id": "change",
+      "label": "Change",
+      "summary": "Mostly building or changing things: platforms, automation, migrations and new capabilities. Work can be planned a few weeks ahead and delivered in slices.",
+      "howAgileFits": "Change-heavy streams can use **Scrum** or **Scrumban** much as software teams do, with a few infrastructure adjustments:\n\n- **Have a real product owner** who orders the backlog by value to users, often other internal teams.\n- **Slice work so each sprint ends with something usable**, for example one workload migrated or one self-service capability live, not 'design done'.\n- **Hold reviews with the people who use the result.** A review with only the team present is a status meeting.\n- **Build change enablement into the Definition of Done**: automated tests, peer review, rollback plan, monitoring. Then most changes can qualify as low risk.\n- **Keep some capacity for support.** Even change teams get pulled into incidents; plan for it rather than pretending it will not happen.",
+      "cadences": [
+        "Daily: stand-up focused on the sprint goal.",
+        "Every two weeks: sprint planning, review with users, and retrospective.",
+        "Weekly: backlog refinement with the product owner and a few team members.",
+        "Quarterly: planning with dependent streams and stakeholders."
+      ],
+      "watchOutFor": [
+        "Sprints full of tasks that only finish together at the end, which is a waterfall in two-week pieces.",
+        "No product owner, or one who only relays requests from managers.",
+        "Reviews without users present.",
+        "Ignoring support load, so every sprint is missed and the team stops trusting its plans."
+      ]
+    },
+    {
+      "id": "mixed",
+      "label": "Mixed",
+      "summary": "A real mix of run and change work, often by the same people. Planned projects compete every day with requests and incidents.",
+      "howAgileFits": "Most infrastructure streams end up here. **Scrumban** usually fits best: a Kanban board with WIP limits, plus a light planning and review rhythm for the planned work.\n\n- **Use two lanes**: one for planned work (projects, improvements, platform features) and one for unplanned work (requests, incidents).\n- **Agree a capacity split** between the lanes based on real data, and review it every few weeks. A guess is fine to start with; the data will correct it.\n- **Rotate an 'interrupt shield'**: one or two people take the unplanned work for a week so the rest can focus.\n- **Plan the planned lane in short cycles** with a goal and a review, as a change team would.\n- **Measure both lanes**: lead time for requests, and predictability for planned work.",
+      "cadences": [
+        "Daily: stand-up at the board covering both lanes.",
+        "Weekly: replenishment for the unplanned lane and a quick check on the capacity split.",
+        "Every two weeks: planning and review for the planned lane, plus retrospective.",
+        "Quarterly: planning with dependent streams."
+      ],
+      "watchOutFor": [
+        "Planned work always losing to urgent work, so projects never finish.",
+        "Capacity split set once and never revisited.",
+        "Interrupt-shield duty always falling to the same person.",
+        "Two separate boards that nobody looks at together."
+      ]
+    }
+  ]
+}

@@ -1,19 +1,15 @@
 import { ChevronRight } from 'lucide-react'
 import { Link, useLocation } from 'react-router-dom'
-import { NAV } from '../../config/nav'
+import { crumbLabel } from '../../config/nav'
 
-/** Breadcrumb trail derived from the URL. Unknown segments are title-cased from the slug. */
-export function Breadcrumbs({ labels = {} }: { labels?: Record<string, string> }) {
+/** Breadcrumb trail derived from the URL; labels come from the nav (which reads content). */
+export function Breadcrumbs() {
   const { pathname } = useLocation()
   if (pathname === '/') return null
   const parts = pathname.split('/').filter(Boolean)
   const crumbs = parts.map((_, i) => {
     const to = '/' + parts.slice(0, i + 1).join('/')
-    const label =
-      labels[to] ??
-      NAV.find((n) => n.to === to)?.label ??
-      decodeURIComponent(parts[i]).replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase())
-    return { to, label }
+    return { to, label: crumbLabel(to) }
   })
   return (
     <nav aria-label="Breadcrumb" className="no-print mb-4 text-sm text-muted">
